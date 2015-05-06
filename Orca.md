@@ -15,25 +15,27 @@ In practical terms you probably won't need to remember any of this - you can sim
 **To make things more interesting** what actually happens is that CV A and CV B might not use all of the sequencers. This is controlled by the encoder #4 - it selects one of the pre-defined 16 mixing settings (1 means that sequencer is included when calculating the note):
 
 **CV A CV B**  
-1111 0001  
+0111 1000  
+1011 0100  
+1101 0010  
 1110 0001  
-1100 0011  
-1000 0111  
   
-1010 0101  
 0101 1010  
+1010 0101  
 1001 0110  
 0110 1001  
+  	
+0111 1110  
+1110 0111  
+1101 1011  
+1101 1101  
   
-1111 0011  
-1111 0110  
 1111 1100  
-1111 1000  
-  
-0001 1110  
-0011 1100  
-1000 1110  
-0001 1111  
+1111 0110  
+1111 0011  
+1111 1001
+
+Mixing settings were chosen to provide interesting and useful variations. First 4 settings are for more traditional "lead/bass" set up where CV A is used for lead and CV B is used for bass, and CV B is only affected by one ring. In the first 8 mixing settings each ring affects either CV A or B exclusively. The last 8 mixing settings there is some overlap so both CV A and B can be affected by the same ring, providing interesting variations.
 
 I saved the easiest bit for last - for triggers they are simply produced whenever the corresponding sequencer changes from on to off or vice versa.
 
@@ -65,12 +67,30 @@ Here are the predefined division sets:
 8, 4, 2, 1  
 4, 3, 2, 1  
   
-**This leaves encoder #3 - this is where you control chance**. Chance can be set between 0 and 32, and at the maximum value there is a 50% chance a step will not be counted. Basically it'll be as if the step sequencer for that step is off. All the triggers are affected by chance, as well as CV A. CV B is not affected by it.
+**This leaves encoder #3 - this is where you control chance**. Chance can be set between 0 and 32, and at the maximum value there is a 50% chance a step will not be counted. Basically it'll be as if the step sequencer for that step is off. All the triggers are affected by chance, as well as CV A and CV B.
 
-All of the current encoder values can be saved to flash - to do so press and hold the front panel button. Once you save it to flash the settings will be automatically loaded next time you turn the module on. You will notice whenever you turn the encoder it will display the current value instead of the step sequencer - it will switch back automatically once the value is settled. You can also take a quick look at the current values by pressing the front panel button. The display works different on arc2 - see the section below.
+All of the current encoder values can be saved to flash - to do so press and hold the front panel button. Once you 
+save it to flash the settings will be automatically loaded next time you turn the module on. You will notice whenever you turn the encoder it will display the current value instead of the step sequencer - it will switch back automatically once the value is settled. While the changes in values are displayed immediately they won't actually affect triggers and CVs until the next clock - this is done to avoid abrupt changes. You can also take a quick look at the current values by pressing the front panel button. The display works different on arc2 - see the section below.
 
-There are 16 predefined scales available. The scale is selected by the module param knob. The scale is not saved in flash memory.
+There are 16 predefined scales available. The scale is selected by the module param knob. The scale is not saved in flash memory. Also, unlike the parameters controlled by encoders scale change is not quantized to the clock - you will hear it immediately. Here is the list of scales:
 
+ionian  
+dorian  
+phrygian  
+lydian  
+mixolydian  
+aeolian  
+locrian  
+Ukrainian Dorian  
+Persian  
+Hungarian  
+enigmatic  
+Phrygian dominant  
+Tritone   
+Acoustic   
+Altered   
+Hirajoshi   
+  
 **Arc2**: Orca will happily work with arc2 with full functionality. The only changes are in how things are controlled and displayed. First of all, you can only see 2 sequencers at any time. Use the front panel button to switch between the sequencers 1&2 and 3&4. For the values all 4 values (phase/divisions/chance/mixing) are controlled by the 2 encoders in a slightly unconventional manner - encoder #1 controls phase when turned clockwise, or divisions when turns CCW. Encoder #2 controls chance CW and mixing CCW. Unfortunately this does mean that if you skip the value you need you will have to go through the whole range again. The good news is you still get full output with 4 triggers and 2 CVs, fully controllable!
 
 Hope you enjoy - would love to see what you do with it, and any feedback and further ideas are very much appreciated.
