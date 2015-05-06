@@ -94,3 +94,11 @@ Hirajoshi
 **Arc2**: Orca will happily work with arc2 with full functionality. The only changes are in how things are controlled and displayed. First of all, you can only see 2 sequencers at any time. Use the front panel button to switch between the sequencers 1&2 and 3&4. For the values all 4 values (phase/divisions/chance/mixing) are controlled by the 2 encoders in a slightly unconventional manner - encoder #1 controls phase when turned clockwise, or divisions when turns CCW. Encoder #2 controls chance CW and mixing CCW. Unfortunately this does mean that if you skip the value you need you will have to go through the whole range again. The good news is you still get full output with 4 triggers and 2 CVs, fully controllable!
 
 Hope you enjoy - would love to see what you do with it, and any feedback and further ideas are very much appreciated.
+
+Tutorial video: 
+https://www.youtube.com/watch?v=0_EvQ329MEI
+
+Demo videos:
+https://www.youtube.com/watch?v=upeqYIQH97E
+https://www.youtube.com/watch?v=SPSOnDi9H7M
+https://www.youtube.com/watch?v=Kx04OjNDQ9I
