@@ -95,10 +95,10 @@ Hirajoshi
 
 Hope you enjoy - would love to see what you do with it, and any feedback and further ideas are very much appreciated.
 
-Tutorial video: 
-https://www.youtube.com/watch?v=0_EvQ329MEI
-
-Demo videos:
-https://www.youtube.com/watch?v=upeqYIQH97E
-https://www.youtube.com/watch?v=SPSOnDi9H7M
-https://www.youtube.com/watch?v=Kx04OjNDQ9I
+Tutorial video:   
+https://www.youtube.com/watch?v=0_EvQ329MEI  
+  
+Demo videos:  
+https://www.youtube.com/watch?v=upeqYIQH97E  
+https://www.youtube.com/watch?v=SPSOnDi9H7M  
+https://www.youtube.com/watch?v=Kx04OjNDQ9I  
