@@ -1,4 +1,4 @@
-**WARNING**: This is the v1.1 manual. The v1.2 manual is coming soon, just be aware there was a number of changes made in order to make it work with both grids and arcs. There is a new video tutorial available in the meantime that covers 90% (most of what's left is the arc presets for scales / divisors / phase / CV A / CV B). The tutorial is here: http://youtu.be/y4wsSWVYdYk
+**WARNING**: This is the v1.1 manual. The v1.2 manual is coming soon, just be aware there was a number of changes made in order to make it work with both grids and arcs. There is a new video tutorial available in the meantime that covers 90% (most of what's left is the arc presets for scales / divisors / phase / CV A / CV B). The tutorial is here: http://youtu.be/y4wsSWVYdYk Scale editing tutorial: http://youtu.be/jvoNrqSKrSs
 
 Orca is an alternate firmware designed to run on the monome white whale module using a monome arc as a controller. It supports both arc4 and arc2.
 
