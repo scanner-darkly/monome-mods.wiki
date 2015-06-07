@@ -1,6 +1,6 @@
 New manual for v2 coming very soon. For v1.x please see [[Orca archive]]  
 
-In the meantime check out some demos:
+In the meantime check out some demos:  
 tutorial #1 | main concept and track parameters: https://www.youtube.com/watch?v=hJNcCkiw8OY  
 v2 features preview: https://www.youtube.com/watch?v=WN6kVYBCYVU  
 demo in action: https://www.youtube.com/watch?v=_SWJ90IlUSo  
