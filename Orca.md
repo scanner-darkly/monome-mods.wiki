@@ -6,6 +6,8 @@ tutorial #2 | scales and scale editing: https://www.youtube.com/watch?v=oOWmvpT-
   
 v2 features preview: https://www.youtube.com/watch?v=WN6kVYBCYVU  
 demo in action: https://www.youtube.com/watch?v=_SWJ90IlUSo  
+
+[TIPS AND TRICKS](#TIPS AND TRICKS)
   
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_general.png)
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
@@ -17,3 +19,6 @@ demo in action: https://www.youtube.com/watch?v=_SWJ90IlUSo
 ![global reset](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_globalreset.png)
 ![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_front.png)
 ![arcs](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_arcs.png)
+
+###TIPS AND TRICKS###
+
