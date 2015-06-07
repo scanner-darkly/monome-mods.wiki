@@ -1,6 +1,8 @@
 These are manuals for older 1.x versions, provided for archive purpose only.  
 For the latest manual go here: [[Orca]]  
 
+[skip to videos](#videos)
+
 The written manual here is for version 1.1 specifically. It can be still useful for 1.2 and 1.3, just be aware there was a number of changes made in order to make it work with both grids and arcs. 
 
 For v1.2 and v1.3 there are video tutorials that cover 90% of functionality:  
@@ -112,6 +114,8 @@ Hirajoshi
 **Arc2**: Orca will happily work with arc2 with full functionality. The only changes are in how things are controlled and displayed. First of all, you can only see 2 sequencers at any time. Use the front panel button to switch between the sequencers 1&2 and 3&4. For the values all 4 values (phase/divisions/chance/mixing) are controlled by the 2 encoders in a slightly unconventional manner - encoder #1 controls phase when turned clockwise, or divisions when turns CCW. Encoder #2 controls chance CW and mixing CCW. Unfortunately this does mean that if you skip the value you need you will have to go through the whole range again. The good news is you still get full output with 4 triggers and 2 CVs, fully controllable!
 
 Hope you enjoy - would love to see what you do with it, and any feedback and further ideas are very much appreciated.
+
+###videos###  
 
 Tutorial video:   
 https://www.youtube.com/watch?v=0_EvQ329MEI  
