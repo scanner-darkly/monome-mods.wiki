@@ -1,5 +1,10 @@
 New manual for v2 coming very soon. For v1.x please see [[Orca archive]]  
 
+In the meantime check out some demos:
+tutorial #1 | main concept and track parameters: https://www.youtube.com/watch?v=hJNcCkiw8OY  
+v2 features preview: https://www.youtube.com/watch?v=WN6kVYBCYVU  
+demo in action: https://www.youtube.com/watch?v=_SWJ90IlUSo  
+  
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_general.png)
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_settings.png)
