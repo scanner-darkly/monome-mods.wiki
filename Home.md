@@ -1,1 +1,1 @@
-[[Orca]] a polyrhythmic probabilistic CV and trigger generator for whitewhale + arc2/arc4
+[[Orca]] | polyrhythmic non linear note and beat generator
