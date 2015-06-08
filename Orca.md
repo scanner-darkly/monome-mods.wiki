@@ -8,7 +8,7 @@ What's new in v2: https://www.youtube.com/watch?v=WN6kVYBCYVU
 - [TRACK PARAMETERS](#TRACK-PARAMETERS)
 - [CV A | CV B](#CV-A--CV-B)
 - [SCALES](#SCALES)
-- [SETTINGS](#SETTINGS)
+- [SETTINGS](#settings)
 - [RANDOMIZE](#RANDOMIZE)
 - [PRESETS](#PRESETS)
 - [ROTATE SCALE](#ROTATE-SCALE)
