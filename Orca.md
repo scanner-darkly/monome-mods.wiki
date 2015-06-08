@@ -1,5 +1,23 @@
-Note: this manual is for v2. For v1.x please see [[Orca archive]]  
-A preview of what's new in v2: https://www.youtube.com/watch?v=WN6kVYBCYVU  
+Note: this is v2 manual. For v1.x please see [[Orca archive]]
+What's new in v2: https://www.youtube.com/watch?v=WN6kVYBCYVU  
+
+###TABLE OF CONTENTS
+- [INTRODUCTION](###INTRODUCTION)
+- [FIRMWARE UPDATE](###FIRMWARE-UPDATE)
+- [MAIN CONCEPT](###MAIN-CONCEPT)
+- [TRACK PARAMETERS](###TRACK-PARAMETERS)
+- [CV A | CV B](###CV-A--CV-B)
+- [SCALES](###SCALES)
+- [SETTINGS](###SETTINGS)
+- [RANDOMIZE](###RANDOMIZE)
+- [PRESETS](###PRESETS)
+- [ROTATE SCALE](###ROTATE-SCALE)
+- [ROTATE WEIGHTS](###ROTATE-WEIGHTS)
+- [MUTATE](###MUTATE)
+- [GLOBAL RESET](###GLOBAL-RESET)
+- [ARCS](###ARCS)
+- [MODULE CONTROLS](###MODULE-CONTROLS)
+- [TIPS AND TRICKS](###TIPS-AND-RICKS)
 
 ###INTRODUCTION
 
@@ -219,9 +237,33 @@ To remove all steps at once double press the rotate weights mode button.
   
 **Video tutorial**: https://youtu.be/9nqQTGpJcEA  
   
-
+###MUTATE
 ![mutate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_mutate.png)
+Mutate feature is a 64 step sequencer where each step can be on or off. When a step is on it triggers a mutation, which changes one randomly selected track parameter (divisor | phase | reset) by 1, either up or down.
+  
+Mutate is another good feature for creating long slowly evolving sequences. 
+  
+To remove all steps double press the mutate mode button.
+  
+**Video tutorial**: https://youtu.be/9nqQTGpJcEA  
+  
+###GLOBAL RESET
 ![global reset](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_globalreset.png)
-![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_front.png)
+By default Orca is free running. You can reset individual track counters by using track resets, but you also have the global reset available which can be anywhere between 1 and 64. This is useful if you want to take advantage of the polyrhythmic nature of Orca while still having a repeatable pattern. It's even more interesting when used together with the individual track resets.
+  
+Global reset will also reset the sequencers for rotate and mutate features.
+  
+To return to free running mode just press the selected value again. Double pressing the global reset mode button resets all counters to 0.
+  
+**Video tutorial**: https://youtu.be/9nqQTGpJcEA  
+  
+###ARCS
 ![arcs](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_arcs.png)
-
+To be added. For now check out the video tutorial: https://youtu.be/kyHGi3n2CK8
+  
+###MODULE CONTROLS
+![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_front.png)
+  
+###TIPS AND TRICKS
+coming soon!
+  
