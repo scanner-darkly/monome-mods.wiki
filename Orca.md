@@ -44,7 +44,15 @@ Once you are able to upload the official firmware you can try and upload Orca. F
   
 Once it's uploaded re-power the module and connect a grid or an arc. The following instructions assume you have a grid connected, for arc skip to [this chapter](#arcs). It's still helpful to read on though to understand the concepts behind Orca. Or just turn the encoders and see what happens!
   
-  
+###MAIN CONCEPT
+
+Orca (and its predecessor [BinaryArc](https://github.com/scanner-darkly/b-docs/wiki/Binary-Arc)) was inspired by the Blacet Binary Zone module. It's the old modular trick of mixing the outputs of several clock dividers to create a sequencer of sorts. Orca takes this concept much further by letting you control different parameters of the clock dividers to advance it beyond the basic binary structure.
+
+Here is how it works: there are 4 clock dividers, which I will refer to as 'tracks'. Each track runs on a different division of the master clock. They are like step sequencers in that they can be either 'on' or 'off'. Whichever tracks are 'on' on the current step get to decide which note gets played.
+
+There are 16 notes in a scale, so let's number them from 1 to 16. When no tracks are active note #1 is played. Each track has a weight assigned to it. This weight gets added to the note number when the track is 'on'. Here is an example: let's say the four tracks have weights of 1, 2, 4 and 8. Tracks #1 and #3 are currently active. That means that the note number will be 1 (the weight of track #1) + 4 (the weight of track #3). Note #5 will be played as the result.
+
+This simple concept can provide for a surprising number of combinations - and that's even before we add the ability to control different track parameters.  
   
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_general.png)
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
