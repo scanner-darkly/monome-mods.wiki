@@ -29,9 +29,22 @@ If you want to see what Orca would sound like in the context of a track take a l
 https://youtu.be/_SWJ90IlUSo  
 https://youtu.be/UHqt6QZfBww  
 https://youtu.be/Kx04OjNDQ9I  
+  
+###FIRMWARE UPDATE
 
-
-
+Download the latest Orca release from here: https://github.com/scanner-darkly/monome-mods/releases
+  
+I strongly suggest trying to upload the official white whale firmware first to make sure you are familiar with the procedure and everything is set up properly. Follow the official instructions located here: http://monome.org/docs/modular/update/
+  
+Once you are able to upload the official firmware you can try and upload Orca. For Mac I've included flash.command, so just follow the official instructions but run it from the folder where you placed the Orca release. For Windows instead of the commands listed in the official instructions execute this instead:
+  
+`dfu-programmer at32uc3b0256 erase`  
+`dfu-programmer at32uc3b0256 flash D:\Projects\monome\monome-mods\orca\orca.hex --suppress-bootloader-mem`  
+`dfu-programmer at32uc3b0256 start`  
+  
+Once it's uploaded re-power the module and connect a grid or an arc. The following instructions assume you have a grid connected, for arc skip to [this chapter](#arcs). It's still helpful to read on though to understand the concepts behind Orca. Or just turn the encoders and see what happens!
+  
+  
   
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_general.png)
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
