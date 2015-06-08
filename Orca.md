@@ -41,7 +41,7 @@ Some highlights:
   
 It might be easier to see what's going on in a video - there are specific tutorial videos which are linked in their respective sections, here is the complete playlist if you prefer to watch them in the appropriate order:
   
-https://www.youtube.com/playlist?list=PLMZROl1GNSMHJHpEsBsqqDx-G9nn9uAVI
+https://www.youtube.com/watch?v=WN6kVYBCYVU&list=PLMZROl1GNSMHJHpEsBsqqDx-G9nn9uAVI  
   
 If you want to see what Orca would sound like in the context of a track take a look at these:  
 
