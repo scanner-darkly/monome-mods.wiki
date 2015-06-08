@@ -54,7 +54,12 @@ There are 16 notes in a scale, so let's number them from 1 to 16. When no tracks
 
 This simple concept can provide for a surprising number of combinations - and that's even before we add the ability to control different track parameters.  
   
-![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_general.png)
+Before we talk about anything else let's make sure you're comfortable navigating the grid layout. No matter which screen you're on the grid is divided into 2 main parts. The top 4 rows stay the same no matter what page you're on. The bottom 4 rows are used for editing whatever page you have currently selected. 
+  
+The top part is divided into 3 main parts. The 3 columns on the left select one of the 12 modes, with the current mode highlighted so you know where you are. The 2 columns on the right is where you select which tracks are active for CV A and CV B (more info in the [CV](CV-A-|-CV-B) section). The rest is used to display the tracks to make it easier to visualize the effect of changing track parameters. The current step is on the right, 3rd column from the right.
+![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_general.png)  
+###TRACK PARAMETERS
+  
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_settings.png)
 ![randomize](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_randomize.png)
