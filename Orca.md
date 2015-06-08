@@ -1,4 +1,5 @@
 Note: this manual is for v2. For v1.x please see [[Orca archive]]  
+A preview of what's new in v2: https://www.youtube.com/watch?v=WN6kVYBCYVU  
 
 ###INTRODUCTION
 
@@ -97,6 +98,8 @@ Now if we set the reset to 3 again we'll get this:
 So if you see your track being constantly 'on' or 'off' try different variations of divisor/phase/reset until you get something interesting. 
   
 This leaves the last track parameter - chance. Chance means a track might not affect the note played even if it's on. The higher the chance, the more random it becomes. This is a nice way to add further variation.
+
+Track parameters can also be affected by the [randomize](#randomize) and [mutate](#mutate) features.
     
 **Video tutorial**: https://www.youtube.com/watch?v=hJNcCkiw8OY  
   
