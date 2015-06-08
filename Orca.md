@@ -176,9 +176,28 @@ The right 8 columns on the settings page is where you set the track weights. Eac
 By default Orca assigns binary numbers (1, 2, 4, 8). Depending on the notes changing any number even a little bit can make for interesting variations. This actually works well as a performance tool, so don't see the settings page as something you would just set and forget - it can change the generated notes and triggers dramatically. There is another feature that can affect the track weights - ['rotate weights'](#rotate-weights).
 
 **Video tutorial**: https://youtu.be/WjQ5IX4DiBE
-
-![randomize](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_randomize.png)
+  
+###RANDOMIZE
+![randomize](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_randomize.png)  
+Randomize feature allows you to change up to 4 randomly selected track parameters at once to new random values. To do that simply select the randomize mode and press anywhere in the bottom 4 rows. The vertical position determines how many parameters are changed (1-4) and the horizontal position determines the range of possible values between 1 and 16. The higher range will not necessarily provide more interesting or varied values - often the opposite is true. It's also fairly easy to get 'dead' tracks described in the [track parameters](#track- parameters) section when a track is always on or always off - it's easy to see when that happens if you watch the track display. If it does happen just randomize again, or adjust the track parameters as needed.
+  
+Only divisors | phase | resets are randomized. There is no point in randomizing chance :) Scales, trigger settings and track weights are also not changed.
+  
+**Video tutorial**: https://youtu.be/Y9ws18br26o  
+  
+###PRESETS
 ![presets](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_presets.png)
+The entire state, including all of the track parameters, CV and trigger settings, track weights, rotate and mutate sequencers and the global reset - everything can be stored in a preset.
+  
+There are 16 presets available. To save or load a preset switch to the preset mode by using the preset button. Each preset is represented by a 2x2 square with the currently selected preset highlighted. To load a preset just press anywhere in the square. To save a preset hold the preset mode button and press the preset you want to save to. Once saved it will blink to confirm, and it will become the current preset.
+  
+Any of the changes made after loading a preset are not stored until you explicitly save them to a preset - this is useful for adding variations and then jumping back to the original groove by reloading the preset. Switching between presets is instantaneous and is synced to the main clock, so presets can also be used for performance where you can store different variations and switch between them freely.
+  
+To store all of the 16 presets in flash memory double press the preset mode button. The sides of the grid will flash to confirm. You can also do this by pressing and holding the front button on the module. Stored presets will be automatically loaded next time you power up the module, and it will remember which preset you were on.
+  
+**Video tutorial**: https://youtu.be/Y9ws18br26o  
+
+
 ![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_rotate.png)
 ![mutate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_mutate.png)
 ![global reset](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_globalreset.png)
