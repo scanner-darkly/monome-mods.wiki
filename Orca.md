@@ -146,7 +146,37 @@ Scales can also be modified by the 'rotate scale' feature - see [this chapter](#
 
 **Video tutorial**: https://www.youtube.com/watch?v=oOWmvpT-aCc  
 
+###SETTINGS
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_settings.png)
+Orca generates 4 triggers. By default each trigger follows the corresponding track, but they can be configured to follow any other tracks or a combination of tracks. To configure select the settings page (it's also used for track-weights described below). 
+  
+The left 8 columns on the settings page are used for trigger configuration. Each trigger gets a row where you can select which tracks are used for that trigger and how they are combined. You can also mute each trigger individually.
+  
+Press the trig/gate button to select between the following trigger/gate types:
+- fire a trigger whenever the selected track changes its state from one to another
+- fire a trigger whenever the selected track changes its state to 'on'
+- a gate that follows the track state (high when the track is on, low when it's off)
+  
+The 'and/or' switch controls how multiple tracks are combined. By default it's 'or' (button unlit), which for the above trigger types would mean:
+- fire a trigger whenever either one of the selected tracks changes its state
+- fire a trigger whenever either one of the selected tracks changes to 'on'
+- a gate that is high whenever either one of the tracks is 'on'
+  
+If you select 'and' (the button is lit) it will change to the following:
+- fire a trigger only when all of the selected tracks change their state
+- fire a trigger only when all of the tracks change to 'on'
+- a gate is high only when all of the tracks are 'on'
+  
+The 'not' button inverses the logic.
+  
+The track selection area is highlighted when the corresponding track is on. Also, the mute and trig/gate type buttons are highlighted when the corresponding trigger is fired (or when the gate is high).
+  
+The right 8 columns on the settings page is where you set the track weights. Each row represents the weight assigned to the corresponding track, and the row is highlighted when the track is on. 
+  
+By default Orca assigns binary numbers (1, 2, 4, 8). Depending on the notes changing any number even a little bit can make for interesting variations. This actually works well as a performance tool, so don't see the settings page as something you would just set and forget - it can change the generated notes and triggers dramatically. There is another feature that can affect the track weights - ['rotate weights'](#rotate-weights).
+
+**Video tutorial**: https://youtu.be/WjQ5IX4DiBE
+
 ![randomize](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_randomize.png)
 ![presets](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_presets.png)
 ![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_rotate.png)
