@@ -57,6 +57,8 @@ This simple concept can provide for a surprising number of combinations - and th
 Before we talk about anything else let's make sure you're comfortable navigating the grid layout. No matter which screen you're on the grid is divided into 2 main parts. The top 4 rows stay the same no matter what page you're on. The bottom 4 rows are used for editing whatever page you have currently selected. 
   
 The top part is divided into 3 main parts. The 3 columns on the left select one of the 12 modes, with the current mode highlighted so you know where you are. The 2 columns on the right is where you select which tracks are active for CV A and CV B (more info in the [CV](CV-A-|-CV-B) section). The rest is used to display the tracks to make it easier to visualize the effect of changing track parameters. The current step is on the right, 3rd column from the right.
+
+**Video tutorial**: https://www.youtube.com/watch?v=hJNcCkiw8OY  
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_general.png)  
 ###TRACK PARAMETERS
   
@@ -95,7 +97,9 @@ Now if we set the reset to 3 again we'll get this:
 So if you see your track being constantly 'on' or 'off' try different variations of divisor/phase/reset until you get something interesting. 
   
 This leaves the last track parameter - chance. Chance means a track might not affect the note played even if it's on. The higher the chance, the more random it becomes. This is a nice way to add further variation.
-  
+    
+**Video tutorial**: https://www.youtube.com/watch?v=hJNcCkiw8OY  
+
   
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_settings.png)
