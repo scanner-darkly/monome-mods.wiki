@@ -196,9 +196,30 @@ Any of the changes made after loading a preset are not stored until you explicit
 To store all of the 16 presets in flash memory double press the preset mode button. The sides of the grid will flash to confirm. You can also do this by pressing and holding the front button on the module. Stored presets will be automatically loaded next time you power up the module, and it will remember which preset you were on.
   
 **Video tutorial**: https://youtu.be/Y9ws18br26o  
-
-
+  
+###ROTATE SCALE
 ![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_rotate.png)
+This one is an interesting one. What you have here is a 16 step sequencer that continues looping through the 16 steps, and on each step you can select a value of -2, -1, 1 or 2 (to remove a value just press on it again). When a step is reached that has a non zero value what happens is - the current scale is shifted up or down by the specified amount (it's wrapped, so when shifting up note #0 will be shifted to note #15).
+  
+This might sound just like one more parameter to FSU but in reality it sounds really interesting and distinct from every other parameter or variation Orca provides. This is perfect for creating self playing sequences.
+  
+To see the effect easier just switch to the scale mode - the scale mode button is directly to the left from the rotate scale mode button, so it's easy to remember. When you're not on the rotate scale page and rotation is applied the rotate mode button will blink to remind you it's active. So if your scale all of a sudden shifts while you're trying to edit it see if you have rotation enabled!
+  
+To remove all steps at once double press the rotate scale mode button.
+  
+**Video tutorial**: https://youtu.be/9nqQTGpJcEA  
+  
+###ROTATE WEIGHTS
+![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_rotate.png)
+Rotate weights works similarly to rotate scale - you have a 16 step sequencer where you can select values between -2 and 2, but instead of rotating the scale the active step will rotate the track weights. Since there are only 4 tracks having both -2 and 2 doesn't make sense as they both will have the same result, but I left it like this to make it consistent with rotate scale.
+  
+Again, to see the effect just press the button to the left from the rotate weights mode button - that's the settings page which will show you the track weights. 
+  
+To remove all steps at once double press the rotate weights mode button.
+  
+**Video tutorial**: https://youtu.be/9nqQTGpJcEA  
+  
+
 ![mutate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_mutate.png)
 ![global reset](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_globalreset.png)
 ![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_front.png)
