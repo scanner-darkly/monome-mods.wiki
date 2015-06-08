@@ -106,8 +106,38 @@ Not all tracks participate in note selection. This is how we create 2 different 
   
 You might want to have a track constantly 'on' for selected CV - to do so double press the corresponding track button and it will be on regardless whether the track itself is. To remove it just press the button again.
   
-
+###SCALES
   
+A 'scale' in Orca's meaning is a set of 16 predefined notes. The 4 tracks decide which note out of the 16 notes in the currently selected scale gets played. There are 16 scales in total, which are included in Orca's presets, so each preset can have its own set of 16 scales.
+  
+To edit the scales press the button in column 2, row 1 (I will refer to it as the scale mode button). This is also how you select the current scale - press and hold the scale mode button, and the bottom 4 rows will change to display a solid line on the bottom and a gradient line in row 6. The solid line is your 16 scales with the current one highlighted. To choose a different one just press the corresponding button while still holding the scale mode button. The gradient mode represents available scale presets - press any button in that row while holding the scale mode button, and the corresponding scale preset will be loaded into your current scale. The following presets are available:
+  
+- 1 ionian
+- 2 dorian
+- 3 phrygian
+- 4 lydian
+- 5 mixolydian
+- 6 aeolian
+- 7 locrian
+- 8 Ukrainian Dorian
+- 9 Persian
+- 10 Hungarian
+- 11 enigmatic
+- 12 Phrygian dominant
+- 13 Tritone 
+- 14 Acoustic 
+- 15 Altered 
+- 16 chromatic
+  
+You can also use the param knob on the module itself to select the current scale.
+  
+Back to editing - when you're on the scale editing page the bottom 4 rows are divided into the scale 4x4 block on the left and the note editing area on the right. The editing area displays the 4 notes from the currently selected row - simply press anywhere in the scale block to select a different row. The notes are represented vertically in the editing area to give you access to a full octave. The currently selected note for CV A is highlighted in the scale block (as well as the editing area if it's within the currently selected row). This is actually a good way to see how different tracks affect which note gets selected - try changing track parameters and which tracks are active for CV A and you'll see what I mean.
+  
+Editing notes is easy - simply select a note in the editing area. This gives you 12 different notes, a full octave. You do have more than one octave available though - just press the same note again to rotate through the octaves. The notes start with C but the actual tuning will depend on your oscillator settings. The lowest C does correspond to 0 volts.
+  
+You might not want to wait for the sequence to hit your note though, which is why there is a CV preview mode available. To enter it just press the scale mode button again (it will blink while the CV preview mode is active). To exit press the scale mode button again. In CV preview mode all triggers simply follow the master clock, and both CV A and CV B output the currently selected note, and the tracks are ignored. It's much easier to hear which notes are which in this mode - to hear a note just press on it. You can also select the current note by pressing on it in the scale block on the left.
+  
+Scales can also be modified by the 'rotate scale' feature - see [this chapter](#rotate-scale).  
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_settings.png)
 ![randomize](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_randomize.png)
