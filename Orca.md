@@ -152,15 +152,15 @@ To edit the scales press the button in column 2, row 1 (I will refer to it as th
 - 15 Altered 
 - 16 chromatic
   
-You can also use the param knob on the module itself to select the current scale.
+You can also use the param knob on the module itself to select the current scale. 
   
 Back to editing - when you're on the scale editing page the bottom 4 rows are divided into the scale 4x4 block on the left and the note editing area on the right. The editing area displays the 4 notes from the currently selected row - simply press anywhere in the scale block to select a different row. The notes are represented vertically in the editing area to give you access to a full octave. The currently selected note for CV A is highlighted in the scale block (as well as the editing area if it's within the currently selected row). This is actually a good way to see how different tracks affect which note gets selected - try changing track parameters and which tracks are active for CV A and you'll see what I mean.
   
-Editing notes is easy - simply select a note in the editing area. This gives you 12 different notes, a full octave. You do have more than one octave available though - just press the same note again to rotate through the octaves. The notes start with C but the actual tuning will depend on your oscillator settings. The lowest C does correspond to 0 volts.
+Editing notes is easy - simply select a note in the editing area. This gives you 12 different notes, a full octave. You do have more than one octave available though - just press the same note again to rotate through the octaves. The notes start with C but the actual tuning will depend on your oscillator settings. The lowest C does correspond to 0 volts. 
   
 You might not want to wait for the sequence to hit your note though, which is why there is a CV preview mode available. To enter it just press the scale mode button again (it will blink while the CV preview mode is active). To exit press the scale mode button again. In CV preview mode all triggers simply follow the master clock, and both CV A and CV B output the currently selected note, and the tracks are ignored. It's much easier to hear which notes are which in this mode - to hear a note just press on it. You can also select the current note by pressing on it in the scale block on the left.
   
-Scales can also be modified by the 'rotate scale' feature - see [this chapter](#rotate-scale).  
+Scales can also be modified by the 'rotate scale' feature - see [this chapter](#rotate-scale). When in CV preview mode rotate scale and rotate weights features are temporarily disabled.
 
 **Video tutorial**: https://www.youtube.com/watch?v=oOWmvpT-aCc  
 
@@ -263,6 +263,15 @@ To be added. For now check out the video tutorial: https://youtu.be/kyHGi3n2CK8
   
 ###MODULE CONTROLS
 ![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_front.png)
+  
+It's worth noting that the front panel button shares the same function for both grids and arcs when:
+- pressed and held - will save to flash memory
+- double pressed - will remove resets and mutations and reset counters to 0
+  
+But a single press has different functions for different devices:
+- on arc2 it switches the display between tracks 1&2 and 3&4
+- on arc4 it shows the currently selected arc presets for divisors / phase / CVA&B and chance
+- on grid it will show current counter values - to return just select any other page
   
 ###TIPS AND TRICKS
 coming soon!
