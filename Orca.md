@@ -107,7 +107,7 @@ Not all tracks participate in note selection. This is how we create 2 different 
 You might want to have a track constantly 'on' for selected CV - to do so double press the corresponding track button and it will be on regardless whether the track itself is. To remove it just press the button again.
   
 ###SCALES
-  
+![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
 A 'scale' in Orca's meaning is a set of 16 predefined notes. The 4 tracks decide which note out of the 16 notes in the currently selected scale gets played. There are 16 scales in total, which are included in Orca's presets, so each preset can have its own set of 16 scales.
   
 To edit the scales press the button in column 2, row 1 (I will refer to it as the scale mode button). This is also how you select the current scale - press and hold the scale mode button, and the bottom 4 rows will change to display a solid line on the bottom and a gradient line in row 6. The solid line is your 16 scales with the current one highlighted. To choose a different one just press the corresponding button while still holding the scale mode button. The gradient mode represents available scale presets - press any button in that row while holding the scale mode button, and the corresponding scale preset will be loaded into your current scale. The following presets are available:
@@ -138,7 +138,9 @@ Editing notes is easy - simply select a note in the editing area. This gives you
 You might not want to wait for the sequence to hit your note though, which is why there is a CV preview mode available. To enter it just press the scale mode button again (it will blink while the CV preview mode is active). To exit press the scale mode button again. In CV preview mode all triggers simply follow the master clock, and both CV A and CV B output the currently selected note, and the tracks are ignored. It's much easier to hear which notes are which in this mode - to hear a note just press on it. You can also select the current note by pressing on it in the scale block on the left.
   
 Scales can also be modified by the 'rotate scale' feature - see [this chapter](#rotate-scale).  
-![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
+
+**Video tutorial**: https://www.youtube.com/watch?v=oOWmvpT-aCc  
+
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_settings.png)
 ![randomize](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_randomize.png)
 ![presets](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_presets.png)
