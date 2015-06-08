@@ -40,20 +40,22 @@ I strongly suggest trying to upload the official white whale firmware first to m
 Once you are able to upload the official firmware you can try and upload Orca. For Mac I've included flash.command, so just follow the official instructions but run it from the folder where you placed the Orca release. For Windows instead of the commands listed in the official instructions execute this instead:
   
 `dfu-programmer at32uc3b0256 erase`  
-`dfu-programmer at32uc3b0256 flash D:\Projects\monome\monome-mods\orca\orca.hex --suppress-bootloader-mem`  
+`dfu-programmer at32uc3b0256 flash orca.hex --suppress-bootloader-mem`  
 `dfu-programmer at32uc3b0256 start`  
   
 Once it's uploaded re-power the module and connect a grid or an arc. The following instructions assume you have a grid connected, for arc skip to [this chapter](#arcs). It's still helpful to read on though to understand the concepts behind Orca. Or just turn the encoders and see what happens!
   
 ###MAIN CONCEPT
 
-Orca (and its predecessor [BinaryArc](https://github.com/scanner-darkly/b-docs/wiki/Binary-Arc)) was inspired by the Blacet Binary Zone module. It's the old modular trick of mixing the outputs of several clock dividers to create a sequencer of sorts. Orca takes this concept much further by letting you control different parameters of the clock dividers to advance it beyond the basic binary structure.
+Orca (and its predecessor [BinaryArc](https://github.com/scanner-darkly/b-docs/wiki/Binary-Arc)) was inspired by the [Blacet Binary Zone](http://www.blacet.com/BZmanualBasic.pdf) module. It's the old modular trick of mixing the outputs of several clock dividers to create a sequencer of sorts. Orca takes this concept much further by letting you control different parameters of the clock dividers to advance it beyond the basic binary structure.
 
 Here is how it works: there are 4 clock dividers, which I will refer to as 'tracks'. Each track runs on a different division of the master clock. They are like step sequencers in that they can be either 'on' or 'off'. Whichever tracks are 'on' on the current step get to decide which note gets played.
 
-There are 16 notes in a scale, so let's number them from 1 to 16. When no tracks are active note #1 is played. Each track has a weight assigned to it. This weight gets added to the note number when the track is 'on'. Here is an example: let's say the four tracks have weights of 1, 2, 4 and 8. Tracks #1 and #3 are currently active. That means that the note number will be 1 (the weight of track #1) + 4 (the weight of track #3). Note #5 will be played as the result.
+There are 16 notes in a scale, so let's number them from 0 to 15. When no tracks are active note #0 is played. Each track has a weight assigned to it. This weight gets added to the note number when the track is 'on'. Here is an example: let's say the four tracks have weights of 1, 2, 4 and 8. Tracks #1 and #3 are currently active. That means that the note number will be 1 (the weight of track #1) + 4 (the weight of track #3). Note #5 will be played as the result.
 
-This simple concept can provide for a surprising number of combinations - and that's even before we add the ability to control different track parameters.  
+This simple concept can provide for a surprising number of combinations - and that's even before we add the ability to control different track parameters. 
+
+You could also look at Orca as a 16 note sequencer that lets you play notes not just consecutively but in a non linear manner. This is similar to [Make Noise René](http://www.makenoisemusic.com/rene.shtml) module - they both use 16 notes, both are non linear in nature but they are different in how they determine the path to step through.
   
 Before we talk about anything else let's make sure you're comfortable navigating the grid layout. No matter which screen you're on the grid is divided into 2 main parts. The top 4 rows stay the same no matter what page you're on. The bottom 4 rows are used for editing whatever page you have currently selected. 
   
