@@ -60,6 +60,43 @@ The top part is divided into 3 main parts. The 3 columns on the left select one 
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_general.png)  
 ###TRACK PARAMETERS
   
+Each track is essentially a clock divider running on a different division of the main clock. The very first track parameter you can edit is the divisor. The divisor can be set to any value between 1 and 16. Since you can set each track to a different divisor polyrhythms are easily achieved.
+  
+Further variation can be added by setting the phase, the 2nd track parameter. Phase shifts a track behind the master clock by selected number of ticks. 
+  
+By default the sequence is free running - it doesn't reset. Instead, Orca recalculates its counters when you change any track parameters to keep everything running without glitches. This means that no tracks will be reset before they finish their sequence, no matter what divisors are chosen.
+  
+There is a way to lock a track into a shorter loop though - reset, the 3rd track parameter. It can be useful to either create shorter more repeatable sequences, or just to provide more rhythmic variation. Say, you have the divisor set to 2. The sequence produced will be as follows:
+  
+`001100110011...`  
+  
+Now let's set the reset to 3. Here is what happens to the sequence:
+  
+`001[resets]001[resets]001[resets]001...`  
+  
+This would be difficult to achieve with regular clock dividers.
+  
+What happens if the divisor is greater than the reset? The track will never be on - it just doesn't have the time to reach the "on" state as it resets before it happens. This is where phase comes in handy. Here is an example: let's say we set the divisor to 4. This will generate the following sequence:
+  
+`0000111100001111...`  
+  
+Now let's set the reset to 3. The sequence becomes:
+  
+`000[resets]000[resets]000...`  
+  
+Let's remove reset and set the phase to 1 - this will shift the track one tick behind the clock:
+  
+`100001111000011110...`  
+  
+Now if we set the reset to 3 again we'll get this:
+  
+`100[resets]100[resets]100...`
+  
+So if you see your track being constantly 'on' or 'off' try different variations of divisor/phase/reset until you get something interesting. 
+  
+This leaves the last track parameter - chance. Chance means a track might not affect the note played even if it's on. The higher the chance, the more random it becomes. This is a nice way to add further variation.
+  
+  
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_settings.png)
 ![randomize](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_randomize.png)
