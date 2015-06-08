@@ -2,22 +2,22 @@ Note: this is v2 manual. For v1.x please see [[Orca archive]]
 What's new in v2: https://www.youtube.com/watch?v=WN6kVYBCYVU  
 
 ###TABLE OF CONTENTS
-- [INTRODUCTION](#INTRODUCTION)
-- [FIRMWARE UPDATE](#FIRMWARE-UPDATE)
-- [MAIN CONCEPT](#MAIN-CONCEPT)
-- [TRACK PARAMETERS](#TRACK-PARAMETERS)
-- [CV A | CV B](#CV-A--CV-B)
-- [SCALES](#SCALES)
+- [INTRODUCTION](#introduction)
+- [FIRMWARE UPDATE](#firmware-update)
+- [MAIN CONCEPT](#main-concept)
+- [TRACK PARAMETERS](#track-parameters)
+- [CV A | CV B](#cv-a--cv-b)
+- [SCALES](#scales)
 - [SETTINGS](#settings)
-- [RANDOMIZE](#RANDOMIZE)
-- [PRESETS](#PRESETS)
-- [ROTATE SCALE](#ROTATE-SCALE)
-- [ROTATE WEIGHTS](#ROTATE-WEIGHTS)
-- [MUTATE](#MUTATE)
-- [GLOBAL RESET](#GLOBAL-RESET)
-- [ARCS](#ARCS)
-- [MODULE CONTROLS](#MODULE-CONTROLS)
-- [TIPS AND TRICKS](#TIPS-AND-RICKS)
+- [RANDOMIZE](#randomize)
+- [PRESETS](#presets)
+- [ROTATE SCALE](#rotate-scale)
+- [ROTATE WEIGHTS](#rotate-weights)
+- [MUTATE](#mutate)
+- [GLOBAL RESET](#global-reset)
+- [ARCS](#arcs)
+- [MODULE CONTROLS](#module-controls)
+- [TIPS AND TRICKS](#tips-and-tricks)
 
 ###INTRODUCTION
 
