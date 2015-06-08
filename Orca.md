@@ -99,6 +99,13 @@ So if you see your track being constantly 'on' or 'off' try different variations
 This leaves the last track parameter - chance. Chance means a track might not affect the note played even if it's on. The higher the chance, the more random it becomes. This is a nice way to add further variation.
     
 **Video tutorial**: https://www.youtube.com/watch?v=hJNcCkiw8OY  
+  
+###CV A | CV B
+
+Not all tracks participate in note selection. This is how we create 2 different voices that can compliment each other in interesting ways - you can specify which tracks participate in note selection for CV A and CV B separately. This is controlled by the the 2 columns on the right, first 4 rows - simply press the button corresponding to the track to include or exclude it. When the track is included and is active on the current step it will be highlighted.
+  
+You might want to have a track constantly 'on' for selected CV - to do so double press the corresponding track button and it will be on regardless whether the track itself is. To remove it just press the button again.
+  
 
   
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
