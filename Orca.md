@@ -61,7 +61,9 @@ Once you are able to upload the official firmware you can try and upload Orca. F
 `dfu-programmer at32uc3b0256 flash orca.hex --suppress-bootloader-mem`  
 `dfu-programmer at32uc3b0256 start`  
   
-Once it's uploaded re-power the module and connect a grid or an arc. The following instructions assume you have a grid connected, for arc skip to [this chapter](#arcs). It's still helpful to read on though to understand the concepts behind Orca. Or just turn the encoders and see what happens!
+Once it's uploaded re-power the module and connect a grid or an arc. The following instructions assume you have a grid connected, for arc skip to [this chapter](#arcs). It's still helpful to read on though to understand the concepts behind Orca. Or just turn the encoders and see what happens!  
+  
+When you start it for the first time it'll generate new random patterns whenever you turn it on, until you save presets.  
   
 ###MAIN CONCEPT
 
@@ -158,7 +160,7 @@ Back to editing - when you're on the scale editing page the bottom 4 rows are di
   
 Editing notes is easy - simply select a note in the editing area. This gives you 12 different notes, a full octave. You do have more than one octave available though - just press the same note again to rotate through the octaves. The notes start with C but the actual tuning will depend on your oscillator settings. The lowest C does correspond to 0 volts. 
   
-You might not want to wait for the sequence to hit your note though, which is why there is a CV preview mode available. To enter it just press the scale mode button again (it will blink while the CV preview mode is active). To exit press the scale mode button again. In CV preview mode all triggers simply follow the master clock, and both CV A and CV B output the currently selected note, and the tracks are ignored. It's much easier to hear which notes are which in this mode - to hear a note just press on it. You can also select the current note by pressing on it in the scale block on the left.
+You might not want to wait for the sequence to hit your note though, which is why there is a CV preview mode available. To enter it just press the scale mode button again (it will blink while the CV preview mode is active). To exit press the scale mode button again. In CV preview mode all triggers simply follow the master clock, and both CV A and CV B output the currently selected note, and the tracks are ignored. It's much easier to hear which notes are which in this mode - to hear a note just press on it. You can also select the current note by pressing on it in the scale block on the left. Trigger mutes also work when in CV preview mode (it'll disable CV preview when you switch to trigger settings but once you switch back to scale page CV preview will be active again).
   
 Scales can also be modified by the 'rotate scale' feature - see [this chapter](#rotate-scale). When in CV preview mode rotate scale and rotate weights features are temporarily disabled.
 
@@ -199,7 +201,9 @@ By default Orca assigns binary numbers (1, 2, 4, 8). Depending on the notes chan
 ![randomize](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_randomize.png)  
 Randomize feature allows you to change up to 4 randomly selected track parameters at once to new random values. To do that simply select the randomize mode and press anywhere in the bottom 4 rows. The vertical position determines how many parameters are changed (1-4) and the horizontal position determines the range of possible values between 1 and 16. The higher range will not necessarily provide more interesting or varied values - often the opposite is true. It's also fairly easy to get 'dead' tracks described in the [track parameters](#track-parameters) section when a track is always on or always off - it's easy to see when that happens if you watch the track display. If it does happen just randomize again, or adjust the track parameters as needed.
   
-Only divisors | phase | resets are randomized. There is no point in randomizing chance :) Scales, trigger settings and track weights are also not changed.
+Only divisors | phase | resets are randomized. There is no point in randomizing chance :) Scales, trigger settings and track weights are also not changed. 
+
+Some combinations of parameters can result in "dead" tracks - this is usually when a track has a divisor that is greater than the track's reset. If this happens Orca will try to come up with a different combination. This means that if you also have a global reset enabled some of the values might be limited to that (as having a divisor greater than the global reset might result in dead track as well).  
   
 **Video tutorial**: https://youtu.be/Y9ws18br26o  
   
@@ -241,7 +245,7 @@ To remove all steps at once double press the rotate weights mode button.
 ![mutate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_mutate.png)
 Mutate feature is a 64 step sequencer where each step can be on or off. When a step is on it triggers a mutation, which changes one randomly selected track parameter (divisor | phase | reset) by 1, either up or down.
   
-Mutate is another good feature for creating long slowly evolving sequences. 
+Mutate is another good feature for creating long slowly evolving sequences. Sometimes changes can result in "dead" tracks when a track is constantly off or on. Orca will actually make sure to avoid such changes as much as it can. It'll try up to 40 times, if it still can't mutate it will skip it but will try again next time.
   
 To remove all steps double press the mutate mode button.
   
