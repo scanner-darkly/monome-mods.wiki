@@ -199,13 +199,16 @@ By default Orca assigns binary numbers (1, 2, 4, 8). Depending on the notes chan
   
 ###RANDOMIZE
 ![randomize](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_randomize.png)  
-Randomize feature allows you to change up to 4 randomly selected track parameters at once to new random values. To do that simply select the randomize mode and press anywhere in the bottom 4 rows. The vertical position determines how many parameters are changed (1-4) and the horizontal position determines the range of possible values between 1 and 16. The higher range will not necessarily provide more interesting or varied values - often the opposite is true. It's also fairly easy to get 'dead' tracks described in the [track parameters](#track-parameters) section when a track is always on or always off - it's easy to see when that happens if you watch the track display. If it does happen just randomize again, or adjust the track parameters as needed.
-  
-Only divisors | phase | resets are randomized. There is no point in randomizing chance :) Scales, trigger settings and track weights are also not changed. 
 
-Some combinations of parameters can result in "dead" tracks - this is usually when a track has a divisor that is greater than the track's reset. If this happens Orca will try to come up with a different combination. This means that if you also have a global reset enabled some of the values might be limited to that (as having a divisor greater than the global reset might result in dead track as well).  
+Randomize feature allows you to randomize different track parameters. Simply select the randomize mode and press anywhere in the bottom 4 rows.  
   
-**Video tutorial**: https://youtu.be/Y9ws18br26o  
+The horizontal position determines the range of possible values between 1 and 16. The higher range will not necessarily provide more interesting or varied values - often the opposite is true. Some combinations of parameters can result in "dead" tracks - this is usually when a track has a divisor that is greater than the track's reset. If this happens Orca will try to come up with a different combination. This means that if you also have a global reset enabled some of the values might be limited to that (as having a divisor greater than the global reset might result in dead track as well).  
+  
+The vertical position determines how many track parameters are changed (1-4) - it will randomly select from the 4 divisors | phase | resets. In addition to that if you press in the bottom 2 rows track weights will also get randomized, and if you press in the bottom row the current scale will be rotated by a random number of steps.  
+  
+Scale notes, CV and trigger settings are not changed. If you want something completely random double press the randomize mode button. This will generate a completely random preset where every single parameter is selected randomly. In this particular case Orca will not try and redo "dead" tracks. More often than not the results are not that interesting but might be a good starting point.  
+  
+**Video tutorial**: TBA  
   
 ###PRESETS
 ![presets](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_presets.png)
@@ -217,7 +220,7 @@ Any of the changes made after loading a preset are not stored until you explicit
   
 To store all of the 16 presets in flash memory double press the preset mode button. The sides of the grid will flash to confirm. You can also do this by pressing and holding the front button on the module. Stored presets will be automatically loaded next time you power up the module, and it will remember which preset you were on.
   
-**Video tutorial**: https://youtu.be/Y9ws18br26o  
+**Video tutorial**: TBA  
   
 ###ROTATE SCALE
 ![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_rotate.png)
