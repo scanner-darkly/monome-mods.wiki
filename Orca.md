@@ -212,13 +212,21 @@ Scale notes, CV and trigger settings are not changed. If you want something comp
   
 ###PRESETS
 ![presets](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_presets.png)
+**NOTE: **in v2.1 the preset system was completely redone. The following is for v2.1 strictly. If you're on v2 I strongly recommend upgrading - you'll get 4 times as many presets, and you'll be able to use presets with arcs.  
+  
 The entire state, including all of the track parameters, CV and trigger settings, track weights, rotate and mutate sequencers and the global reset - everything can be stored in a preset.
   
-There are 16 presets available. To save or load a preset switch to the preset mode by using the preset button. Each preset is represented by a 2x2 square with the currently selected preset highlighted. To load a preset just press anywhere in the square. To save a preset hold the preset mode button and press the preset you want to save to. Once saved it will blink to confirm, and it will become the current preset.
+There are 8 banks of 8 presets available. To save or load a preset switch to the preset mode by using the preset button.  
   
-Any of the changes made after loading a preset are not stored until you explicitly save them to a preset - this is useful for adding variations and then jumping back to the original groove by reloading the preset. Switching between presets is instantaneous and is synced to the main clock, so presets can also be used for performance where you can store different variations and switch between them freely.
-  
-To store all of the 16 presets in flash memory double press the preset mode button. The sides of the grid will flash to confirm. You can also do this by pressing and holding the front button on the module. Stored presets will be automatically loaded next time you power up the module, and it will remember which preset you were on.
+The first 2 rows in the editing area show 8 banks (they look kinda like folders) with the currently selected bank highlighted. The bottom 2 rows show 8 squares representing the 8 presets in the current bank. To switch between presets or banks simply press on the bank or preset you want to switch to. Display will switch immediately while CVs and triggers will get updated at the next clock.
+
+Any changes you make get recorded into the preset, but not permanently until you save everything to flash. You can also switch between different banks and presets without losing your work, when you switch back your changes will be there (it will even remember the currently selected preset for each bank). What if you don't want to save changes? Simply reload the preset or the bank by double pressing it. This will reload it from flash (assuming you stored it previously). This is also important if you're using rotation or mutate features - they will modify certain parameters, and if you store to flash it will store the version that was mutated/rotated. If you don't want that make sure to reload the preset / bank from flash before you store! This might seem like a downside, but the benefit is - whenever you store to flash you store exactly what you're hearing. My advice is - if you created a preset you like simply copy it to another (or copy the whole bank) and then apply rotation / mutate to that - basically, have one preset or bank as your template, and then use another one as your performance one.
+
+To copy a preset press the source and while holding the button press the destination. You can copy to more than one preset at once, just press whichever presets you want to copy to while holding the button on the source preset. Same technique applies to copying banks.
+
+You can also select presets with arcs - the 4th encoder on arc4 or the CW movement on the 2nd encoder on arc2 selects a preset - you can select from all 64 presets available. First presets in each bank are highlighted to make it easier to see where you are.
+
+To store all of the 8 banks in flash memory double press the preset mode button. The sides of the grid will flash to confirm. You can also do this by pressing and holding the front button on the module. Stored presets will be automatically loaded next time you power up the module, and it will remember which bank and preset you were on.
   
 **Video tutorial**: TBA  
   
@@ -267,6 +275,8 @@ To return to free running mode just press the selected value again. Double press
 ###ARCS
 ![arcs](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_arcs.png)
 To be added. For now check out the video tutorial: https://youtu.be/kyHGi3n2CK8
+  
+NOTE: there is a couple of changes in v2.1. Chance control has been removed and replaced with CV A and B mixing. For arc4 the 4th encoder (or the 2nd encoder using CW movement for arc2) now selects a preset. There are 64 presets in total available (8 banks of 8 presets each, first preset in each bank is highlighted). Not only you can define presets with grids and then switch to arcs to select them, you can also use arcs to modify track parameters and the changes are applied to the currently selected preset - if you switch to a different one and then switch back your changes will be there! And you can store all presets to flash, so you can now use preset system without using a grid. Another change in v2.1 - a single press on the front panel button would show the current values for 1 second on arc4 - now it will switch between showing the tracks and showing the values, so if you prefer to see the current values (very helpful when dealing with presets) you can just see them without the display switching back to tracks.  
   
 ###MODULE CONTROLS
 ![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_front.png)
