@@ -16,6 +16,7 @@ What's new in v2: https://www.youtube.com/watch?v=WN6kVYBCYVU
 - [MUTATE](#mutate)
 - [GLOBAL RESET](#global-reset)
 - [ARCS](#arcs)
+- [TELETYPE INTEGRATION](#teletype-integration)
 - [MODULE CONTROLS](#module-controls)
 - [TIPS AND TRICKS](#tips-and-tricks)
 
@@ -277,6 +278,34 @@ To return to free running mode just press the selected value again. Double press
 To be added. For now check out the video tutorial: https://youtu.be/kyHGi3n2CK8
   
 NOTE: there is a couple of changes in v2.1. Chance control has been removed and replaced with CV A and B mixing. For arc4 the 4th encoder (or the 2nd encoder using CW movement for arc2) now selects a preset. There are 64 presets in total available (8 banks of 8 presets each, first preset in each bank is highlighted). Not only you can define presets with grids and then switch to arcs to select them, you can also use arcs to modify track parameters and the changes are applied to the currently selected preset - if you switch to a different one and then switch back your changes will be there! And you can store all presets to flash, so you can now use preset system without using a grid. Another change in v2.1 - a single press on the front panel button would show the current values for 1 second on arc4 - now it will switch between showing the tracks and showing the values, so if you prefer to see the current values (very helpful when dealing with presets) you can just see them without the display switching back to tracks.  
+  
+###TELETYPE INTEGRATION
+  
+Will post proper documentation in a bit, for now just a short description. Please note you will need to update both Teletype and Orca firmwares (the next official Teletype firmware will include Orca support). You will lose your Teletype scenes (as well as the default ones) and Orca presets, unfortunately, but you can restore the default Teletype scenes by re-uploading the official firmware.  
+  
+You can now individually clock each track. The master clock will still advance all tracks - disable it by inserting a dummy patch cable into the clock input. There are also other subtle differences between how things work when controlled from grid vs being controlled from teletype which I will describe later.  
+  
+**II OR.CLK [track 0-3]** - advance specified track  
+**II OR.RST [track 0-3]** - reset specified track  
+**II OR.GRST [any number]** - reset all tracks (i should make use of the parameter eventually...)  
+  
+**II OR.TRK [track#]** - select which track will be affected  
+**II OR.DIV [value]** - set the divisor for selected track 1..16  
+**II OR.PHASE [value]** - set the phase for selected track 0..16  
+**II OR.WGT [value]** - set the weight for selected track 0..16  
+**II OR.MUTE [0 unmutes, any other value mutes]** - mute selected trigger  
+**II OR.SCALE [value]** - select scale 0..15  
+  
+**II OR.BANK [value]** - select bank 0..7  
+**II OR.PRESET [value]** - select preset 0..7  
+**II OR.RELOAD [0 - current preset, 1 - current bank, 2 - all banks]** - reload preset or bank  
+  
+**II OR.ROTS [value]** - rotate scale by specified amount  
+**II OR.ROTW [value]** - rotate weight by specified amount  
+  
+**II OR.CVA  [value]** - select tracks for CV A, 0..15 value where bits correspond to tracks  
+**II OR.CVB  [value]** - select tracks for CV A, 0..15 value where bits correspond to tracks  
+  
   
 ###MODULE CONTROLS
 ![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_front.png)
