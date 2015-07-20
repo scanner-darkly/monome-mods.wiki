@@ -281,9 +281,17 @@ NOTE: there is a couple of changes in v2.1. Chance control has been removed and 
   
 ###TELETYPE INTEGRATION
   
-Will post proper documentation in a bit, for now just a short description. Please note you will need to update both Teletype and Orca firmwares (the next official Teletype firmware will include Orca support). You will lose your Teletype scenes (as well as the default ones) and Orca presets, unfortunately, but you can restore the default Teletype scenes by re-uploading the official firmware.  
+**IMPORTANT:** you will need to update both Teletype and Orca firmwares (the next official Teletype firmware will include Orca support). You will lose your Teletype scenes (as well as the default ones) and Orca presets, unfortunately, but you can restore the default Teletype scenes by re-uploading the official firmware.  
   
-You can now individually clock each track. The master clock will still advance all tracks - disable it by inserting a dummy patch cable into the clock input. There are also other subtle differences between how things work when controlled from grid vs being controlled from teletype which I will describe later.  
+If you have your white whale connected to Teletype module you can now control Orca from both grid/arc and Teletype. There are still things you can only do on a grid, but Teletype will let you do stuff you wouldn't be able to achieve by using Orca alone. Please note that you should be able to have 2 white whales connected at the same time, one running the white whale firmware and another one running Orca, and both should work and respond to their respective commands - I haven't tried that yet, but the code was done with such scenario in mind.  
+  
+The main feature that TT integration brings is the ability to individually clock each track, so now you are free to run them on completely independent triggers instead of just having divisions of the master clock. The master clock will still advance all four tracks, so you can use it in addition to individual clocks to create even more complex sequences. If you don't want that simply insert a dummy patch cable into the clock input. The master clock will also be used for the rotate and mutate sequencers and the global length defined using the grid.  
+  
+Another difference - certain changes affect the outputs immediately when done through the Teletype, as opposed to the grid/arc where they are applied at the next master clock. The idea is that when using a controller quantizing to the clock helps avoid abrupt changes to make for a smoother performance, and with Teletype it's more likely to be tightly synced with the rest of a patch. Having said that if you don't want it quantized when performing this is one way to achieve that - connect your Walk or Pressure Points or some other manual gate generator to Teletype and use Orca remote commands.  
+  
+As with normal Orca operation any changes made by the remote commands will get stored if you save to flash. If you don't want that you will need to reload each preset or bank that was changed (double press preset/bank buttons to reload). You can also reload a preset, a complete bank or all 8 banks with the OR.RELOAD command - this is a good candidate for your Initial script so that any changes from the remote commands can be reset by simply reloading the scene.  
+  
+All values are wrapped automatically, unless specified otherwise. For instance, the valid range for OR.PRESET is 0..7 so if you specify 8 it'll simply select preset 0, 9 will select preset 1 etc etc. This allows you to re-use other variables without scaling them. You can even use negative values, but those are wrapped in the opposite direction: -1 will select preset 1, -2 will select preset 2 etc. This can be used to an interesting effect if you, say, do a loop from a negative number to a positive.  
   
 **II OR.CLK [track 0-3]** - advance specified track  
 **II OR.RST [track 0-3]** - reset specified track  
