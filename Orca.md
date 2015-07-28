@@ -291,29 +291,29 @@ Another difference - certain changes affect the outputs immediately when done th
   
 As with normal Orca operation any changes made by the remote commands will get stored if you save to flash. If you don't want that you will need to reload each preset or bank that was changed (double press preset/bank buttons to reload). You can also reload a preset, a complete bank or all 8 banks with the OR.RELOAD command - this is a good candidate for your Initial script so that any changes from the remote commands can be reset by simply reloading the scene.  
   
-All values are wrapped automatically, unless specified otherwise. For instance, the valid range for OR.PRESET is 0..7 so if you specify 8 it'll simply select preset 0, 9 will select preset 1 etc etc. This allows you to re-use other variables without scaling them. You can even use negative values, but those are wrapped in the opposite direction: -1 will select preset 1, -2 will select preset 2 etc. This can be used to an interesting effect if you, say, do a loop from a negative number to a positive.  
+All values are wrapped automatically, unless specified otherwise. For instance, the valid range for OR.PRESET is 0..7 so if you specify 8 it'll simply select preset 0, 9 will select preset 1 etc etc. This allows you to re-use other variables without scaling them. You can even use negative values, but those are wrapped in the opposite direction: -1 will select preset 1, -2 will select preset 2 etc. This can be used to an interesting effect if you, say, do a loop from a negative number to a positive. So, basically, any value is okay to use, and the ranges specified below are simply to show what the normal range is for that particular command.  
   
-**II OR.CLK [track 0-3]** - advance specified track  
-**II OR.RST [track 0-3]** - reset specified track  
-**II OR.GRST [any number]** - reset all tracks (i should make use of the parameter eventually...)  
+**II OR.CLK [track 0..3]** - advance specified track  
+**II OR.RST [track 0..3]** - reset specified track  
+**II OR.GRST [any number]** - reset all tracks (parameter doesn't matter but needs to be provided)  
   
-**II OR.TRK [track#]** - select which track will be affected  
-**II OR.DIV [value]** - set the divisor for selected track 1..16  
-**II OR.PHASE [value]** - set the phase for selected track 0..16  
-**II OR.WGT [value]** - set the weight for selected track 0..16  
-**II OR.MUTE [0 unmutes, any other value mutes]** - mute selected trigger  
-**II OR.SCALE [value]** - select scale 0..15  
+**II OR.TRK [track # 0..3]** - select track to be modified by the following commands  
+**II OR.DIV [value 1..16]** - set the divisor for selected track  
+**II OR.PHASE [value 0..16]** - set the phase for selected track  
+**II OR.WGT [value 1..8]** - set the weight for selected track  
+**II OR.MUTE [0 to unmute, any other value to mute]** - mute | unmute selected trigger  
+**II OR.SCALE [value 0..15]** - select scale  
   
-**II OR.BANK [value]** - select bank 0..7  
-**II OR.PRESET [value]** - select preset 0..7  
+**II OR.BANK [value 0..7]** - select bank  
+**II OR.PRESET [value 0..7]** - select preset  
 **II OR.RELOAD [0 - current preset, 1 - current bank, 2 - all banks]** - reload preset or bank  
   
-**II OR.ROTS [value]** - rotate scale by specified amount  
-**II OR.ROTW [value]** - rotate weight by specified amount  
+**II OR.ROTS [value -15..15]** - rotate scale by specified amount, positive values rotate up, negative values rotate down  
+**II OR.ROTW [value -3..3]** - rotate weight by specified amount, positive values rotate up, negative values rotate down  
   
-**II OR.CVA  [value]** - select tracks for CV A, 0..15 value where bits correspond to tracks  
-**II OR.CVB  [value]** - select tracks for CV A, 0..15 value where bits correspond to tracks  
-  
+**II OR.CVA  [value]** - select tracks for CV A, see note below  
+**II OR.CVB  [value]** - select tracks for CV B, see note below  
+For CV selection positive numbers are converted to binary with each bit specifying a track, so, for instance, 12 gets converted to binary 1100 so tracks 1&2 are included and tracks 3&4 are excluded. Negative numbers are actually treated kinda like binary representation, so using the example above you could alternatively specify it as -1100. Negative numbers also give you the ability to specify when a track is constantly on - just use 2 instead of 1, so if you use do II OR.CVA -2001 CVA will be affected by track 4 and will act as if track 1 is always on, and tracks 2&3 will not be used.
   
 ###MODULE CONTROLS
 ![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_front.png)
