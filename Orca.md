@@ -291,21 +291,21 @@ Another difference - certain changes affect the outputs immediately when done th
   
 As with normal Orca operation any changes made by the remote commands will get stored if you save to flash. If you don't want that you will need to reload each preset or bank that was changed (double press preset/bank buttons to reload). You can also reload a preset, a complete bank or all 8 banks with the OR.RELOAD command - this is a good candidate for your Initial script so that any changes from the remote commands can be reset by simply reloading the scene.  
   
-All values are wrapped automatically, unless specified otherwise. For instance, the valid range for OR.PRESET is 0..7 so if you specify 8 it'll simply select preset 0, 9 will select preset 1 etc etc. This allows you to re-use other variables without scaling them. You can even use negative values, but those are wrapped in the opposite direction: -1 will select preset 1, -2 will select preset 2 etc. This can be used to an interesting effect if you, say, do a loop from a negative number to a positive. So, basically, any value is okay to use, and the ranges specified below are simply to show what the normal range is for that particular command.  
+All values are wrapped automatically, unless specified otherwise. For instance, the valid range for OR.PRESET is 1..8 so if you specify 9 it'll simply select preset 0, 10 will select preset 1 etc etc. This allows you to re-use other variables without scaling them. You can even use 0 or negative values, but those are wrapped in the opposite direction: 0 will select preset 2, -1 will select preset 3 etc. This can be used to an interesting effect if you, say, do a loop from a negative number to a positive. So, basically, any value is okay to use, and the ranges specified below are simply to show what the normal range is for that particular command. [actually, looks like there might be a bug in TT where negative values passed to remote commands are wrong, you can still use them but they won't be wrapped as described above, i will investigate]
   
-**II OR.CLK [track 0..3]** - advance specified track  
-**II OR.RST [track 0..3]** - reset specified track  
+**II OR.CLK [track 1..4]** - advance specified track  
+**II OR.RST [track 1..4]** - reset specified track  
 **II OR.GRST [any number]** - reset all tracks (parameter doesn't matter but needs to be provided)  
   
-**II OR.TRK [track # 0..3]** - select track to be modified by the following commands  
+**II OR.TRK [track # 1..4]** - select track to be modified by the following commands  
 **II OR.DIV [value 1..16]** - set the divisor for selected track  
 **II OR.PHASE [value 0..16]** - set the phase for selected track  
 **II OR.WGT [value 1..8]** - set the weight for selected track  
 **II OR.MUTE [0 to unmute, any other value to mute]** - mute | unmute selected trigger  
-**II OR.SCALE [value 0..15]** - select scale  
+**II OR.SCALE [value 1..16]** - select scale  
   
-**II OR.BANK [value 0..7]** - select bank  
-**II OR.PRESET [value 0..7]** - select preset  
+**II OR.BANK [value 1..8]** - select bank  
+**II OR.PRESET [value 1..8]** - select preset  
 **II OR.RELOAD [0 - current preset, 1 - current bank, 2 - all banks]** - reload preset or bank  
   
 **II OR.ROTS [value -15..15]** - rotate scale by specified amount, positive values rotate up, negative values rotate down  
