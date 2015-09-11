@@ -209,7 +209,7 @@ The vertical position determines how many track parameters are changed (1-4) - i
   
 Scale notes, CV and trigger settings are not changed. If you want something completely random double press the randomize mode button. This will generate a completely random preset where every single parameter is selected randomly. In this particular case Orca will not try and redo "dead" tracks. More often than not the results are not that interesting but might be a good starting point.  
   
-**Video tutorial**: TBA  
+**Video tutorial**: https://www.youtube.com/watch?v=-O6W1BDFjlg  
   
 ###PRESETS
 ![presets](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_presets.png)
@@ -229,7 +229,7 @@ You can also select presets with arcs - the 4th encoder on arc4 or the CW moveme
 
 To store all of the 8 banks in flash memory double press the preset mode button. The sides of the grid will flash to confirm. You can also do this by pressing and holding the front button on the module. Stored presets will be automatically loaded next time you power up the module, and it will remember which bank and preset you were on.
   
-**Video tutorial**: TBA  
+**Video tutorial**: https://www.youtube.com/watch?v=-O6W1BDFjlg  
   
 ###ROTATE SCALE
 ![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_rotate.png)
