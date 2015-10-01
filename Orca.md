@@ -37,7 +37,7 @@ Some highlights:
 - you can start with a simple sequence and very quickly morph it in many different ways
 - can be clocked internally or externally
 - 16 scales are available with the ability to edit each one
-- 16 presets are available which store the entire state including 16 scales, and switching between presets is instantaneous 
+- 8 banks of 8 presets each are available which store the entire state including 16 scales, and switching between presets is instantaneous 
 - all presets can be stored in flash memory and will be loaded on power up
   
 It might be easier to see what's going on in a video - there are specific tutorial videos which are linked in their respective sections, here is the complete playlist if you prefer to watch them in the appropriate order:
