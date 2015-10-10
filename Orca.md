@@ -56,11 +56,15 @@ Download the latest Orca release from here: https://github.com/scanner-darkly/mo
   
 I strongly suggest trying to upload the official white whale firmware first to make sure you are familiar with the procedure and everything is set up properly. Follow the official instructions located here: http://monome.org/docs/modular/update/
   
-Once you are able to upload the official firmware you can try and upload Orca. For Mac I've included flash.command, so just follow the official instructions but run it from the folder where you placed the Orca release. For Windows instead of the commands listed in the official instructions execute this instead:
+Once you are able to upload the official firmware you can try and upload Orca. For Mac I've included the flash.command, so just follow the official instructions but run it from the folder where you placed the Orca release. For Windows instead of the commands listed in the official instructions execute these commands instead:
   
 `dfu-programmer at32uc3b0256 erase`  
 `dfu-programmer at32uc3b0256 flash orca.hex --suppress-bootloader-mem`  
 `dfu-programmer at32uc3b0256 start`  
+  
+If you get the message "dfu-programmer: no device present" it is likely due to the module not being recognized as a USB device. Try repeating the cycle - power down the module, press and hold the front button and power it on. If that doesn't help try other suggestions listed here: http://monome.org/docs/modular/update/.
+  
+If you tried executing the included flash.command and got an error message about insufficient privileges it might be due to the OS not wanting to run a script that was downloaded. In this case just use a simple text editor to create and save flash.command file with the content copied from here: https://github.com/scanner-darkly/monome-mods/blob/master/orca/flash.command
   
 Once it's uploaded re-power the module and connect a grid or an arc. The following instructions assume you have a grid connected, for arc skip to [this chapter](#arcs). It's still helpful to read on though to understand the concepts behind Orca. Or just turn the encoders and see what happens!  
   
