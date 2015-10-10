@@ -334,5 +334,15 @@ But a single press has different functions for different devices:
 - on grid it will show current counter values - to return just select any other page
   
 ###TIPS AND TRICKS
-coming soon!
   
+**Linear sequencer**
+  
+You can use Orca as a typical linear sequencer with up to 16 steps. This is also a good starting point.
+- remove any rotation / mutation steps by double pressing the rotate scale, rotate weights and mutate page buttons  
+- open the Settings page https://github.com/scanner-darkly/monome-mods/wiki/Orca#settings and set the track weights to 1, 2, 4 and 8, starting from the top  
+- set divisors to 1, 2, 4 and 8 as well  
+- set phase, reset and chance for each track to 0  
+- that's it! now Orca should step through the scale notes consecutively  
+- you can use the global reset to specify the number of steps  
+  
+... more tips to be added  
