@@ -27,7 +27,7 @@ Orca is, technically speaking, a polyrhythmic non linear note and beat generator
   
 You could use it as a plain boring sequencer too, but it's much more fun to morph your sequences in a way that is not possible with ordinary sequencers.
   
-Orca is an alternative firmware designed to run on monome white whale module using either a grid or an arc as a controller. Big shout-out to monome for making their platform open source which made developing Orca not just possible, but easy and fun. And they're nice people too!
+Orca is an alternative firmware designed to run on monome white whale module using either a grid or an arc as a controller. It works best with varibright grid 128 or arc 4 but special consideration was made to also support arc 2 and non VB grids (bigger grids will work too, but while it'll work on grid 64 it won't be very usable). Big shout-out to monome for making their platform open source which made developing Orca not just possible, but easy and fun. And they're nice people too!
   
 Some highlights:
   
@@ -145,28 +145,28 @@ A 'scale' in Orca's meaning is a set of 16 predefined notes. The 4 tracks decide
   
 To edit the scales press the button in column 2, row 1 (I will refer to it as the scale mode button). This is also how you select the current scale - press and hold the scale mode button, and the bottom 4 rows will change to display a solid line on the bottom and a gradient line in row 6. The solid line is your 16 scales with the current one highlighted. To choose a different one just press the corresponding button while still holding the scale mode button. The gradient mode represents available scale presets - press any button in that row while holding the scale mode button, and the corresponding scale preset will be loaded into your current scale. The following presets are available:
   
-- 1 ionian
-- 2 dorian
-- 3 phrygian
-- 4 lydian
-- 5 mixolydian
-- 6 aeolian
-- 7 locrian
+- 1 Ionian
+- 2 Dorian
+- 3 Phrygian
+- 4 Lydian
+- 5 Mixolydian
+- 6 Aeolian
+- 7 Locrian
 - 8 Ukrainian Dorian
 - 9 Persian
 - 10 Hungarian
-- 11 enigmatic
+- 11 Enigmatic
 - 12 Phrygian dominant
 - 13 Tritone 
 - 14 Acoustic 
 - 15 Altered 
-- 16 chromatic
+- 16 Chromatic
   
 You can also use the param knob on the module itself to select the current scale. 
   
 Back to editing - when you're on the scale editing page the bottom 4 rows are divided into the scale 4x4 block on the left and the note editing area on the right. The editing area displays the 4 notes from the currently selected row - simply press anywhere in the scale block to select a different row. The notes are represented vertically in the editing area to give you access to a full octave. The currently selected note for CV A is highlighted in the scale block (as well as the editing area if it's within the currently selected row). This is actually a good way to see how different tracks affect which note gets selected - try changing track parameters and which tracks are active for CV A and you'll see what I mean.
   
-Editing notes is easy - simply select a note in the editing area. This gives you 12 different notes, a full octave. You do have more than one octave available though - just press the same note again to rotate through the octaves. The notes start with C but the actual tuning will depend on your oscillator settings. The lowest C does correspond to 0 volts. 
+Editing notes is easy - simply select a note in the editing area. This gives you 12 different notes, a full octave. You do have more than one octave available though - just press the same note again to rotate through 3 octaves. The notes start with C but the actual tuning will depend on your oscillator settings. The lowest C does correspond to 0 volts. **Note**: this was changed starting with v.2.4 - Orca now supports a 5 octave range, and to switch octaves you press and hold the note and then press the button above or to the right to go octave up, and you press the button below or to the left to go octave down. The old way to rotate through octaves is disabled.
   
 You might not want to wait for the sequence to hit your note though, which is why there is a CV preview mode available. To enter it just press the scale mode button again (it will blink while the CV preview mode is active). To exit press the scale mode button again. In CV preview mode all triggers simply follow the master clock, and both CV A and CV B output the currently selected note, and the tracks are ignored. It's much easier to hear which notes are which in this mode - to hear a note just press on it. You can also select the current note by pressing on it in the scale block on the left. Trigger mutes also work when in CV preview mode (it'll disable CV preview when you switch to trigger settings but once you switch back to scale page CV preview will be active again).
   
@@ -352,4 +352,9 @@ You can use Orca as a typical linear sequencer with up to 16 steps. This is also
 - that's it! now Orca should step through the scale notes consecutively  
 - you can use the global reset to specify the number of steps  
   
+**Troubleshooting**
+  
+- If it intermittently jumps between 2 scales try moving the module knob - sometimes when it sits right between 2 values it can cause that. You can also tell by Orca briefly switching to showing the current scale on grid/arc when this happens. If you're using a grid you can completely prevent this from happening by turning the knob completely CW or CCW and then using the grid to select the current scale.  
+  
 ... more tips to be added  
+  
