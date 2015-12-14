@@ -17,6 +17,7 @@ What's new in v2: https://www.youtube.com/watch?v=WN6kVYBCYVU
 - [GLOBAL RESET](#global-reset)
 - [ARCS](#arcs)
 - [TELETYPE INTEGRATION](#teletype-integration)
+- [USB STORAGE](#usb-storage)
 - [MODULE CONTROLS](#module-controls)
 - [TIPS AND TRICKS](#tips-and-tricks)
 
@@ -38,7 +39,7 @@ Some highlights:
 - can be clocked internally or externally
 - 16 scales are available with the ability to edit each one
 - 8 banks of 8 presets each are available which store the entire state including 16 scales, and switching between presets is instantaneous 
-- all presets can be stored in flash memory and will be loaded on power up
+- all presets can be stored in flash memory and/or USB stick and will be loaded on power up
   
 It might be easier to see what's going on in a video - there are specific tutorial videos which are linked in their respective sections, here is the complete playlist if you prefer to watch them in the appropriate order:
   
@@ -56,6 +57,8 @@ Download the latest Orca release from here: https://github.com/scanner-darkly/mo
   
 I strongly suggest trying to upload the official white whale firmware first to make sure you are familiar with the procedure and everything is set up properly. Follow the official instructions located here: http://monome.org/docs/modular/update/
   
+**IMPORTANT**: if you're upgrading from an older version of Orca you will lose all your presets. If you have v.2.4 or higher you can save your presets to a USB stick and then restore them after upgrading the firmware (see [this section](#usb-storage) for details).  
+  
 Once you are able to upload the official firmware you can try and upload Orca. For Mac I've included the flash.command, so just follow the official instructions but run it from the folder where you placed the Orca release. For Windows instead of the commands listed in the official instructions execute these commands instead:
   
 `dfu-programmer at32uc3b0256 erase`  
@@ -66,7 +69,7 @@ If you get the message "dfu-programmer: no device present" it is likely due to t
   
 If you tried executing the included flash.command and got an error message about insufficient privileges it might be due to the OS not wanting to run a script that was downloaded. In this case just use a simple text editor to create and save flash.command file with the content copied from here: https://github.com/scanner-darkly/monome-mods/blob/master/orca/flash.command
   
-Once it's uploaded re-power the module and connect a grid or an arc. The following instructions assume you have a grid connected, for arc skip to [this chapter](#arcs). It's still helpful to read on though to understand the concepts behind Orca. Or just turn the encoders and see what happens!  
+Once it's uploaded re-power the module and connect a grid or an arc. The following instructions assume you have a grid connected, for arc skip to [this section](#arcs). It's still helpful to read on though to understand the concepts behind Orca. Or just turn the encoders and see what happens!  
   
 When you start it for the first time it'll generate new random patterns whenever you turn it on, until you save presets.  
   
@@ -167,7 +170,7 @@ Editing notes is easy - simply select a note in the editing area. This gives you
   
 You might not want to wait for the sequence to hit your note though, which is why there is a CV preview mode available. To enter it just press the scale mode button again (it will blink while the CV preview mode is active). To exit press the scale mode button again. In CV preview mode all triggers simply follow the master clock, and both CV A and CV B output the currently selected note, and the tracks are ignored. It's much easier to hear which notes are which in this mode - to hear a note just press on it. You can also select the current note by pressing on it in the scale block on the left. Trigger mutes also work when in CV preview mode (it'll disable CV preview when you switch to trigger settings but once you switch back to scale page CV preview will be active again).
   
-Scales can also be modified by the 'rotate scale' feature - see [this chapter](#rotate-scale). When in CV preview mode rotate scale and rotate weights features are temporarily disabled.
+Scales can also be modified by the 'rotate scale' feature - see [this section](#rotate-scale). When in CV preview mode rotate scale and rotate weights features are temporarily disabled.
 
 **Video tutorial**: https://www.youtube.com/watch?v=oOWmvpT-aCc  
 
@@ -320,6 +323,10 @@ All values are wrapped automatically, unless specified otherwise. For instance, 
 For CV selection positive numbers are converted to binary with each bit specifying a track, so, for instance, 12 gets converted to binary 1100 so tracks 1&2 are included and tracks 3&4 are excluded. Negative numbers are actually treated kinda like binary representation, so using the example above you could alternatively specify it as -1100. Negative numbers also give you the ability to specify when a track is constantly on - just use 2 instead of 1, so if you use do II OR.CVA -2001 CVA will be affected by track 4 and will act as if track 1 is always on, and tracks 2&3 will not be used.
   
 **Video demo**: https://www.youtube.com/watch?v=poFGoD5L_uU  
+  
+###USB STORAGE
+  
+TBA
   
 ###MODULE CONTROLS
 ![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_front.png)
