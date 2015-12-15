@@ -329,13 +329,138 @@ For CV selection positive numbers are converted to binary with each bit specifyi
 Starting with v2.4 you can store Orca presets to a USB stick. There are several ways to do so. If you insert a USB stick into the USB port before powering up here is what will happen when you turn it on:  
 - Orca will load the content of flash memory
 - Orca will save it to a file on USB stick
-- if there is a file called orca.txt it will load it
-  
-You can also store to a USB stick at any time by inserting it and then pressing and holding the front panel button - this will save to both the flash memory and the USB stick. You can do this at any time. 
+- if there is a file called orca.txt it will load it, otherwise it will use whatever was in flash.
+Orca won't start until reading/writing is done which can take 30-60 seconds - it helps to have a USB stick with LED indicating activity.  
+   
+You can also store to a USB stick at any time by inserting it and then pressing and holding the front panel button - this will save to both the flash memory and the USB stick. You can do this at any time. Orca might slow down a bit while it's saving.
   
 Orca saves everything - all 64 presets as well as the predefined sets for arc and the 16 shareable scales. USB stick is expected to be FAT32 formatted (same as Teletype). It will store into files named orca_s0.txt all the way up to orca_s9.txt. If you continue saving after that it will just keep overwriting orca_s9.txt, so if you expect to save more often make sure to move your files from USB stick to a hard drive. For loading it will look for a file named orca.txt, so just copy one of the saved files with that name and it will load it.  
   
-to be added: the file format - it's text so easy to read / edit!  
+It's also easy to edit it or create your own file as it's a text format which can be edited with a notepad (it doesn't use Windows style line endings, so if it looks like one line try opening it in something like notepad++). The file format is pretty self explanatory:
+- all spaces and tabs are ignored, even within words or numbers
+- any unrecognized keywords are ignored as well
+- the parameter and the value must be separated by a colon
+- sets must be separated by commas
+- any values below the normal range will be given the smallest possible value (or the largest if above)
+- values for parameters like track or gate selection must be padded binary numbers where the digits from the left to the right represent tracks 1-4 (so 1100 means tracks 1&2 are selected, tracks 3&4 are not)
+- rotate weights and rotate scales should have 16 comma separated values in the range -2...2
+- scales are represented using numbers covering 5 octaves (0..59) where 0 translates into 0V output
+- bank and preset parameters simply tell Orca which preset is being described
+- you don't have to specify all 64 presets, it will simply update whichever ones are included
+- when saving it will always save all 64 presets
+  
+`orca v2.4`
+
+`shared scale  1: 0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 24, 26`
+`shared scale  2: 0, 2, 3, 5, 7, 9, 10, 12, 14, 15, 17, 19, 21, 22, 24, 26`
+`shared scale  3: 0, 1, 3, 5, 7, 8, 10, 12, 13, 15, 17, 19, 20, 22, 24, 25`
+`shared scale  4: 0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26`
+`shared scale  5: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`
+`shared scale  6: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`
+`shared scale  7: 0, 1, 3, 5, 6, 8, 10, 12, 13, 15, 17, 18, 20, 22, 24, 25`
+`shared scale  8: 0, 2, 3, 6, 7, 9, 10, 12, 14, 15, 18, 19, 21, 22, 24, 26`
+`shared scale  9: 0, 1, 4, 5, 6, 8, 11, 12, 13, 16, 17, 18, 20, 23, 24, 25`
+`shared scale 10: 9, 11, 12, 15, 16, 17, 19, 21, 23, 24, 27, 28, 29, 31, 33, 35`
+`shared scale 11: 7, 8, 11, 13, 15, 17, 18, 19, 20, 23, 25, 27, 29, 30, 31, 32`
+`shared scale 12: 0, 1, 4, 5, 7, 8, 10, 12, 13, 16, 17, 19, 20, 22, 24, 25`
+`shared scale 13: 0, 1, 4, 6, 8, 10, 12, 13, 16, 18, 20, 22, 24, 25, 28, 30`
+`shared scale 14: 0, 2, 4, 6, 7, 9, 10, 12, 14, 16, 18, 19, 21, 22, 24, 26`
+`shared scale 15: 0, 1, 3, 4, 6, 8, 10, 12, 13, 15, 16, 18, 20, 22, 24, 25`
+`shared scale 16: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15`
+
+`arc div sets  1: 1, 2, 3, 4`
+`arc div sets  2: 1, 2, 4, 8`
+`arc div sets  3: 2, 4, 8, 16`
+`arc div sets  4: 2, 3, 4, 5`
+`arc div sets  5: 2, 3, 5, 7`
+`arc div sets  6: 2, 3, 5, 8`
+`arc div sets  7: 3, 5, 7, 9`
+`arc div sets  8: 3, 6, 9, 12`
+`arc div sets  9: 12, 9, 6, 3`
+`arc div sets 10: 9, 7, 5, 3`
+`arc div sets 11: 8, 5, 3, 2`
+`arc div sets 12: 7, 5, 3, 2`
+`arc div sets 13: 5, 4, 3, 2`
+`arc div sets 14: 16, 8, 4, 2`
+`arc div sets 15: 8, 4, 2, 1`
+`arc div sets 16: 4, 3, 2, 1`
+
+`arc phase sets  1: 0, 0, 0, 0`
+`arc phase sets  2: 0, 1, 2, 3`
+`arc phase sets  3: 1, 2, 3, 4`
+`arc phase sets  4: 2, 3, 4, 5`
+`arc phase sets  5: 0, 2, 4, 8`
+`arc phase sets  6: 0, 3, 6, 9`
+`arc phase sets  7: 0, 1, 3, 5`
+`arc phase sets  8: 0, 2, 3, 5`
+`arc phase sets  9: 5, 3, 2, 0`
+`arc phase sets 10: 5, 3, 1, 0`
+`arc phase sets 11: 9, 6, 3, 0`
+`arc phase sets 12: 8, 4, 2, 0`
+`arc phase sets 13: 5, 4, 3, 2`
+`arc phase sets 14: 4, 3, 2, 1`
+`arc phase sets 15: 3, 2, 1, 0`
+`arc phase sets 16: 1, 1, 1, 1`
+
+`arc cv sets  1: 0111, 1000`
+`arc cv sets  2: 1011, 0100`
+`arc cv sets  3: 1101, 0010`
+`arc cv sets  4: 1110, 0001`
+`arc cv sets  5: 0101, 1010`
+`arc cv sets  6: 1010, 0101`
+`arc cv sets  7: 1001, 0110`
+`arc cv sets  8: 0110, 1001`
+`arc cv sets  9: 0111, 1110`
+`arc cv sets 10: 1110, 0111`
+`arc cv sets 11: 1101, 1011`
+`arc cv sets 12: 1011, 1101`
+`arc cv sets 13: 1111, 1100`
+`arc cv sets 14: 1111, 0110`
+`arc cv sets 15: 1111, 0011`
+`arc cv sets 16: 1111, 1001`
+
+`current bank: 1`
+`bank: 1`
+	`current preset: 1`
+	`preset: 1`
+		`arc div set: 16`
+		`arc phase set: 10`
+		`arc cv set: 16`
+		`div: 1, 2, 3, 4`
+		`phase: 1, 2, 3, 4`
+		`reset: 1, 2, 3, 4`
+		`chance: 1, 2, 3, 4`
+		`weight: 1, 2, 3, 4`
+		`gate type: 0, 0, 0, 0`
+		`gate muted: 0, 0, 0, 0`
+		`gate and/or: 0, 0, 0, 0`
+		`gate not: 0, 0, 0, 0`
+		`gate tracks: 1000, 0100, 0010, 0001`
+		`selected scale: 1`
+		`scale  1: 12, 13, 26, 15, 13, 14, 15, 16, 14, 27, 28, 17, 15, 16, 17, 18`
+		`scale  2: 0, 2, 3, 5, 7, 9, 10, 12, 14, 15, 17, 19, 21, 22, 24, 26`
+		`scale  3: 0, 1, 3, 5, 7, 8, 10, 12, 13, 15, 17, 19, 20, 22, 24, 25`
+		`scale  4: 0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26`
+		`scale  5: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`
+		`scale  6: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`
+		`scale  7: 0, 1, 3, 5, 6, 8, 10, 12, 13, 15, 17, 18, 20, 22, 24, 25`
+		`scale  8: 0, 2, 3, 6, 7, 9, 10, 12, 14, 15, 18, 19, 21, 22, 24, 26`
+		`scale  9: 0, 1, 4, 5, 6, 8, 11, 12, 13, 16, 17, 18, 20, 23, 24, 25`
+		`scale 10: 9, 11, 12, 15, 16, 17, 19, 21, 23, 24, 27, 28, 29, 31, 33, 35`
+		`scale 11: 7, 8, 11, 13, 15, 17, 18, 19, 20, 23, 25, 27, 29, 30, 31, 32`
+		`scale 12: 0, 1, 4, 5, 7, 8, 10, 12, 13, 16, 17, 19, 20, 22, 24, 25`
+		`scale 13: 0, 1, 4, 6, 8, 10, 12, 13, 16, 18, 20, 22, 24, 25, 28, 30`
+		`scale 14: 0, 2, 4, 6, 7, 9, 10, 12, 14, 16, 18, 19, 21, 22, 24, 26`
+		`scale 15: 0, 1, 3, 4, 6, 8, 10, 12, 13, 15, 16, 18, 20, 22, 24, 25`
+		`scale 16: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15`
+		`tracks for CV A: 1000`
+		`tracks for CV B: 0100`
+		`on for CV A: 0000`
+		`on for CV B: 0000`
+		`rotate scale: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0`
+		`rotate weights: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0`
+		`mutate: 00000000, 00000000, 00000000, 00000000, 00000000, 00000000, 00000000, 00000000`
+		`global reset: 1  `
   
 ###MODULE CONTROLS
 ![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_front.png)
