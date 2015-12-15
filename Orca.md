@@ -143,7 +143,7 @@ You might want to have a track constantly 'on' for selected CV - to do so double
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
 A 'scale' in Orca's meaning is a set of 16 predefined notes. The 4 tracks decide which note out of the 16 notes in the currently selected scale gets played. There are 16 scales in total, which are included in Orca's presets, so each preset can have its own set of 16 scales.
   
-To edit the scales press the button in column 2, row 1 (I will refer to it as the scale mode button). This is also how you select the current scale - press and hold the scale mode button, and the bottom 4 rows will change to display a solid line on the bottom and a gradient line in row 6. The solid line is your 16 scales with the current one highlighted. To choose a different one just press the corresponding button while still holding the scale mode button. The gradient mode represents available scale presets - press any button in that row while holding the scale mode button, and the corresponding scale preset will be loaded into your current scale. The following presets are available:
+To edit the scales press the button in column 2, row 1 (I will refer to it as the scale mode button). This is also how you select the current scale - press and hold the scale mode button, and the bottom 4 rows will change to display a dot on the bottom and a gradient line in row 6. The dot is your currently selected scale. To choose a different one just press the corresponding button while still holding the scale mode button. The gradient mode represents available scale presets - press any button in that row while holding the scale mode button, and the corresponding scale preset will be loaded into your current scale. The following presets are available:
   
 - 1 Ionian
 - 2 Dorian
@@ -162,7 +162,7 @@ To edit the scales press the button in column 2, row 1 (I will refer to it as th
 - 15 Altered 
 - 16 Chromatic
   
-You can also use the param knob on the module itself to select the current scale. 
+You can also use the param knob on the module itself to select the current scale. **NEW in 2.4**: user scales are defined per preset. While this gave the flexibility of having 16 different scales for each of the 64 presets there was no way to copy one scale to another. Starting with v2.4 you can now do that by using the 16 shared user scales - that's the row just above the bottom row. Pressing in this row will copy that scale into your currently selected scale. You can copy your own scale into one of the shared scales by holding the scale mode button, then holding the scale you want to copy, and finally pressing the shared scale you want to copy to. You can also copy the 16 predefined scales into the shared scales the same way.  
   
 Back to editing - when you're on the scale editing page the bottom 4 rows are divided into the scale 4x4 block on the left and the note editing area on the right. The editing area displays the 4 notes from the currently selected row - simply press anywhere in the scale block to select a different row. The notes are represented vertically in the editing area to give you access to a full octave. The currently selected note for CV A is highlighted in the scale block (as well as the editing area if it's within the currently selected row). This is actually a good way to see how different tracks affect which note gets selected - try changing track parameters and which tracks are active for CV A and you'll see what I mean.
   
@@ -326,7 +326,16 @@ For CV selection positive numbers are converted to binary with each bit specifyi
   
 ###USB STORAGE
   
-TBA
+Starting with v2.4 you can store Orca presets to a USB stick. There are several ways to do so. If you insert a USB stick into the USB port before powering up here is what will happen when you turn it on:  
+- Orca will load the content of flash memory
+- Orca will save it to a file on USB stick
+- if there is a file called orca.txt it will load it
+  
+You can also store to a USB stick at any time by inserting it and then pressing and holding the front panel button - this will save to both the flash memory and the USB stick. You can do this at any time. 
+  
+Orca saves everything - all 64 presets as well as the predefined sets for arc and the 16 shareable scales. USB stick is expected to be FAT32 formatted (same as Teletype). It will store into files named orca_s0.txt all the way up to orca_s9.txt. If you continue saving after that it will just keep overwriting orca_s9.txt, so if you expect to save more often make sure to move your files from USB stick to a hard drive. For loading it will look for a file named orca.txt, so just copy one of the saved files with that name and it will load it.  
+  
+to be added: the file format - it's text so easy to read / edit!  
   
 ###MODULE CONTROLS
 ![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_front.png)
