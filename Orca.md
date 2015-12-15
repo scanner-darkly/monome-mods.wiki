@@ -23,7 +23,7 @@ What's new in v2: https://www.youtube.com/watch?v=WN6kVYBCYVU
 
 ###INTRODUCTION
 
-Orca is, technically speaking, a polyrhythmic non linear note and beat generator. Speaking non technically, Orca can generate long, almost never repeating sequences which can slowly mutate over time on their own. But just as easily it can be used to create shorter grooves which you can alter on the fly and then easily bring back, perfect for live performances.
+Orca is, technically speaking, a polyrhythnon linear note and beat generator. Speaking non technically, Orca can generate long, almost never repeating sequences which can slowly mutate over time on their own. But just as easily it can be used to create shorter grooves which you can alter on the fly and then easily bring back, perfect for live performances.
   
 You could use it as a plain boring sequencer too, but it's much more fun to morph your sequences in a way that is not possible with ordinary sequencers.
   
@@ -349,118 +349,120 @@ It's also easy to edit it or create your own file as it's a text format which ca
 - you don't have to specify all 64 presets, it will simply update whichever ones are included
 - when saving it will always save all 64 presets
   
-`orca v2.4`
-
-`shared scale  1: 0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 24, 26`
-`shared scale  2: 0, 2, 3, 5, 7, 9, 10, 12, 14, 15, 17, 19, 21, 22, 24, 26`
-`shared scale  3: 0, 1, 3, 5, 7, 8, 10, 12, 13, 15, 17, 19, 20, 22, 24, 25`
-`shared scale  4: 0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26`
-`shared scale  5: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`
-`shared scale  6: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`
-`shared scale  7: 0, 1, 3, 5, 6, 8, 10, 12, 13, 15, 17, 18, 20, 22, 24, 25`
-`shared scale  8: 0, 2, 3, 6, 7, 9, 10, 12, 14, 15, 18, 19, 21, 22, 24, 26`
-`shared scale  9: 0, 1, 4, 5, 6, 8, 11, 12, 13, 16, 17, 18, 20, 23, 24, 25`
-`shared scale 10: 9, 11, 12, 15, 16, 17, 19, 21, 23, 24, 27, 28, 29, 31, 33, 35`
-`shared scale 11: 7, 8, 11, 13, 15, 17, 18, 19, 20, 23, 25, 27, 29, 30, 31, 32`
-`shared scale 12: 0, 1, 4, 5, 7, 8, 10, 12, 13, 16, 17, 19, 20, 22, 24, 25`
-`shared scale 13: 0, 1, 4, 6, 8, 10, 12, 13, 16, 18, 20, 22, 24, 25, 28, 30`
-`shared scale 14: 0, 2, 4, 6, 7, 9, 10, 12, 14, 16, 18, 19, 21, 22, 24, 26`
-`shared scale 15: 0, 1, 3, 4, 6, 8, 10, 12, 13, 15, 16, 18, 20, 22, 24, 25`
-`shared scale 16: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15`
-
-`arc div sets  1: 1, 2, 3, 4`
-`arc div sets  2: 1, 2, 4, 8`
-`arc div sets  3: 2, 4, 8, 16`
-`arc div sets  4: 2, 3, 4, 5`
-`arc div sets  5: 2, 3, 5, 7`
-`arc div sets  6: 2, 3, 5, 8`
-`arc div sets  7: 3, 5, 7, 9`
-`arc div sets  8: 3, 6, 9, 12`
-`arc div sets  9: 12, 9, 6, 3`
-`arc div sets 10: 9, 7, 5, 3`
-`arc div sets 11: 8, 5, 3, 2`
-`arc div sets 12: 7, 5, 3, 2`
-`arc div sets 13: 5, 4, 3, 2`
-`arc div sets 14: 16, 8, 4, 2`
-`arc div sets 15: 8, 4, 2, 1`
-`arc div sets 16: 4, 3, 2, 1`
-
-`arc phase sets  1: 0, 0, 0, 0`
-`arc phase sets  2: 0, 1, 2, 3`
-`arc phase sets  3: 1, 2, 3, 4`
-`arc phase sets  4: 2, 3, 4, 5`
-`arc phase sets  5: 0, 2, 4, 8`
-`arc phase sets  6: 0, 3, 6, 9`
-`arc phase sets  7: 0, 1, 3, 5`
-`arc phase sets  8: 0, 2, 3, 5`
-`arc phase sets  9: 5, 3, 2, 0`
-`arc phase sets 10: 5, 3, 1, 0`
-`arc phase sets 11: 9, 6, 3, 0`
-`arc phase sets 12: 8, 4, 2, 0`
-`arc phase sets 13: 5, 4, 3, 2`
-`arc phase sets 14: 4, 3, 2, 1`
-`arc phase sets 15: 3, 2, 1, 0`
-`arc phase sets 16: 1, 1, 1, 1`
-
-`arc cv sets  1: 0111, 1000`
-`arc cv sets  2: 1011, 0100`
-`arc cv sets  3: 1101, 0010`
-`arc cv sets  4: 1110, 0001`
-`arc cv sets  5: 0101, 1010`
-`arc cv sets  6: 1010, 0101`
-`arc cv sets  7: 1001, 0110`
-`arc cv sets  8: 0110, 1001`
-`arc cv sets  9: 0111, 1110`
-`arc cv sets 10: 1110, 0111`
-`arc cv sets 11: 1101, 1011`
-`arc cv sets 12: 1011, 1101`
-`arc cv sets 13: 1111, 1100`
-`arc cv sets 14: 1111, 0110`
-`arc cv sets 15: 1111, 0011`
-`arc cv sets 16: 1111, 1001`
-
-`current bank: 1`
-`bank: 1`
-	`current preset: 1`
-	`preset: 1`
-		`arc div set: 16`
-		`arc phase set: 10`
-		`arc cv set: 16`
-		`div: 1, 2, 3, 4`
-		`phase: 1, 2, 3, 4`
-		`reset: 1, 2, 3, 4`
-		`chance: 1, 2, 3, 4`
-		`weight: 1, 2, 3, 4`
-		`gate type: 0, 0, 0, 0`
-		`gate muted: 0, 0, 0, 0`
-		`gate and/or: 0, 0, 0, 0`
-		`gate not: 0, 0, 0, 0`
-		`gate tracks: 1000, 0100, 0010, 0001`
-		`selected scale: 1`
-		`scale  1: 12, 13, 26, 15, 13, 14, 15, 16, 14, 27, 28, 17, 15, 16, 17, 18`
-		`scale  2: 0, 2, 3, 5, 7, 9, 10, 12, 14, 15, 17, 19, 21, 22, 24, 26`
-		`scale  3: 0, 1, 3, 5, 7, 8, 10, 12, 13, 15, 17, 19, 20, 22, 24, 25`
-		`scale  4: 0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26`
-		`scale  5: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`
-		`scale  6: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`
-		`scale  7: 0, 1, 3, 5, 6, 8, 10, 12, 13, 15, 17, 18, 20, 22, 24, 25`
-		`scale  8: 0, 2, 3, 6, 7, 9, 10, 12, 14, 15, 18, 19, 21, 22, 24, 26`
-		`scale  9: 0, 1, 4, 5, 6, 8, 11, 12, 13, 16, 17, 18, 20, 23, 24, 25`
-		`scale 10: 9, 11, 12, 15, 16, 17, 19, 21, 23, 24, 27, 28, 29, 31, 33, 35`
-		`scale 11: 7, 8, 11, 13, 15, 17, 18, 19, 20, 23, 25, 27, 29, 30, 31, 32`
-		`scale 12: 0, 1, 4, 5, 7, 8, 10, 12, 13, 16, 17, 19, 20, 22, 24, 25`
-		`scale 13: 0, 1, 4, 6, 8, 10, 12, 13, 16, 18, 20, 22, 24, 25, 28, 30`
-		`scale 14: 0, 2, 4, 6, 7, 9, 10, 12, 14, 16, 18, 19, 21, 22, 24, 26`
-		`scale 15: 0, 1, 3, 4, 6, 8, 10, 12, 13, 15, 16, 18, 20, 22, 24, 25`
-		`scale 16: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15`
-		`tracks for CV A: 1000`
-		`tracks for CV B: 0100`
-		`on for CV A: 0000`
-		`on for CV B: 0000`
-		`rotate scale: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0`
-		`rotate weights: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0`
-		`mutate: 00000000, 00000000, 00000000, 00000000, 00000000, 00000000, 00000000, 00000000`
-		`global reset: 1  `
+Here is an example:
+  
+`orca v2.4`  
+  
+`shared scale  1: 0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 24, 26`  
+`shared scale  2: 0, 2, 3, 5, 7, 9, 10, 12, 14, 15, 17, 19, 21, 22, 24, 26`  
+`shared scale  3: 0, 1, 3, 5, 7, 8, 10, 12, 13, 15, 17, 19, 20, 22, 24, 25`  
+`shared scale  4: 0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26`  
+`shared scale  5: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`  
+`shared scale  6: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`  
+`shared scale  7: 0, 1, 3, 5, 6, 8, 10, 12, 13, 15, 17, 18, 20, 22, 24, 25`  
+`shared scale  8: 0, 2, 3, 6, 7, 9, 10, 12, 14, 15, 18, 19, 21, 22, 24, 26`  
+`shared scale  9: 0, 1, 4, 5, 6, 8, 11, 12, 13, 16, 17, 18, 20, 23, 24, 25`  
+`shared scale 10: 9, 11, 12, 15, 16, 17, 19, 21, 23, 24, 27, 28, 29, 31, 33, 35`  
+`shared scale 11: 7, 8, 11, 13, 15, 17, 18, 19, 20, 23, 25, 27, 29, 30, 31, 32`  
+`shared scale 12: 0, 1, 4, 5, 7, 8, 10, 12, 13, 16, 17, 19, 20, 22, 24, 25`  
+`shared scale 13: 0, 1, 4, 6, 8, 10, 12, 13, 16, 18, 20, 22, 24, 25, 28, 30`  
+`shared scale 14: 0, 2, 4, 6, 7, 9, 10, 12, 14, 16, 18, 19, 21, 22, 24, 26`  
+`shared scale 15: 0, 1, 3, 4, 6, 8, 10, 12, 13, 15, 16, 18, 20, 22, 24, 25`  
+`shared scale 16: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15`  
+  
+`arc div sets  1: 1, 2, 3, 4`  
+`arc div sets  2: 1, 2, 4, 8`  
+`arc div sets  3: 2, 4, 8, 16`  
+`arc div sets  4: 2, 3, 4, 5`  
+`arc div sets  5: 2, 3, 5, 7`  
+`arc div sets  6: 2, 3, 5, 8`  
+`arc div sets  7: 3, 5, 7, 9`  
+`arc div sets  8: 3, 6, 9, 12`  
+`arc div sets  9: 12, 9, 6, 3`  
+`arc div sets 10: 9, 7, 5, 3`  
+`arc div sets 11: 8, 5, 3, 2`  
+`arc div sets 12: 7, 5, 3, 2`  
+`arc div sets 13: 5, 4, 3, 2`  
+`arc div sets 14: 16, 8, 4, 2`  
+`arc div sets 15: 8, 4, 2, 1`  
+`arc div sets 16: 4, 3, 2, 1`  
+  
+`arc phase sets  1: 0, 0, 0, 0`  
+`arc phase sets  2: 0, 1, 2, 3`  
+`arc phase sets  3: 1, 2, 3, 4`  
+`arc phase sets  4: 2, 3, 4, 5`  
+`arc phase sets  5: 0, 2, 4, 8`  
+`arc phase sets  6: 0, 3, 6, 9`  
+`arc phase sets  7: 0, 1, 3, 5`  
+`arc phase sets  8: 0, 2, 3, 5`  
+`arc phase sets  9: 5, 3, 2, 0`  
+`arc phase sets 10: 5, 3, 1, 0`  
+`arc phase sets 11: 9, 6, 3, 0`  
+`arc phase sets 12: 8, 4, 2, 0`  
+`arc phase sets 13: 5, 4, 3, 2`  
+`arc phase sets 14: 4, 3, 2, 1`  
+`arc phase sets 15: 3, 2, 1, 0`  
+`arc phase sets 16: 1, 1, 1, 1`  
+  
+`arc cv sets  1: 0111, 1000`  
+`arc cv sets  2: 1011, 0100`  
+`arc cv sets  3: 1101, 0010`  
+`arc cv sets  4: 1110, 0001`  
+`arc cv sets  5: 0101, 1010`  
+`arc cv sets  6: 1010, 0101`  
+`arc cv sets  7: 1001, 0110`  
+`arc cv sets  8: 0110, 1001`  
+`arc cv sets  9: 0111, 1110`  
+`arc cv sets 10: 1110, 0111`  
+`arc cv sets 11: 1101, 1011`  
+`arc cv sets 12: 1011, 1101`  
+`arc cv sets 13: 1111, 1100`  
+`arc cv sets 14: 1111, 0110`  
+`arc cv sets 15: 1111, 0011`  
+`arc cv sets 16: 1111, 1001`  
+  
+`current bank: 1`  
+`bank: 1`  
+`	current preset: 1`  
+`	preset: 1`  
+`		arc div set: 16`  
+`		arc phase set: 10`  
+`		arc cv set: 16`  
+`		div: 1, 2, 3, 4`  
+`		phase: 1, 2, 3, 4`  
+`		reset: 1, 2, 3, 4`  
+`		chance: 1, 2, 3, 4`  
+`		weight: 1, 2, 3, 4`  
+`		gate type: 0, 0, 0, 0`  
+`		gate muted: 0, 0, 0, 0`  
+`		gate and/or: 0, 0, 0, 0`  
+`		gate not: 0, 0, 0, 0`  
+`		gate tracks: 1000, 0100, 0010, 0001`  
+`		selected scale: 1`  
+`		scale  1: 12, 13, 26, 15, 13, 14, 15, 16, 14, 27, 28, 17, 15, 16, 17, 18`  
+`		scale  2: 0, 2, 3, 5, 7, 9, 10, 12, 14, 15, 17, 19, 21, 22, 24, 26`  
+`		scale  3: 0, 1, 3, 5, 7, 8, 10, 12, 13, 15, 17, 19, 20, 22, 24, 25`  
+`		scale  4: 0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26`  
+`		scale  5: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`  
+`		scale  6: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`  
+`		scale  7: 0, 1, 3, 5, 6, 8, 10, 12, 13, 15, 17, 18, 20, 22, 24, 25`  
+`		scale  8: 0, 2, 3, 6, 7, 9, 10, 12, 14, 15, 18, 19, 21, 22, 24, 26`  
+`		scale  9: 0, 1, 4, 5, 6, 8, 11, 12, 13, 16, 17, 18, 20, 23, 24, 25`  
+`		scale 10: 9, 11, 12, 15, 16, 17, 19, 21, 23, 24, 27, 28, 29, 31, 33, 35`  
+`		scale 11: 7, 8, 11, 13, 15, 17, 18, 19, 20, 23, 25, 27, 29, 30, 31, 32`  
+`		scale 12: 0, 1, 4, 5, 7, 8, 10, 12, 13, 16, 17, 19, 20, 22, 24, 25`  
+`		scale 13: 0, 1, 4, 6, 8, 10, 12, 13, 16, 18, 20, 22, 24, 25, 28, 30`  
+`		scale 14: 0, 2, 4, 6, 7, 9, 10, 12, 14, 16, 18, 19, 21, 22, 24, 26`  
+`		scale 15: 0, 1, 3, 4, 6, 8, 10, 12, 13, 15, 16, 18, 20, 22, 24, 25`  
+`		scale 16: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15`  
+`		tracks for CV A: 1000`  
+`		tracks for CV B: 0100`  
+`		on for CV A: 0000`  
+`		on for CV B: 0000`  
+`		rotate scale: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0`  
+`		rotate weights: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0`  
+`		mutate: 00000000, 00000000, 00000000, 00000000, 00000000, 00000000, 00000000, 00000000`  
+`		global reset: 1  `  
   
 ###MODULE CONTROLS
 ![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_front.png)
