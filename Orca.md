@@ -139,6 +139,8 @@ Not all tracks participate in note selection. This is how we create 2 different 
   
 You might want to have a track constantly 'on' for selected CV - to do so double press the corresponding track button and it will be on regardless whether the track itself is. To remove it just press the button again.
   
+Starting with v2.5 you can select different scales for each CV. See the following section for details.
+  
 ###SCALES
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
 A 'scale' in Orca's meaning is a set of 16 predefined notes. The 4 tracks decide which note out of the 16 notes in the currently selected scale gets played. There are 16 scales in total, which are included in Orca's presets, so each preset can have its own set of 16 scales.
@@ -210,11 +212,9 @@ By default Orca assigns binary numbers (1, 2, 4, 8). Depending on the notes chan
 
 Randomize feature allows you to randomize different track parameters. Simply select the randomize mode and press anywhere in the bottom 4 rows.  
   
-The horizontal position determines the range of possible values between 1 and 16. The higher range will not necessarily provide more interesting or varied values - often the opposite is true. Some combinations of parameters can result in "dead" tracks - this is usually when a track has a divisor that is greater than the track's reset. If this happens Orca will try to come up with a different combination. This means that if you also have a global reset enabled some of the values might be limited to that (as having a divisor greater than the global reset might result in dead track as well).  
+The horizontal position determines the range of possible values between 1 and 16. The higher range will not necessarily provide more interesting or varied values - often the opposite is true. Some combinations of parameters can result in "dead" tracks - this is usually when a track has a divisor that is greater than the track's reset. If this happens Orca will try to come up with a different combination. This means that if you also have a global reset enabled some of the values might be limited to that (as having a divisor greater than the global reset might result in dead track as well). The vertical position determines how many track parameters are changed (1-4) - it will randomly select from the 4 divisors | phase | resets.  
   
-The vertical position determines how many track parameters are changed (1-4) - it will randomly select from the 4 divisors | phase | resets. In addition to that if you press in the bottom 2 rows track weights will also get randomized, and if you press in the bottom row the current scale will be rotated by a random number of steps.  
-  
-Scale notes, CV and trigger settings are not changed. If you want something completely random double press the randomize mode button. This will generate a completely random preset where every single parameter is selected randomly. In this particular case Orca will not try and redo "dead" tracks. More often than not the results are not that interesting but might be a good starting point.  
+Scale notes, CV, weight and trigger settings are not changed. If you want something completely random double press the randomize mode button. This will generate a completely random preset where every single parameter is selected randomly. In this particular case Orca will not try and redo "dead" tracks. More often than not the results are not that interesting but might be a good starting point.  
   
 **Video tutorial**: https://www.youtube.com/watch?v=-O6W1BDFjlg  
   
@@ -284,7 +284,9 @@ To return to free running mode just press the selected value again. Double press
 ![arcs](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_arcs.png)
 To be added. For now check out the video tutorial: https://youtu.be/kyHGi3n2CK8
   
-NOTE: there is a couple of changes in v2.1. Chance control has been removed and replaced with CV A and B mixing. For arc4 the 4th encoder (or the 2nd encoder using CW movement for arc2) now selects a preset. There are 64 presets in total available (8 banks of 8 presets each, first preset in each bank is highlighted). Not only you can define presets with grids and then switch to arcs to select them, you can also use arcs to modify track parameters and the changes are applied to the currently selected preset - if you switch to a different one and then switch back your changes will be there! And you can store all presets to flash, so you can now use preset system without using a grid. Another change in v2.1 - a single press on the front panel button would show the current values for 1 second on arc4 - now it will switch between showing the tracks and showing the values, so if you prefer to see the current values (very helpful when dealing with presets) you can just see them without the display switching back to tracks.  
+**CHANGED IN v2.1**: Chance control has been removed and replaced with CV A and B mixing. For arc4 the 4th encoder (or the 2nd encoder using CW movement for arc2) now selects a preset. There are 64 presets in total available (8 banks of 8 presets each, first preset in each bank is highlighted). Not only you can define presets with grids and then switch to arcs to select them, you can also use arcs to modify track parameters and the changes are applied to the currently selected preset - if you switch to a different one and then switch back your changes will be there! And you can store all presets to flash, so you can now use preset system without using a grid. Another change in v2.1 - a single press on the front panel button would show the current values for 1 second on arc4 - now it will switch between showing the tracks and showing the values, so if you prefer to see the current values (very helpful when dealing with presets) you can just see them without the display switching back to tracks.  
+  
+**CHANGED IN v2.5**: Scale selection with the module knob is now disabled. The front panel button is now used to scroll through the pages, for arc 4 it will switch between showing tracks | showing currently selected sets and preset | showing currently selected scales for CV A and B. For arc 2 it will switch between showing tracks 1&2 | tracks 3&4 | scales. The scales page is easy to recognize as it will use inverted brightness. So, basically, instead of selecting a scale for both A and B with the knob you can now select them individually with encoders.
   
 ###TELETYPE INTEGRATION
   
@@ -309,7 +311,7 @@ All values are wrapped automatically, unless specified otherwise. For instance, 
 **II OR.PHASE [value 0..16]** - set the phase for selected track  
 **II OR.WGT [value 1..8]** - set the weight for selected track  
 **II OR.MUTE [0 to unmute, any other value to mute]** - mute | unmute selected trigger  
-**II OR.SCALE [value 1..16]** - select scale  
+**II OR.SCALE [value 1..16]** - select scale (starting with v2.5 you can select individual scales for CV A and B - just combine them into one number: 105 will select scale 1 for CV A and scale 5 for CV B. don't pad CV A scale with leading 0s!)
   
 **II OR.BANK [value 1..8]** - select bank  
 **II OR.PRESET [value 1..8]** - select preset  
@@ -320,7 +322,7 @@ All values are wrapped automatically, unless specified otherwise. For instance, 
   
 **II OR.CVA  [value]** - select tracks for CV A, see note below  
 **II OR.CVB  [value]** - select tracks for CV B, see note below  
-For CV selection positive numbers are converted to binary with each bit specifying a track, so, for instance, 12 gets converted to binary 1100 so tracks 1&2 are included and tracks 3&4 are excluded. Negative numbers are actually treated kinda like binary representation, so using the example above you could alternatively specify it as -1100. Negative numbers also give you the ability to specify when a track is constantly on - just use 2 instead of 1, so if you use do II OR.CVA -2001 CVA will be affected by track 4 and will act as if track 1 is always on, and tracks 2&3 will not be used.
+For CV selection positive numbers are converted to binary with each bit specifying a track, so, for instance, 12 gets converted to binary 1100 so tracks 1&2 are included and tracks 3&4 are excluded. Negative numbers are actually treated kinda like binary representation, so using the example above you could alternatively specify it as -1100. Negative numbers also give you the ability to specify when a track is constantly on - just use 2 instead of 1, so if you use do II OR.CVA -2001 CVA will be affected by track 4 and will act as if track 1 is always on, and tracks 2&3 will not be used. (note: there seems to be a bug in TT currently with negative numbers, so negative numbers currently won't work).
   
 **Video demo**: https://www.youtube.com/watch?v=poFGoD5L_uU  
   
@@ -438,7 +440,8 @@ Here is an example:
 `		gate and/or: 0, 0, 0, 0`  
 `		gate not: 0, 0, 0, 0`  
 `		gate tracks: 1000, 0100, 0010, 0001`  
-`		selected scale: 1`  
+`		selected scale A: 1`  
+`		selected scale B: 1`  
 `		scale  1: 12, 13, 26, 15, 13, 14, 15, 16, 14, 27, 28, 17, 15, 16, 17, 18`  
 `		scale  2: 0, 2, 3, 5, 7, 9, 10, 12, 14, 15, 17, 19, 21, 22, 24, 26`  
 `		scale  3: 0, 1, 3, 5, 7, 8, 10, 12, 13, 15, 17, 19, 20, 22, 24, 25`  
@@ -475,6 +478,10 @@ But a single press has different functions for different devices:
 - on arc2 it switches the display between tracks 1&2 and 3&4
 - on arc4 it shows the currently selected arc presets for divisors / phase / CVA&B and chance
 - on grid it will show current counter values - to return just select any other page
+  
+UPDATED in v2.5: the knob scale selection is now disabled, and there is an additional page for scale selection when you press the front button while using arc:
+- on arc2 it switches between tracks 1&2, 3&4 and scales
+- on arc4 it switches between tracks, currently selected sets and scales
   
 ###TIPS AND TRICKS
   
