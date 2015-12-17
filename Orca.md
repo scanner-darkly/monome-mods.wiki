@@ -184,6 +184,8 @@ You'll notice that either CV A or B scale is brighter - this is the scale that w
   
 Another nice thing about this update - in order to make it more useful I also added the ability to copy between user scales (same way as copying into the shared scales, just press and hold the destination scale and then press the source scale). So now you can copy CV A scale to whatever scale CV B uses and then start modifying them. Also, you can now transpose a row of notes (the currently selected row with 4 notes) by a semitone or an octave - simply press anywhere in the row, hold and then press the button above/to the right to transpose a semitone up, or left/below for a semitone down. To go octave up/down press and hold and then press a 2nd button to the right/left/below/above.  So now you can assign different scales to CV A and B, copy one to another and easily transpose one of them!
   
+Finally, when you press on a preset scale or a shared scale it will update whatever scale was last selected.
+  
 **Video tutorial** (please note it's for v2.3 or lower - need to update it...): https://www.youtube.com/watch?v=oOWmvpT-aCc  
 
 ###SETTINGS
