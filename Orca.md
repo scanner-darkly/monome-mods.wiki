@@ -1,6 +1,6 @@
-_Note: this is the latest manual (v2.5).  _
-_I am reworking this manual to streamline it, include latest features and use consistent terminology throughout.  _
-_This notice will be removed once it's done.  _
+_Note: this is the latest manual (v2.5).)_  
+_I am reworking this manual to streamline it, include latest features and use consistent terminology throughout._  
+_This notice will be removed once it's done._  
 
 For previous versions see [[Orca v2.4]] and [[Orca v1]]  
 
