@@ -1,8 +1,8 @@
-Note: this is the latest manual (v2.5). I am reworking this manual, this notice will be removed once it's done.  
+_Note: this is the latest manual (v2.5).  _
+_I am reworking this manual to streamline it, include latest features and use consistent terminology throughout.  _
+_This notice will be removed once it's done.  _
 
-For v2.4 see [[Orca v2.4]]
-For v1.x please see [[Orca v1]]  
-What's new in v2: https://www.youtube.com/watch?v=WN6kVYBCYVU  
+For previous versions see [[Orca v2.4]] and [[Orca v1]]  
 
 ###TABLE OF CONTENTS
 - [INTRODUCTION](#introduction)
@@ -48,6 +48,8 @@ It might be easier to see what's going on in a video - there are specific tutori
   
 https://www.youtube.com/watch?v=WN6kVYBCYVU&list=PLMZROl1GNSMHJHpEsBsqqDx-G9nn9uAVI  
   
+A demo of features that were introduced in v2: https://www.youtube.com/watch?v=WN6kVYBCYVU  
+
 If you want to see what Orca would sound like in the context of a track take a look at these:  
 
 https://youtu.be/_SWJ90IlUSo  
