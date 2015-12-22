@@ -1,4 +1,4 @@
-Note: this is v2 manual. For v1.x please see [[Orca archive]]  
+Note: this is v2 manual. For v1.x please see [[Orca v1]]  
 What's new in v2: https://www.youtube.com/watch?v=WN6kVYBCYVU  
 
 ###TABLE OF CONTENTS
