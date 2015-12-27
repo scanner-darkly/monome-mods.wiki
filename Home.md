@@ -1,2 +1,2 @@
-[[Orca]] manual  
+[[Orca]] - manual  
 [[Orca - quick reference]]
