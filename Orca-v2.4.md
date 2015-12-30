@@ -1,7 +1,7 @@
 Note: this is v2.4 manual.  
 For the latest manual go here: [[Orca]]  
 For v1.x please see [[Orca v1]]  
-What's new in v2: https://www.youtube.com/watch?v=WN6kVYBCYVU  
+What's new in v2: https://youtu.be/u4CBz_Gm67A  
 
 ###TABLE OF CONTENTS
 - [INTRODUCTION](#introduction)
@@ -91,7 +91,7 @@ Before we talk about anything else let's make sure you're comfortable navigating
   
 The top part is divided into 3 main parts. The 3 columns on the left select one of the 12 modes, with the current mode highlighted so you know where you are. The 2 columns on the right is where you select which tracks are active for CV A and CV B (more info in the [CV](#cv-a--cv-b) section). The rest is used to display the tracks to make it easier to visualize the effect of changing track parameters. The current step is on the right, 3rd column from the right.
 
-**Video tutorial**: https://www.youtube.com/watch?v=hJNcCkiw8OY  
+**Video tutorial**: https://youtu.be/gG1ZEigm99A  
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_general.png)  
 ###TRACK PARAMETERS
   
@@ -133,7 +133,7 @@ This leaves the last track parameter - chance. Chance means a track might not af
 
 Track parameters can also be affected by the [randomize](#randomize) and [mutate](#mutate) features.
     
-**Video tutorial**: https://www.youtube.com/watch?v=hJNcCkiw8OY  
+**Video tutorial**: https://youtu.be/gG1ZEigm99A  
   
 ###CV A | CV B
 
@@ -188,7 +188,7 @@ Another nice thing about this update - in order to make it more useful I also ad
   
 Finally, when you press on a preset scale or a shared scale it will update whatever scale was last selected.
   
-**Video tutorial** (please note it's for v2.3 or lower - need to update it...): https://www.youtube.com/watch?v=oOWmvpT-aCc  
+**Video tutorial**: https://youtu.be/JT2v7r-XJd8  
 
 ###SETTINGS
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_settings.png)
@@ -219,7 +219,7 @@ The right 8 columns on the settings page is where you set the track weights. Eac
   
 By default Orca assigns binary numbers (1, 2, 4, 8). Depending on the notes changing any number even a little bit can make for interesting variations. This actually works well as a performance tool, so don't see the settings page as something you would just set and forget - it can change the generated notes and triggers dramatically. There is another feature that can affect the track weights - ['rotate weights'](#rotate-weights).
 
-**Video tutorial**: https://youtu.be/WjQ5IX4DiBE
+**Video tutorial**: https://youtu.be/CYQZPdLxnpo
   
 ###RANDOMIZE
 ![randomize](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_randomize.png)  
@@ -230,7 +230,7 @@ The horizontal position determines the range of possible values between 1 and 16
   
 Scale notes, CV, weight and trigger settings are not changed. If you want something completely random double press the randomize mode button. This will generate a completely random preset where every single parameter is selected randomly. In this particular case Orca will not try and redo "dead" tracks. More often than not the results are not that interesting but might be a good starting point.  
   
-**Video tutorial**: https://www.youtube.com/watch?v=-O6W1BDFjlg  
+**Video tutorial**: https://youtu.be/aGzR8NekzqI  
   
 ###PRESETS
 ![presets](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_presets.png)
@@ -250,7 +250,7 @@ You can also select presets with arcs - the 4th encoder on arc4 or the CW moveme
 
 To store all of the 8 banks in flash memory double press the preset mode button. The sides of the grid will flash to confirm. You can also do this by pressing and holding the front button on the module. Stored presets will be automatically loaded next time you power up the module, and it will remember which bank and preset you were on.
   
-**Video tutorial**: https://www.youtube.com/watch?v=-O6W1BDFjlg  
+**Video tutorial**: https://youtu.be/aGzR8NekzqI  
   
 ###ROTATE SCALE
 ![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_rotate.png)
@@ -262,7 +262,7 @@ To see the effect easier just switch to the scale mode - the scale mode button i
   
 To remove all steps at once double press the rotate scale mode button.
   
-**Video tutorial**: https://youtu.be/9nqQTGpJcEA  
+**Video tutorial**: https://youtu.be/4UcspYInGkE  
   
 ###ROTATE WEIGHTS
 ![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_rotate.png)
@@ -272,7 +272,7 @@ Again, to see the effect just press the button to the left from the rotate weigh
   
 To remove all steps at once double press the rotate weights mode button.
   
-**Video tutorial**: https://youtu.be/9nqQTGpJcEA  
+**Video tutorial**: https://youtu.be/4UcspYInGkE  
   
 ###MUTATE
 ![mutate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_mutate.png)
@@ -282,7 +282,7 @@ Mutate is another good feature for creating long slowly evolving sequences. Some
   
 To remove all steps double press the mutate mode button.
   
-**Video tutorial**: https://youtu.be/9nqQTGpJcEA  
+**Video tutorial**: https://youtu.be/4UcspYInGkE  
   
 ###GLOBAL RESET
 ![global reset](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_globalreset.png)
@@ -292,11 +292,11 @@ Global reset will also reset the sequencers for rotate and mutate features.
   
 To return to free running mode just press the selected value again. Double pressing the global reset mode button resets all counters to 0.
   
-**Video tutorial**: https://youtu.be/9nqQTGpJcEA  
+**Video tutorial**: https://youtu.be/4UcspYInGkE  
   
 ###ARCS
 ![arcs](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_arcs.png)
-To be added. For now check out the video tutorial: https://youtu.be/kyHGi3n2CK8
+To be added. For now check out the video tutorial: https://youtu.be/-5sq-80wr_A
   
 **CHANGED IN v2.1**: Chance control has been removed and replaced with CV A and B mixing. For arc4 the 4th encoder (or the 2nd encoder using CW movement for arc2) now selects a preset. There are 64 presets in total available (8 banks of 8 presets each, first preset in each bank is highlighted). Not only you can define presets with grids and then switch to arcs to select them, you can also use arcs to modify track parameters and the changes are applied to the currently selected preset - if you switch to a different one and then switch back your changes will be there! And you can store all presets to flash, so you can now use preset system without using a grid. Another change in v2.1 - a single press on the front panel button would show the current values for 1 second on arc4 - now it will switch between showing the tracks and showing the values, so if you prefer to see the current values (very helpful when dealing with presets) you can just see them without the display switching back to tracks.  
   
@@ -338,7 +338,7 @@ All values are wrapped automatically, unless specified otherwise. For instance, 
 **II OR.CVB  [value]** - select tracks for CV B, see note below  
 For CV selection positive numbers are converted to binary with each bit specifying a track, so, for instance, 12 gets converted to binary 1100 so tracks 1&2 are included and tracks 3&4 are excluded. Negative numbers are actually treated kinda like binary representation, so using the example above you could alternatively specify it as -1100. Negative numbers also give you the ability to specify when a track is constantly on - just use 2 instead of 1, so if you use do II OR.CVA -2001 CVA will be affected by track 4 and will act as if track 1 is always on, and tracks 2&3 will not be used. (note: there seems to be a bug in TT currently with negative numbers, so negative numbers currently won't work).
   
-**Video demo**: https://www.youtube.com/watch?v=poFGoD5L_uU  
+**Video demo**: https://youtu.be/XQZmCL5YxgE  
   
 ###USB STORAGE
   
