@@ -161,7 +161,7 @@ You can also transpose a whole row in the note block. Similar idea, press anywhe
 
 One typical use for this would be to define a scale, then copy it to another one and transpose it. Now you can transpose the whole sequence easily by switching between the 2 scales.
 
-The sequence will continue playing as you edit the notes. This might be desired but you can also switch to the CV Preview mode by pressing on the scale page button again (it switches the CV Preview on/off). The scale page button will blink while in this mode. When it's on, all triggers will follow the main clock, and both CVs will output the note that is being edited. CV Preview only affects what is being output, all the editing is the same. CV Preview mode is also useful when you use the 2 CVs to drive 2 different oscillators - since both will output the same note you can easily tune them.
+The sequence will continue playing as you edit the notes. This might be desired but you can also switch to the CV Preview mode by pressing the scale page button again (it switches the CV Preview on/off). The scale page button will blink while in this mode. When it's on, all triggers will follow the main clock, and both CVs will output the note that is being edited. CV Preview only affects what is being output, all the editing is the same. CV Preview mode is also useful when you use the 2 CVs to drive 2 different oscillators - since both will output the same note you can easily tune them.
 
 Scale editing page is also a surprisingly immediate way to see how Orca steps through a sequence, and how track parameters and CV settings affect that.
  
