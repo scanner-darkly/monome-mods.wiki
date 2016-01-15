@@ -107,13 +107,15 @@ The 4 tracks are shared between CV A and B. The 2 rightmost columns in the top 4
 You can assign a different scale to each CV - see the following section.
  
 ###SCALES
+
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/scale_selection25.png)
 
-![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/scale_editing25.png)
-A 'scale' in Orca's meaning is a set of 16 predefined notes. The 4 tracks decide which note out of the 16 notes in the currently selected scale gets played. There are 16 scales in total, which are included in Orca's presets, so each preset can have its own set of 16 scales.
- 
-To edit the scales press the button in column 2, row 1 (I will refer to it as the scale mode button). This is also how you select the current scale - press and hold the scale mode button, and the bottom 4 rows will change to display a dot on the bottom and a gradient line in row 6. The dot is your currently selected scale. To choose a different one just press the corresponding button while still holding the scale mode button. The gradient mode represents available scale presets - press any button in that row while holding the scale mode button, and the corresponding scale preset will be loaded into your current scale. The following presets are available:
- 
+A scale is a set of 16 notes selected from a 5 octave range. Regardless of how your tracks are set up Orca will only use notes from the selected scale. You can define 16 scales per each preset - these are _user scales_. You can assign one of these 16 scales to each CV independently (which includes setting them both to use the same scale).
+
+You also get 16 scale presets and 16 shared scales that are shared between all Orca presets. The difference is - the scale presets are fixed, and the shared scales can be edited. The shared scales will also be stored to flash and/or USB stick.
+
+The 16 scale presets are:
+
 - 1 Ionian
 - 2 Dorian
 - 3 Phrygian
@@ -130,30 +132,42 @@ To edit the scales press the button in column 2, row 1 (I will refer to it as th
 - 14 Acoustic
 - 15 Altered
 - 16 Chromatic
- 
-You can also use the param knob on the module itself to select the current scale. **NEW in 2.4**: user scales are defined per preset. Starting with v2.4 you also have 16 shared user scales - that's the row just above the bottom row. Pressing in this row will copy that scale into your currently selected scale. You can copy your own scale into one of the shared scales by holding the scale mode button, then holding the scale you want to copy, and finally pressing the shared scale you want to copy to. You can also copy the 16 predefined scales into the shared scales the same way.
- 
-Back to editing - when you're on the scale editing page the bottom 4 rows are divided into the scale 4x4 block on the left and the note editing area on the right. The editing area displays the 4 notes from the currently selected row - simply press anywhere in the scale block to select a different row. The notes are represented vertically in the editing area to give you access to a full octave. The currently selected note for CV A is highlighted in the scale block (as well as the editing area if it's within the currently selected row). This is actually a good way to see how different tracks affect which note gets selected - try changing track parameters and which tracks are active for CV A and you'll see what I mean.
- 
-Editing notes is easy - simply select a note in the editing area. This gives you 12 different notes, a full octave. You do have more than one octave available though - just press the same note again to rotate through 3 octaves. The notes start with C but the actual tuning will depend on your oscillator settings. The lowest C does correspond to 0 volts. **Note**: this was changed starting with v.2.4 - Orca now supports a 5 octave range, and to switch octaves you press and hold the note and then press the button above or to the right to go octave up, and you press the button below or to the left to go octave down. The old way to rotate through octaves is disabled.
- 
-You might not want to wait for the sequence to hit your note though, which is why there is a CV preview mode available. To enter it just press the scale mode button again (it will blink while the CV preview mode is active). To exit press the scale mode button again. In CV preview mode all triggers simply follow the master clock, and both CV A and CV B output the currently selected note, and the tracks are ignored. It's much easier to hear which notes are which in this mode - to hear a note just press on it. You can also select the current note by pressing on it in the scale block on the left. Trigger mutes also work when in CV preview mode (it'll disable CV preview when you switch to trigger settings but once you switch back to scale page CV preview will be active again).
- 
-Scales can also be modified by the [rotate scale sequencer](#rotate-scale-sequencer). When in CV preview mode rotate scale and rotate weights sequencers are temporarily disabled.
- 
-**BIG UPDATE v2.5**: I will clean up this section once the dust settles, for now I will just describe a major change starting with v2.5 - now you have the ability to choose different scales for CV A and CV B. It should be pretty intuitive for the most part, but some changes were required. You still select a scale by holding the scale mode button and then selecting a scale, but now the rows on the scale selection page are like this:
-- scale presets
-- shared scales
+
+To select scales press and hold the scale page button. While it's held the 4 bottom rows will show:
+- the 16 scale presets
+- the 16 shared scales
 - currently selected scale for CV A
 - currently selected scale for CV B
+
+To select a scale for CV A or B simply press on the desired scale in the bottom 4 rows. The highlighted button shows which scale is currently selected, with the last selected scale a bit brighter. If you press on any of the scale presets it will get copied into the last selected scale.
+
+The shared scales cannot be directly edited, instead you edit one of the user scales and copy it into a shared scale. To do so simply press on the source scale (all of this while still holding the scale page button!) and then press the destination shared scale. You can also copy between user scales in the same manner, ditto for copying from a preset scale into a shared scale. 
+
+Once you release the scale page button you will enter the scale editing page.
+
+![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/scale_editing25.png)
+
+When you on the scale editing page the CV block in the top right corner will only show one CV. This is the CV for which you are editing a scale. You can switch between the 2 scales currently selected for CV A and B by simply pressing in the CV area. You can still select which tracks are active for the current CV while on this page.
+
+The 4x4 block on the left represents the 16 notes. You select the 4 notes for the currently selected row on the right. Orca will highlight the note that is being currently played in both areas, so it's easy to see which note you need to edit. Select a different row by pressing anywhere in the 4x4 note block.
+
+The 12x4 area to the right of the note block is where you edit the 4 notes in the currently selected row (the notes are represented here vertically to give you an easy access to 12 notes in an octave). To transpose a note an octave up or down press it, and while holding it, press a button next to it - a button to the right or up to go an octave up, to the left or down to go an octave down:
+
+![transpose note](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/transpose_note.png)
+
+You can also transpose a whole row in the note block. Similar idea, press anywhere in a row and hold it and then press a button next to it to transpose by a semitone, or one over to transpose by an octave:
+
+![transpose scale](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/transpose_row.png)
+
+One typical use for this would be to define a scale, then copy it to another one and transpose it. Now you can transpose the whole sequence easily by switching between the 2 scales.
+
+The sequence will continue playing as you edit the notes. This might be desired but you can also switch to the CV Preview mode by pressing on the scale page button again (it switches the CV Preview on/off). The scale page button will blink while in this mode. When it's on, all triggers will follow the main clock, and both CVs will output the note that is being edited. CV Preview only affects what is being output, all the editing is the same. CV Preview mode is also useful when you use the 2 CVs to drive 2 different oscillators - since both will output the same note you can easily tune them.
+
+Scale editing page is also a surprisingly immediate way to see how Orca steps through a sequence, and how track parameters and CV settings affect that.
  
-You'll notice that either CV A or B scale is brighter - this is the scale that will be open for editing on the scale edit page. Basically, it always edits the scale that was selected last. Also to make it easier to see which scale you are editing either CV A or CV B will be completely off once you're on the scale edit page, and you can switch between CV A and B by simply pressing on the CV track selection buttons. It really is simpler than the description - just play with it and you should get a hang of it quickly.
+Scales can also be affected by the [rotate scale sequencer](#rotate-scale-sequencer). When in the CV preview mode rotate scale and rotate weights sequencers are temporarily disabled. 
  
-Another nice thing about this update - in order to make it more useful I also added the ability to copy between user scales (same way as copying into the shared scales, just press and hold the destination scale and then press the source scale). So now you can copy CV A scale to whatever scale CV B uses and then start modifying them. Also, you can now transpose a row of notes (the currently selected row with 4 notes) by a semitone or an octave - simply press anywhere in the row, hold and then press the button above/to the right to transpose a semitone up, or left/below for a semitone down. To go octave up/down press and hold and then press a 2nd button to the right/left/below/above.  So now you can assign different scales to CV A and B, copy one to another and easily transpose one of them!
- 
-Finally, when you press on a preset scale or a shared scale it will update whatever scale was last selected.
- 
-**Video tutorial** (please note it's for v2.3 or lower - need to update it...): https://www.youtube.com/watch?v=oOWmvpT-aCc
+Video tutorial: https://www.youtube.com/watch?v=oOWmvpT-aCc
 
 ###TRIGGERS | WEIGHTS
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/triggers_weights25.png)
