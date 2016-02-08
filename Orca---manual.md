@@ -299,26 +299,26 @@ As with normal Orca operation any changes made by the remote commands will get s
  
 All values are wrapped automatically, unless specified otherwise. For instance, the valid range for OR.PRESET is 1..8 so if you specify 9 it'll simply select preset 0, 10 will select preset 1 etc etc. This allows you to re-use other variables without scaling them. You can even use 0 or negative values, but those are wrapped in the opposite direction: 0 will select preset 2, -1 will select preset 3 etc. This can be used to an interesting effect if you, say, do a loop from a negative number to a positive. So, basically, any value is okay to use, and the ranges specified below are simply to show what the normal range is for that particular command. [actually, looks like there might be a bug in TT where negative values passed to remote commands are wrong, you can still use them but they won't be wrapped as described above, i will investigate]
  
-**II OR.CLK [track 1..4]** - advance specified track
-**II OR.RST [track 1..4]** - reset specified track
-**II OR.GRST [any number]** - reset all tracks (parameter doesn't matter but needs to be provided)
+**`II OR.CLK [track 1..4]`** - advance specified track  
+**`II OR.RST [track 1..4]`** - reset specified track  
+**`II OR.GRST [any number]`** - reset all tracks (parameter doesn't matter but needs to be provided)  
  
-**II OR.TRK [track # 1..4]** - select track to be modified by the following commands
-**II OR.DIV [value 1..16]** - set the divisor for selected track
-**II OR.PHASE [value 0..16]** - set the phase for selected track
-**II OR.WGT [value 1..8]** - set the weight for selected track
-**II OR.MUTE [0 to unmute, any other value to mute]** - mute | unmute selected trigger
-**II OR.SCALE [value 1..16]** - select scale (starting with v2.5 you can select individual scales for CV A and B - just combine them into one number: 105 will select scale 1 for CV A and scale 5 for CV B. don't pad CV A scale with leading 0s!)
+**`II OR.TRK [track # 1..4]`** - select track to be modified by the following commands  
+**`II OR.DIV [value 1..16]`** - set the divisor for selected track  
+**`II OR.PHASE [value 0..16]`** - set the phase for selected track  
+**`II OR.WGT [value 1..8]`** - set the weight for selected track  
+**`II OR.MUTE [0 to unmute, any other value to mute]`** - mute | unmute selected trigger  
+**`II OR.SCALE [value 1..16]`** - select scale (starting with v2.5 you can select individual scales for CV A and B - just combine them into one number: 105 will select scale 1 for CV A and scale 5 for CV B. don't pad CV A scale with leading 0s!)  
  
-**II OR.BANK [value 1..8]** - select bank
-**II OR.PRESET [value 1..8]** - select preset
-**II OR.RELOAD [0 - current preset, 1 - current bank, 2 - all banks]** - reload preset or bank
+**`II OR.BANK [value 1..8]`** - select bank  
+**`II OR.PRESET [value 1..8]`** - select preset  
+**`II OR.RELOAD [0 - current preset, 1 - current bank, 2 - all banks]`** - reload preset or bank  
  
-**II OR.ROTS [value -15..15]** - rotate scale by specified amount, positive values rotate up, negative values rotate down
-**II OR.ROTW [value -3..3]** - rotate weight by specified amount, positive values rotate up, negative values rotate down
+**`II OR.ROTS [value -15..15]`** - rotate scale by specified amount, positive values rotate up, negative values rotate down  
+**`II OR.ROTW [value -3..3]`** - rotate weight by specified amount, positive values rotate up, negative values rotate down  
  
-**II OR.CVA  [value]** - select tracks for CV A, see note below
-**II OR.CVB  [value]** - select tracks for CV B, see note below
+**`II OR.CVA  [value]`** - select tracks for CV A, see note below  
+**`II OR.CVB  [value]`** - select tracks for CV B, see note below  
 For CV selection positive numbers are converted to binary with each bit specifying a track, so, for instance, 12 gets converted to binary 1100 so tracks 1&2 are included and tracks 3&4 are excluded. Negative numbers are actually treated kinda like binary representation, so using the example above you could alternatively specify it as -1100. Negative numbers also give you the ability to specify when a track is constantly on - just use 2 instead of 1, so if you use do II OR.CVA -2001 CVA will be affected by track 4 and will act as if track 1 is always on, and tracks 2&3 will not be used. (note: there seems to be a bug in TT currently with negative numbers, so negative numbers currently won't work).
  
 **Video demo**: https://www.youtube.com/watch?v=poFGoD5L_uU
