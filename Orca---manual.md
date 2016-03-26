@@ -498,7 +498,7 @@ I strongly suggest trying to upload the official white whale firmware first to m
   
 **IMPORTANT**: if you're upgrading from an older version of Orca you will lose all your presets. If you have v.2.4 or higher you can save your presets to a USB stick and then restore them after upgrading the firmware (see [this section](#usb-storage) for details).  
   
-Once you are able to upload the official firmware you can try and upload Orca. Download orca-2.5.zip (the number in the name will match the actual version number) from the [release page](https://github.com/scanner-darkly/monome-mods/releases), unpack it into some temporary folder and follow the [official instructions](http://monome.org/docs/modular/update/), with one exception: on Windows use the following commands instead:  
+Once you are able to upload the official firmware you can try and upload Orca. Download `orca-2.5.zip` (the number in the name will match the actual version number) from the [release page](https://github.com/scanner-darkly/monome-mods/releases), unpack it into some temporary folder and follow the [official instructions](http://monome.org/docs/modular/update/), with one exception: on Windows use the following commands instead:  
   
 `dfu-programmer at32uc3b0256 erase`  
 `dfu-programmer at32uc3b0256 flash orca.hex --suppress-bootloader-mem`  
