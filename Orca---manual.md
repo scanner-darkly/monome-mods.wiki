@@ -490,6 +490,26 @@ But a single press has different functions for different devices:
 - on arc2 it switches between tracks 1&2, 3&4 and scales
 - on arc4 it switches between tracks, currently selected sets and scales
  
+###UPDATING FIRMWARE
+  
+Download the latest Orca release from here: https://github.com/scanner-darkly/monome-mods/releases
+  
+I strongly suggest trying to upload the official white whale firmware first to make sure you are familiar with the procedure and everything is set up properly. Follow the official instructions located here: http://monome.org/docs/modular/update/
+  
+**IMPORTANT**: if you're upgrading from an older version of Orca you will lose all your presets. If you have v.2.4 or higher you can save your presets to a USB stick and then restore them after upgrading the firmware (see [this section](#usb-storage) for details).  
+  
+Once you are able to upload the official firmware you can try and upload Orca. Download orca-2.5.zip (the number in the name will match the actual version number) from the [release page](https://github.com/scanner-darkly/monome-mods/releases), unpack it into some temporary folder and follow the [official instructions](http://monome.org/docs/modular/update/), with one exception: on Windows use the following commands instead:  
+  
+`dfu-programmer at32uc3b0256 erase`  
+`dfu-programmer at32uc3b0256 flash orca.hex --suppress-bootloader-mem`  
+`dfu-programmer at32uc3b0256 start`  
+  
+If you get the message "dfu-programmer: no device present" it is likely due to the module not being recognized as a USB device. Try repeating the cycle - power down the module, press and hold the front button and power it on. If that doesn't help try other suggestions listed here: http://monome.org/docs/modular/update/.
+  
+If you tried executing the included flash.command and got an error message about insufficient privileges it might be due to the OS not wanting to run a script that was downloaded. In this case just use a simple text editor to create and save flash.command file with the content copied from here: https://github.com/scanner-darkly/monome-mods/blob/master/orca/flash.command
+  
+Once the firmware is uploaded simply restart the module (power it down and back up again). Orca should be running at this point.
+  
 ###TIPS AND TRICKS
  
 **Linear sequencer**
