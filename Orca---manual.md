@@ -6,7 +6,6 @@ _this notice will be removed once it's done._
 ###CONTENTS
 - [INTRODUCTION](#introduction)
 - [UPDATING FIRMWARE](#updating-firmware)
-- [CORE CONCEPT](#core-concept)
 - [TRACK PARAMETERS](#track-parameters)
 - [CV A | CV B](#cv-a--cv-b)
 - [SCALES](#scales)
@@ -36,11 +35,11 @@ Orca is an open source alternative firmware for the monome White Whale module. T
 - There are also 4 triggers or gates generated that are great for triggering drums and/or envelopes.
 You can also control which tracks are used for each CV individually, so only those tracks that are currently active will be used to determine the note number for that CV. This makes it easy to generate two different sequences that are complimentary to each other in a way that is not easy to recreate with other sequencers.
 
-It might also be easier to understand what Orca does this way: there are 16 fixed notes in a sequence. The tracks determine how Orca steps through those 16 notes. It's similar to [Make Noise René](http://www.makenoisemusic.com/rene.shtml) module in that regard except that René uses a coordinates system to determine the path to step through.
+It might also be easier to understand what Orca does this way: there are 16 fixed notes in a sequence. The tracks determine how Orca steps through these 16 notes. It's similar to [Make Noise René](http://www.makenoisemusic.com/rene.shtml) module in that regard except that René uses a coordinates system to determine the path to step through.
  
 Before we talk about anything else let's make sure you're comfortable navigating the grid layout. It's split into 2 main parts - the top 4 rows stay the same no matter what page you're on, and the bottom 4 rows are used for the currently selected page.
 
-The top part is divided in 3 parts: on the left is where you select a page, with the button for the currently selected page highlighted. On the right is where you [select active tracks for CV A and B](#cv-a--cv-b). The rest is used for visualizing the 4 tracks - pressing here won't have any effect.
+The top part is divided into 3 parts: on the left is where you select a page, with the button for the currently selected page highlighted. On the right is where you [select active tracks for CV A and B](#cv-a--cv-b). The rest is used for visualizing the 4 tracks - pressing here won't have any effect.
 
 Video tutorial: https://www.youtube.com/watch?v=hJNcCkiw8OY
 
@@ -48,16 +47,16 @@ Video tutorial: https://www.youtube.com/watch?v=hJNcCkiw8OY
  
 ###TRACK PARAMETERS
  
-Tracks switch between 'on' and 'off' on different divisions of the incoming clock. Normally all 4 tracks run off the main clock (internal or external) but [using Teletype](#teletype-integration) you can clock them individually too.
+Tracks switch between 'on' and 'off' on different divisions of the incoming clock. Normally all 4 tracks run off the main clock (internal or external) but by [using Teletype](#teletype-integration) you can clock them individually too.
  
-There are 4 parameters that define when and how a track switches between 'on' and 'off'. The first 4 pages is where you edit these parameters - divisors, phase, resets and chance. Each page displays the selected parameter for all of 4 tracks, with the bottom 4 rows representing the values for the 4 tracks. Simply press to set the value. Pressing the current value resets it to zero for those parameters that can be zero.
+There are 4 parameters that define when and how a track switches between 'on' and 'off'. The first 4 pages is where you edit these parameters which are divisors, phase, resets and chance. Each page displays and allows you to edit the selected parameter for all of the 4 tracks. Simply press to set the value. Pressing the current value resets it to zero for those parameters that can be set to zero.
 
-The divisor as the name implies divides the incoming clock. It can be set to a value between 1 to 16. Say, we set it to 4 (the first tick is on the right to match how it's visualized on the grid):
+The divisor as the name implies controls how the incoming clock is divided. It can be set to a value between 1 to 16. Say, we set it to 4 (the first tick is on the right to match how it's visualized on the grid):
 
 `clock: ----------------`  
 `track: ¯¯¯¯----¯¯¯¯----`
  
-Further variation can be added by using the track phase. Phase shifts the track behind the master clock by the specified amount. Using the example above and setting the phase to 2 (note how the track is now behind - shifted to the left):
+Further variation can be added by using the track phase. Phase shifts the track behind the master clock by a specified amount. Using the example above and setting the phase to 2 (note how the track is now behind, shifted to the left):
 
 `clock: ----------------`  
 `track: ¯¯----¯¯¯¯----¯¯`
@@ -76,7 +75,7 @@ This allows creating sequences that wouldn't be possible with a simple clock div
  
 Last track parameter is chance. It randomly deactivates tracks, higher value making it happen more often. This is a good way to add non destructive variation.
  
-What happens if the divisor is greater than the reset? The track will never be 'on' - it just doesn't have the time to reach the 'on' state as it resets before it happens. Some combinations of the parameters might result in these 'dead' tracks and this is where phase comes in handy. Let's set the divisor to 4, phase and reset to zero. This will generate the following sequence:
+What happens if the divisor is greater than the reset? The track will never be 'on' - it just doesn't have the time to reach the 'on' state as it resets before it happens. Some combinations of the parameters might result in these 'dead' tracks and this is where the phase parameter comes in handy. Let's set the divisor to 4, phase and reset to zero. This will generate the following sequence:
  
 `clock: ----------------`  
 `track: ¯¯¯¯----¯¯¯¯----`
@@ -87,7 +86,7 @@ Now let's change the reset to 3. The sequence becomes:
 `track: ----------------`  
 `reset: ^--^--^--^--^---`
  
-We've got a dead track. Let's set phase to 1 to 'revive' it:
+We've got a dead track. Let's set the phase to 1 to 'revive' it:
 
 `clock: ----------------`  
 `track: ¯--¯--¯--¯--¯--¯`  
@@ -102,7 +101,7 @@ Video tutorial: https://www.youtube.com/watch?v=hJNcCkiw8OY
 ###CV A | CV B
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/general25.png)
  
-The 4 tracks are shared between CV A and B. The 2 rightmost columns in the top 4 rows is where you select which tracks are active for each CV. Simply press to select/deselect a track. If you want a track to always be treated as 'on' (so it always gets counted regardless of what state it's actually in) double press the corresponding button. To remove it just press the button again.
+The 4 tracks are used by both CV A and CV B. The 2 rightmost columns in the top 4 rows is where you select which tracks are active for each CV. Simply press to select/deselect a track. If you want a track to always be treated as 'on' (so it always gets counted regardless of what state it's actually in) double press the corresponding button. To remove it just press the button again.
  
 You can assign a different scale to each CV - see the following section.
  
@@ -151,23 +150,23 @@ Once you release the scale page button you enter the scale editing page.
 
 When on the scale editing page the CV block in the top right corner will only show one CV. This is the CV for which you are editing a scale. You can switch between the 2 scales currently selected for CV A and B simply by pressing in the CV area. You can still select which tracks are active for the current CV while on this page.
 
-The 4x4 block on the bottom left represents the 16 notes. You select the 4 notes for the currently selected row on the right. Orca will highlight the note that is being currently played in both areas, so it's easy to see which note you need to edit. Select a different row by pressing anywhere in the 4x4 note block.
+The 4x4 block on the bottom left represents the 16 notes. You select the 4 notes for the currently selected row on the right. Orca will highlight the note that is currently played in both areas, so it's easy to see which note you need to edit. Select a different row by pressing anywhere in the 4x4 note block.
 
-The 12x4 area to the right of the note block is where you edit the 4 notes in the currently selected row (the notes are represented here vertically to give you easy access to 12 notes in an octave). To transpose a note an octave up or down press it and, while holding, press a button next to it - to the right or up to go an octave up, to the left or down to go an octave down:
+The 12x4 area to the right of the note block is where you edit the 4 notes in the currently selected row (the notes are represented here vertically to give you easy access to a full octave). To transpose a note an octave up or down press it and, while holding, press a button next to it - to the right or up to go an octave up, to the left or down to go an octave down:
 
 ![transpose note](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/transpose_note.png)
 
-You can also transpose a whole row in the note block. Similar idea, press anywhere in a row and while holding it press a button next to it to transpose by a semitone, or one over to transpose by an octave:
+You can also transpose a whole row in the 4x4 note block. Similar idea, press anywhere in the block and while holding it press a button next to it to transpose by a semitone, or one over to transpose by an octave:
 
 ![transpose scale](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/transpose_row.png)
 
-One typical use for this would be to define a scale, then copy it to another and transpose it. Now you can transpose the whole sequence easily by switching between the 2 scales.
+One typical use for this would be to define a scale, then copy it to another and transpose each row. Now you can transpose the whole sequence simply by switching between the 2 scales.
 
-The sequence will continue playing as you edit notes, so you can edit it live without interruption. There is also CV Preview mode which makes it easier to edit note by note. Press the scale page button to switch between regular and CV preview modes (it will blink when in CV preview mode).
+The sequence will continue playing as you edit notes, so you can edit it live without interruption. There is also the CV Preview mode which makes it easier to edit note by note. Press the scale page button to switch between regular and CV preview modes (it will blink when in CV preview mode).
 
-When in CV preview mode all triggers will follow the main clock (trigger mute will still be in effect), and both CVs will output the note that is being edited. CV Preview mode won't change anything, it can be easily switched to regular mode. Editing is not affected by whether you are in the mode or not. CV Preview mode is also useful to tune 2 or more oscillators.
+When in CV preview mode all triggers will follow the main clock (trigger mute will still be in effect), and both CVs will output the note that is being edited. You can still edit notes exactly as described above, the only difference is that instead of playing the sequence it just plays the currently selected note. CV Preview mode is also useful to tune 2 or more oscillators - select the same set of tracks for both CV A and B so that they are playing the same note and tune as needed.
 
-Scale editing page is also a surprisingly immediate way to see how Orca steps through a sequence, and how track parameters and CV settings affect that.
+Scale editing page is also a surprisingly immediate way to see how Orca steps through a sequence, and how track parameters and CV settings affect that, as you can see how it steps through the sequence in the 4x4 note block.
  
 Scales can also be affected by the [rotate scale sequencer](#rotate-scale-sequencer). When in the CV preview mode rotate scale and rotate weights sequencers are temporarily disabled. 
  
