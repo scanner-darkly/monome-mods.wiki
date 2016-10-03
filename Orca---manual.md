@@ -5,7 +5,6 @@ _this notice will be removed once it's done._
 
 ###CONTENTS
 - [INTRODUCTION](#introduction)
-- [UPDATING FIRMWARE](#updating-firmware)
 - [TRACK PARAMETERS](#track-parameters)
 - [CV A | CV B](#cv-a--cv-b)
 - [SCALES](#scales)
@@ -21,6 +20,7 @@ _this notice will be removed once it's done._
 - [USB STORAGE](#usb-storage)
 - [MODULE CONTROLS](#module-controls)
 - [TIPS AND TRICKS](#tips-and-tricks)
+- [UPDATING FIRMWARE](#updating-firmware)
  
 ###INTRODUCTION
 
@@ -489,6 +489,22 @@ But a single press has different functions for different devices:
 - on arc2 it switches between tracks 1&2, 3&4 and scales
 - on arc4 it switches between tracks, currently selected sets and scales
  
+###TIPS AND TRICKS
+ 
+**Linear sequencer**
+ 
+You can use Orca as a basic linear sequencer with up to 16 steps. This could also be a good starting point before you start mutating the sequence.
+- clear the rotate and mutate sequencers by double pressing their page buttons
+- open [Triggers | Weights page](#triggers--weights) and set track weights to 1, 2, 4 and 8, starting from the top
+- set divisors to 1, 2, 4 and 8 as well
+- set phase, reset and chance for each track to 0
+- select all 4 tracks for whatever CV you are using
+- that's it! now Orca should step through the scale notes consecutively
+- you can use the global reset to specify the number of steps
+- remember, you can assign different scales for CV A and B, so you can have 2 different sequences
+ 
+..more will be added 
+ 
 ###UPDATING FIRMWARE
   
 Download the latest Orca release from here: https://github.com/scanner-darkly/monome-mods/releases
@@ -509,18 +525,3 @@ If you tried executing the included flash.command and got an error message about
   
 Once the firmware is uploaded simply restart the module (power it down and back up again). Orca should be running at this point.
   
-###TIPS AND TRICKS
- 
-**Linear sequencer**
- 
-You can use Orca as a basic linear sequencer with up to 16 steps. This could also be a good starting point before you start mutating the sequence.
-- clear the rotate and mutate sequencers by double pressing their page buttons
-- open [Triggers | Weights page](#triggers--weights) and set track weights to 1, 2, 4 and 8, starting from the top
-- set divisors to 1, 2, 4 and 8 as well
-- set phase, reset and chance for each track to 0
-- select all 4 tracks for whatever CV you are using
-- that's it! now Orca should step through the scale notes consecutively
-- you can use the global reset to specify the number of steps
-- remember, you can assign different scales for CV A and B, so you can have 2 different sequences
- 
-..more will be added 
