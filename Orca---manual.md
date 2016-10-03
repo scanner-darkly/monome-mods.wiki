@@ -5,6 +5,7 @@ _this notice will be removed once it's done._
 
 ###CONTENTS
 - [INTRODUCTION](#introduction)
+- [QUICK START](#quick-start)
 - [TRACK PARAMETERS](#track-parameters)
 - [CV A | CV B](#cv-a--cv-b)
 - [SCALES](#scales)
@@ -24,23 +25,33 @@ _this notice will be removed once it's done._
  
 ###INTRODUCTION
 
-Orca is an open source alternative firmware for the monome White Whale module. Technically, it's a polyrhythmic CV and trigger generator. But to get a better idea it might be just easier to describe what it's capable of: 
+Orca is an open source alternative firmware for the monome white whale module. Technically, it's a polyrhythmic CV and trigger generator, but it might just be easier to describe what it's capable of: 
  
-- It's great for quickly coming up with 'grooves' (great for acid style tracks!). You can easily manipulate and mutate them, all live, and then come back to the original sequence just as easily. A lot of consideration went into making it very performance oriented and easy to use live.
+- It's great for "happy accident" sequences. You can easily manipulate and mutate them, all live, and then come back to the original sequence just as easily. A lot of consideration went into making it very performance oriented and easy to use live.
  
-- You could do the opposite - use it as an automatic note generator in your chosen scale that will produce two interrelated (almost never repeating, if needed) sequences, that can slowly mutate over time.
+- You could do the opposite - use it as an automatic sequence generator in your chosen scale that will produce multiple interrelated (almost never repeating, if needed) sequences that can slowly mutate over time.
  
-- You can also use it as a plain dual sequencer with up to 16 steps. You can define up to 1024 sequences which can be easily assigned to either CV output at any point without stopping the clock. These sequences can be stored in flash memory (or on a USB stick) so you won't lose them when the module is powered down.
+- You can also use it as a plain multi track sequencer with up to 16 steps. You can define up to 1024 sequences which can be easily assigned to either CV output at any point without stopping the clock. These sequences can be stored in flash memory (or on a USB stick) so you won't lose them when the module is powered down.
  
-- There are also 4 triggers or gates generated that are great for triggering drums and/or envelopes.
-You can also control which tracks are used for each CV individually, so only those tracks that are currently active will be used to determine the note number for that CV. This makes it easy to generate two different sequences that are complimentary to each other in a way that is not easy to recreate with other sequencers.
-
-It might also be easier to understand what Orca does this way: there are 16 fixed notes in a sequence. The tracks determine how Orca steps through these 16 notes. It's similar to [Make Noise René](http://www.makenoisemusic.com/rene.shtml) module in that regard except that René uses a coordinates system to determine the path to step through.
+- There are also 4 triggers or gates generated that are great for triggering drums and/or envelopes. 
  
-Before we talk about anything else let's make sure you're comfortable navigating the grid layout. It's split into 2 main parts - the top 4 rows stay the same no matter what page you're on, and the bottom 4 rows are used for the currently selected page.
-
-The top part is divided into 3 parts: on the left is where you select a page, with the button for the currently selected page highlighted. On the right is where you [select active tracks for CV A and B](#cv-a--cv-b). The rest is used for visualizing the 4 tracks - pressing here won't have any effect.
-
+###QUICK START
+When first used Orca can look confusing. Let's start with some basic principles that will help you navigate it with ease. These principles always apply, no matter what mode you're in or what the current settings are. Along the way I'll also introduce the 3 main terms used throughout this manual: scales, tracks and weights.
+  
+Orca is a note sequencer, it outputs quantized voltage meant to drive 1V/oct oscillator inputs (it also does triggers but let's leave them aside for now). No matter what you do each CV output will only play notes from a set of 16 notes, preselected from a 5 octave range. These sets are referred to as "scales". Until you edit a scale it will always contain the same 16 notes. The only thing that changes is the order in which the notes are played. Tracks is what determines this order. 
+  
+Tracks are kinda like sequences that switch between "on" and "off". There are 4 of them in total - that's what you see moving to the right in the top 4 rows when you have a grid connected. Each track has a weight assigned to it. All the tracks that are currently "on" get their weights added together, and that is the number of the note that gets played. That's it - this is the main principle on which Orca operates.
+  
+You can also select which tracks to use for each CV, so the rest is ignored when calculating a note number. Let's use an example. Let's say our tracks T1, T2, T3 and T4 have weights of 1, 2, 3 and 4 respectively, and on the current step tracks T1 and T2 are on and T3 and T4 are off. If we select all 4 tracks for CV A it will play note 1+2+0+0 (the weights of T1 and T2, we don't add T3 and T4 since they're off) which gives us note #3. For CV B we only have T2 and T3 selected, so it will play note #2 (2+0). 
+  
+How do you control tracks? They switch between "on" and "off" by dividing the main clock (internal or external). You can choose the divisor, and you can also shift them ahead or behind and reset them after a given number of steps. Essentially, the tracks are the polyrhythmic heart of Orca. You probably wouldn't want to try and figure out how to set the tracks for a specific sequence of notes you have in mind (although it might be a fun thing to try), instead just choose notes for your scale and then play with track parameters - this is a super fast way to try many different sequences.
+  
+This should be enough to get you started! Before we dive into further details let's make sure you're comfortable navigating the grid layout. It's split into 2 main parts - the top 4 rows display the same information no matter what page you're on, and the bottom 4 rows change according to the currently selected page, this is where you edit all the parameters. There are 12 pages in total.
+  
+The top part is divided into 3 parts. The first 3 columns is where you select one of the 12 pages, with the button for the currently selected page highlighted. The columns on the right is where you select which tracks are active for each CV output. The rest is used for visualizing the 4 tracks - pressing here won't have any effect.
+  
+The 12 pages are split into 3 groups - the first column is the 4 pages for track parameters, the second is for editing scales, triggers and weights as well as mutating/randomizing and presets, and the third group is where you can make Orca modify sequences on its own by using rotate/mutate sequencers.
+  
 Video tutorial: https://www.youtube.com/watch?v=hJNcCkiw8OY
 
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/general25.png)
@@ -348,120 +359,120 @@ It's also easy to edit it or create your own file as it's a text format which ca
 - when saving it will always save all 64 presets
  
 Here is an example:
- 
-`orca v2.4`
- 
-`shared scale  1: 0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 24, 26`
-`shared scale  2: 0, 2, 3, 5, 7, 9, 10, 12, 14, 15, 17, 19, 21, 22, 24, 26`
-`shared scale  3: 0, 1, 3, 5, 7, 8, 10, 12, 13, 15, 17, 19, 20, 22, 24, 25`
-`shared scale  4: 0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26`
-`shared scale  5: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`
-`shared scale  6: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`
-`shared scale  7: 0, 1, 3, 5, 6, 8, 10, 12, 13, 15, 17, 18, 20, 22, 24, 25`
-`shared scale  8: 0, 2, 3, 6, 7, 9, 10, 12, 14, 15, 18, 19, 21, 22, 24, 26`
-`shared scale  9: 0, 1, 4, 5, 6, 8, 11, 12, 13, 16, 17, 18, 20, 23, 24, 25`
-`shared scale 10: 9, 11, 12, 15, 16, 17, 19, 21, 23, 24, 27, 28, 29, 31, 33, 35`
-`shared scale 11: 7, 8, 11, 13, 15, 17, 18, 19, 20, 23, 25, 27, 29, 30, 31, 32`
-`shared scale 12: 0, 1, 4, 5, 7, 8, 10, 12, 13, 16, 17, 19, 20, 22, 24, 25`
-`shared scale 13: 0, 1, 4, 6, 8, 10, 12, 13, 16, 18, 20, 22, 24, 25, 28, 30`
-`shared scale 14: 0, 2, 4, 6, 7, 9, 10, 12, 14, 16, 18, 19, 21, 22, 24, 26`
-`shared scale 15: 0, 1, 3, 4, 6, 8, 10, 12, 13, 15, 16, 18, 20, 22, 24, 25`
-`shared scale 16: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15`
- 
-`arc div sets  1: 1, 2, 3, 4`
-`arc div sets  2: 1, 2, 4, 8`
-`arc div sets  3: 2, 4, 8, 16`
-`arc div sets  4: 2, 3, 4, 5`
-`arc div sets  5: 2, 3, 5, 7`
-`arc div sets  6: 2, 3, 5, 8`
-`arc div sets  7: 3, 5, 7, 9`
-`arc div sets  8: 3, 6, 9, 12`
-`arc div sets  9: 12, 9, 6, 3`
-`arc div sets 10: 9, 7, 5, 3`
-`arc div sets 11: 8, 5, 3, 2`
-`arc div sets 12: 7, 5, 3, 2`
-`arc div sets 13: 5, 4, 3, 2`
-`arc div sets 14: 16, 8, 4, 2`
-`arc div sets 15: 8, 4, 2, 1`
-`arc div sets 16: 4, 3, 2, 1`
- 
-`arc phase sets  1: 0, 0, 0, 0`
-`arc phase sets  2: 0, 1, 2, 3`
-`arc phase sets  3: 1, 2, 3, 4`
-`arc phase sets  4: 2, 3, 4, 5`
-`arc phase sets  5: 0, 2, 4, 8`
-`arc phase sets  6: 0, 3, 6, 9`
-`arc phase sets  7: 0, 1, 3, 5`
-`arc phase sets  8: 0, 2, 3, 5`
-`arc phase sets  9: 5, 3, 2, 0`
-`arc phase sets 10: 5, 3, 1, 0`
-`arc phase sets 11: 9, 6, 3, 0`
-`arc phase sets 12: 8, 4, 2, 0`
-`arc phase sets 13: 5, 4, 3, 2`
-`arc phase sets 14: 4, 3, 2, 1`
-`arc phase sets 15: 3, 2, 1, 0`
-`arc phase sets 16: 1, 1, 1, 1`
- 
-`arc cv sets  1: 0111, 1000`
-`arc cv sets  2: 1011, 0100`
-`arc cv sets  3: 1101, 0010`
-`arc cv sets  4: 1110, 0001`
-`arc cv sets  5: 0101, 1010`
-`arc cv sets  6: 1010, 0101`
-`arc cv sets  7: 1001, 0110`
-`arc cv sets  8: 0110, 1001`
-`arc cv sets  9: 0111, 1110`
-`arc cv sets 10: 1110, 0111`
-`arc cv sets 11: 1101, 1011`
-`arc cv sets 12: 1011, 1101`
-`arc cv sets 13: 1111, 1100`
-`arc cv sets 14: 1111, 0110`
-`arc cv sets 15: 1111, 0011`
-`arc cv sets 16: 1111, 1001`
- 
-`current bank: 1`
-`bank: 1`
-`    current preset: 1`
-`    preset: 1`
-`        arc div set: 16`
-`        arc phase set: 10`
-`        arc cv set: 16`
-`        div: 1, 2, 3, 4`
-`        phase: 1, 2, 3, 4`
-`        reset: 1, 2, 3, 4`
-`        chance: 1, 2, 3, 4`
-`        weight: 1, 2, 3, 4`
-`        gate type: 0, 0, 0, 0`
-`        gate muted: 0, 0, 0, 0`
-`        gate and/or: 0, 0, 0, 0`
-`        gate not: 0, 0, 0, 0`
-`        gate tracks: 1000, 0100, 0010, 0001`
-`        selected scale A: 1`
-`        selected scale B: 1`
-`        scale  1: 12, 13, 26, 15, 13, 14, 15, 16, 14, 27, 28, 17, 15, 16, 17, 18`
-`        scale  2: 0, 2, 3, 5, 7, 9, 10, 12, 14, 15, 17, 19, 21, 22, 24, 26`
-`        scale  3: 0, 1, 3, 5, 7, 8, 10, 12, 13, 15, 17, 19, 20, 22, 24, 25`
-`        scale  4: 0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26`
-`        scale  5: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`
-`        scale  6: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`
-`        scale  7: 0, 1, 3, 5, 6, 8, 10, 12, 13, 15, 17, 18, 20, 22, 24, 25`
-`        scale  8: 0, 2, 3, 6, 7, 9, 10, 12, 14, 15, 18, 19, 21, 22, 24, 26`
-`        scale  9: 0, 1, 4, 5, 6, 8, 11, 12, 13, 16, 17, 18, 20, 23, 24, 25`
-`        scale 10: 9, 11, 12, 15, 16, 17, 19, 21, 23, 24, 27, 28, 29, 31, 33, 35`
-`        scale 11: 7, 8, 11, 13, 15, 17, 18, 19, 20, 23, 25, 27, 29, 30, 31, 32`
-`        scale 12: 0, 1, 4, 5, 7, 8, 10, 12, 13, 16, 17, 19, 20, 22, 24, 25`
-`        scale 13: 0, 1, 4, 6, 8, 10, 12, 13, 16, 18, 20, 22, 24, 25, 28, 30`
-`        scale 14: 0, 2, 4, 6, 7, 9, 10, 12, 14, 16, 18, 19, 21, 22, 24, 26`
-`        scale 15: 0, 1, 3, 4, 6, 8, 10, 12, 13, 15, 16, 18, 20, 22, 24, 25`
-`        scale 16: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15`
-`        tracks for CV A: 1000`
-`        tracks for CV B: 0100`
-`        on for CV A: 0000`
-`        on for CV B: 0000`
-`        rotate scale: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0`
-`        rotate weights: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0`
-`        mutate: 00000000, 00000000, 00000000, 00000000, 00000000, 00000000, 00000000, 00000000`
-`        global reset: 1  `
+  
+`orca v2.4`  
+  
+`shared scale  1: 0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 24, 26`  
+`shared scale  2: 0, 2, 3, 5, 7, 9, 10, 12, 14, 15, 17, 19, 21, 22, 24, 26`  
+`shared scale  3: 0, 1, 3, 5, 7, 8, 10, 12, 13, 15, 17, 19, 20, 22, 24, 25`  
+`shared scale  4: 0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26`  
+`shared scale  5: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`  
+`shared scale  6: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`  
+`shared scale  7: 0, 1, 3, 5, 6, 8, 10, 12, 13, 15, 17, 18, 20, 22, 24, 25`  
+`shared scale  8: 0, 2, 3, 6, 7, 9, 10, 12, 14, 15, 18, 19, 21, 22, 24, 26`  
+`shared scale  9: 0, 1, 4, 5, 6, 8, 11, 12, 13, 16, 17, 18, 20, 23, 24, 25`  
+`shared scale 10: 9, 11, 12, 15, 16, 17, 19, 21, 23, 24, 27, 28, 29, 31, 33, 35`  
+`shared scale 11: 7, 8, 11, 13, 15, 17, 18, 19, 20, 23, 25, 27, 29, 30, 31, 32`  
+`shared scale 12: 0, 1, 4, 5, 7, 8, 10, 12, 13, 16, 17, 19, 20, 22, 24, 25`  
+`shared scale 13: 0, 1, 4, 6, 8, 10, 12, 13, 16, 18, 20, 22, 24, 25, 28, 30`  
+`shared scale 14: 0, 2, 4, 6, 7, 9, 10, 12, 14, 16, 18, 19, 21, 22, 24, 26`  
+`shared scale 15: 0, 1, 3, 4, 6, 8, 10, 12, 13, 15, 16, 18, 20, 22, 24, 25`  
+`shared scale 16: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15`  
+   
+`arc div sets  1: 1, 2, 3, 4`  
+`arc div sets  2: 1, 2, 4, 8`  
+`arc div sets  3: 2, 4, 8, 16`  
+`arc div sets  4: 2, 3, 4, 5`  
+`arc div sets  5: 2, 3, 5, 7`  
+`arc div sets  6: 2, 3, 5, 8`  
+`arc div sets  7: 3, 5, 7, 9`  
+`arc div sets  8: 3, 6, 9, 12`  
+`arc div sets  9: 12, 9, 6, 3`  
+`arc div sets 10: 9, 7, 5, 3`  
+`arc div sets 11: 8, 5, 3, 2`  
+`arc div sets 12: 7, 5, 3, 2`  
+`arc div sets 13: 5, 4, 3, 2`  
+`arc div sets 14: 16, 8, 4, 2`  
+`arc div sets 15: 8, 4, 2, 1`  
+`arc div sets 16: 4, 3, 2, 1`  
+   
+`arc phase sets  1: 0, 0, 0, 0`  
+`arc phase sets  2: 0, 1, 2, 3`  
+`arc phase sets  3: 1, 2, 3, 4`  
+`arc phase sets  4: 2, 3, 4, 5`  
+`arc phase sets  5: 0, 2, 4, 8`  
+`arc phase sets  6: 0, 3, 6, 9`  
+`arc phase sets  7: 0, 1, 3, 5`  
+`arc phase sets  8: 0, 2, 3, 5`  
+`arc phase sets  9: 5, 3, 2, 0`  
+`arc phase sets 10: 5, 3, 1, 0`  
+`arc phase sets 11: 9, 6, 3, 0`  
+`arc phase sets 12: 8, 4, 2, 0`  
+`arc phase sets 13: 5, 4, 3, 2`  
+`arc phase sets 14: 4, 3, 2, 1`  
+`arc phase sets 15: 3, 2, 1, 0`  
+`arc phase sets 16: 1, 1, 1, 1`  
+   
+`arc cv sets  1: 0111, 1000`  
+`arc cv sets  2: 1011, 0100`  
+`arc cv sets  3: 1101, 0010`  
+`arc cv sets  4: 1110, 0001`  
+`arc cv sets  5: 0101, 1010`  
+`arc cv sets  6: 1010, 0101`  
+`arc cv sets  7: 1001, 0110`  
+`arc cv sets  8: 0110, 1001`  
+`arc cv sets  9: 0111, 1110`  
+`arc cv sets 10: 1110, 0111`  
+`arc cv sets 11: 1101, 1011`  
+`arc cv sets 12: 1011, 1101`  
+`arc cv sets 13: 1111, 1100`  
+`arc cv sets 14: 1111, 0110`  
+`arc cv sets 15: 1111, 0011`  
+`arc cv sets 16: 1111, 1001`  
+   
+`current bank: 1`  
+`bank: 1`  
+`    current preset: 1`  
+`    preset: 1`  
+`        arc div set: 16`  
+`        arc phase set: 10`  
+`        arc cv set: 16`  
+`        div: 1, 2, 3, 4`  
+`        phase: 1, 2, 3, 4`  
+`        reset: 1, 2, 3, 4`  
+`        chance: 1, 2, 3, 4`  
+`        weight: 1, 2, 3, 4`  
+`        gate type: 0, 0, 0, 0`  
+`        gate muted: 0, 0, 0, 0`  
+`        gate and/or: 0, 0, 0, 0`  
+`        gate not: 0, 0, 0, 0`  
+`        gate tracks: 1000, 0100, 0010, 0001`  
+`        selected scale A: 1`  
+`        selected scale B: 1`  
+`        scale  1: 12, 13, 26, 15, 13, 14, 15, 16, 14, 27, 28, 17, 15, 16, 17, 18`  
+`        scale  2: 0, 2, 3, 5, 7, 9, 10, 12, 14, 15, 17, 19, 21, 22, 24, 26`  
+`        scale  3: 0, 1, 3, 5, 7, 8, 10, 12, 13, 15, 17, 19, 20, 22, 24, 25`  
+`        scale  4: 0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26`  
+`        scale  5: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`  
+`        scale  6: 0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19, 21, 22, 24, 26`  
+`        scale  7: 0, 1, 3, 5, 6, 8, 10, 12, 13, 15, 17, 18, 20, 22, 24, 25`  
+`        scale  8: 0, 2, 3, 6, 7, 9, 10, 12, 14, 15, 18, 19, 21, 22, 24, 26`  
+`        scale  9: 0, 1, 4, 5, 6, 8, 11, 12, 13, 16, 17, 18, 20, 23, 24, 25`  
+`        scale 10: 9, 11, 12, 15, 16, 17, 19, 21, 23, 24, 27, 28, 29, 31, 33, 35`  
+`        scale 11: 7, 8, 11, 13, 15, 17, 18, 19, 20, 23, 25, 27, 29, 30, 31, 32`  
+`        scale 12: 0, 1, 4, 5, 7, 8, 10, 12, 13, 16, 17, 19, 20, 22, 24, 25`  
+`        scale 13: 0, 1, 4, 6, 8, 10, 12, 13, 16, 18, 20, 22, 24, 25, 28, 30`  
+`        scale 14: 0, 2, 4, 6, 7, 9, 10, 12, 14, 16, 18, 19, 21, 22, 24, 26`  
+`        scale 15: 0, 1, 3, 4, 6, 8, 10, 12, 13, 15, 16, 18, 20, 22, 24, 25`  
+`        scale 16: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15`  
+`        tracks for CV A: 1000`  
+`        tracks for CV B: 0100`  
+`        on for CV A: 0000`  
+`        on for CV B: 0000`  
+`        rotate scale: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0`  
+`        rotate weights: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0`  
+`        mutate: 00000000, 00000000, 00000000, 00000000, 00000000, 00000000, 00000000, 00000000`  
+`        global reset: 1  `  
  
 ###MODULE CONTROLS
 ![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/module25.png)
