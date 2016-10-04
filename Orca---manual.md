@@ -52,6 +52,8 @@ The top part is divided into 3 parts. The first 3 columns is where you select on
   
 The 12 pages are split into 3 groups - the first column is the 4 pages for track parameters, the second is for editing scales, triggers and weights as well as mutating/randomizing and presets, and the third group is where you can make Orca modify sequences on its own by using rotate/mutate sequencers.
   
+Also check out [Linear Sequencer section in Tips and Tricks](#tips-and-tricks) - it's a good starting point where you can use Orca as a traditional linear sequencer before trying more advanced features.
+  
 Video tutorial: https://www.youtube.com/watch?v=hJNcCkiw8OY
 
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/general25.png)
@@ -504,16 +506,37 @@ But a single press has different functions for different devices:
  
 **Linear sequencer**
  
-You can use Orca as a basic linear sequencer with up to 16 steps. This could also be a good starting point before you start mutating the sequence.
-- clear the rotate and mutate sequencers by double pressing their page buttons
-- open [Triggers | Weights page](#triggers--weights) and set track weights to 1, 2, 4 and 8, starting from the top
-- set divisors to 1, 2, 4 and 8 as well
-- set phase, reset and chance for each track to 0
-- select all 4 tracks for whatever CV you are using
-- that's it! now Orca should step through the scale notes consecutively
-- you can use the global reset to specify the number of steps
-- remember, you can assign different scales for CV A and B, so you can have 2 different sequences
- 
+You can use Orca as a basic linear sequencer with up to 16 steps. This can be a good starting point - consider storing it into one of the presets so you can come back to it easily. Here is what you need to do.
+  
+leftmost column - track parameters
+- [row 1 | divisors] set to 1, 2, 4, 8
+- [row 2 | phase] set all to 0
+- [row 3 | reset] set all to 0
+- [row 4 | chance] set all to 0
+  
+second column from the left
+- [row 2 | triggers and weights] select this page, the right 8 columns in the bottom 4 rows are track weights, set them to 1, 2, 4, 8
+  
+third column from the left
+- [row 1 | rotate scale seq] double press to clear the rotate scale sequencer
+- [row 2 | rotate scale seq] double press to clear the rotate weights sequencer
+- [row 3 | mutate seq] double press to clear the mutate sequencer
+- [row 4 | global reset] double press, this will reset all internal counters to 0, not really needed but do it just in case, and set global reset to 16 - again not strictly needed but this will allow you to use rotate/mutate sequencers later
+  
+At this point it should step through notes 1-16 consecutively. You also want to make sure your CVs use all 16 notes - this is done by selecting all 4 tracks for each CV in the [2 rightmost columns, top 4 rows](#cv-a--cv-b)
+  
+Now whatever scales you have selected for CV A and B become your sequences. Let's talk a bit about scale editing. The scale edit page button is [col 2, row 1]. One thing to remember - single press on the scale page button turns the CV preview mode on and off. CV preview mode is where it just keeps playing the current note (sometimes it's easier to edit this way), so if that's what you're hearing instead of a full sequence just press it again.
+  
+On the scale edit page in the 4x4 note block on the left you should now see it stepping through all 16 notes. Now you can edit your sequence, it's like a vertical piano roll with 4 notes available for editing at any given moment. Switch between the groups of 4 notes using the 4x4 note block.
+  
+Since you have 16 scales available per each preset, this means that you have 16 sequences which you can assign to either CV (or both)! There are 64 presets, so you can have up to 64x16 = 1024 sequences in total, all storable to flash or USB drive. To select a scale press the scale edit button and while holding it select a scale in the bottom 2 rows, the bottom row is the scale for CV B and the one above the scale for CV A. 
+  
+Once you are comfortable with the above try some fun things:
+- If you only select tracks 1, 2 and 3 for a CV it will only step through notes 1-8. If you double press track 4 in the CV track selection it will now step through notes 9-16 instead (press it again to deselect). If you only select tracks 1 and 2 it will only step through notes 1-4.
+- You can also use global reset to shorten the sequence to any number of steps between 1 and 16.
+- Remember you can easily copy and transpose scales. So you could create a sequence, copy that scale to another, transpose it and assign it to CV B. Now CV B plays the same sequence as CV A but transposed. You can also copy to another preset and then transpose, so now you can easily shift the whole sequence up and down by simply choosing a preset. This is a good way to use it as an arpeggiator (especially if you use teletype to switch between presets).
+- Try changing track weights and see how it affects the sequence.
+  
 ..more will be added 
  
 ###UPDATING FIRMWARE
