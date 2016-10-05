@@ -69,12 +69,12 @@ Let's see how different parameters affect tracks. The divisor as the name implie
 `clock: ----------------`  
 `track: ¯¯¯¯----¯¯¯¯----`
  
-Further variation can be added by using the track phase. Phase shifts a track behind the master clock by a specified amount. Using the example above and setting the phase to 2 we get this (note how the track is now behind, shifted to the left):
+Further variation can be added by using the track phase (2nd row from the top in the leftmost column). Phase shifts a track behind the master clock by a specified amount. Using the example above and setting the phase to 2 we get this (note how the track is now behind, shifted to the left):
 
 `clock: ----------------`  
 `track: ¯¯----¯¯¯¯----¯¯`
  
-The tracks continue running without resetting (even if you change divisors or phase - Orca will recalculate its internal counters to keep everything running smoothly). The 3rd parameter - reset - can be useful for creating variations or locking in shorter sequences. Let's set it to 5:
+The tracks continue running without resetting (even if you change divisors or phase - Orca will recalculate its internal counters to keep everything running smoothly). The 3rd parameter - reset (3rd row from the top in the leftmost column) - can be useful for creating variations or locking in shorter sequences. Let's set it to 5:
 
 `clock: ----------------`  
 `track: ¯---¯¯---¯¯---¯¯`  
@@ -86,7 +86,7 @@ This allows creating sequences that wouldn't be possible with a simple clock div
 `track: ¯--¯¯¯--¯¯¯--¯¯¯`  
 `reset: ^----^----^-----`
  
-The remaining track parameter is chance. It randomly deactivates tracks, higher value making it happen more often. This is a good way to add non destructive variation.
+The remaining track parameter is chance (4th row from the top in the leftmost column). It randomly deactivates tracks, higher value making it happen more often. This is a good way to add non destructive variation.
  
 What happens if the divisor is greater than the reset? The track will never be "on" - it just doesn't have the time to reach the "on" state as it resets before it happens. Some combinations of the parameters might result in these "dead" tracks and this is where the phase parameter comes in handy. Let's set the divisor to 4, phase and reset to zero. This will generate the following sequence:
  
@@ -114,7 +114,9 @@ Video tutorial: https://www.youtube.com/watch?v=hJNcCkiw8OY
 ###CV A | CV B
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/general25.png)
  
-The 4 tracks are used by both CV A and CV B. The 2 rightmost columns in the top 4 rows is where you select which tracks are active for each CV. Simply press to select/deselect a track. If you want a track to always be treated as 'on' (so it always gets counted regardless of what state it's actually in) double press the corresponding button. To remove it just press the button again.
+As described in the [quick start section](#quick-start) the 4 tracks determine which notes get played. You can choose which tracks participate in the note selection for each CV individually - this is yet another way to add variation. Also if you use the same scale for both CVs you can create 2 interrelated but different sequences by choosing different tracks for CV A and CV B. 
+
+The 2 rightmost columns in the top 4 rows is where you select which tracks are active for each CV. Simply press to select/deselect a track. If you want a track to always be treated as "on" (so it always gets counted regardless of what state it's actually in) double press the corresponding button. To go back to normal operation press the button again.
  
 You can assign a different scale to each CV - see the following section.
  
