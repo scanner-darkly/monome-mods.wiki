@@ -124,7 +124,7 @@ You can assign a different scale to each CV - see the following section.
 
 A scale is a set of 16 notes selected from a 5 octave range. Regardless of how your tracks are set up Orca will only use notes from the selected scale. You can define 16 scales per each preset - these are _user scales_. You can assign one of these 16 scales to each CV independently (which includes setting them both to use the same scale).
 
-You also get 16 scale presets and 16 shared scales that are shared between all Orca presets. The difference is: the scale presets are fixed, and the shared scales can be edited. The shared scales will also be stored to flash and/or USB stick.
+You also get 16 _scale presets_ and 16 _shared scales_ that are shared between all Orca presets. The difference is: the scale presets are fixed, and the shared scales can be edited. The shared scales will also be stored to flash and/or USB stick.
 
 The 16 scale presets are:
 
@@ -155,19 +155,19 @@ To select scales press and hold the scale page button. While it's held the 4 bot
 
 While still holding the scale page button:
 
-To select a scale for CV A or B simply press on the desired scale in the bottom 4 rows. The highlighted button shows which scale is currently selected, with the last selected scale a bit brighter. If you press on any of the scale presets it will get copied into the last selected scale.
+To select a scale for CV A or B simply press on the desired scale in the bottom 2 rows (the bottom row for CV B and the one above for CV A). The highlighted button shows which scale is currently selected, with the last selected scale a bit brighter. If you press on any of the scale presets or shared scales it will get copied into the last selected user scale.
 
-The shared scales cannot be directly edited, instead you have to edit one of the user scales and copy it into a shared scale. To do so press on the source scale and then the destination shared scale. You can also copy between user scales in the same manner, as well as copying from a preset scale into a shared scale. 
+The shared scales cannot be directly edited, instead you have to edit one of the user scales and copy it into a shared scale. To do so press on the source scale and then the destination shared scale. You can also copy between user scales in the same manner, as well as copying from a scale preset into a shared scale. 
 
 Once you release the scale page button you enter the scale editing page.
 
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/scale_editing25.png)
 
-When on the scale editing page the CV block in the top right corner will only show one CV. This is the CV for which you are editing a scale. You can switch between the 2 scales currently selected for CV A and B simply by pressing in the CV area. You can still select which tracks are active for the current CV while on this page.
+As described in the [CV A | CV B section](#cv-a--cv-b) the 2 rightmost columns in the top 4 rows show which tracks are selected for which CV. When you're on the scale edit page this block will only show the CV that the current scale is assigned to - this way you know which scale you're currently editing. You can switch between the 2 scales currently selected for CV A and B by pressing in the CV A | CV B area (you can still select which tracks are active for the current CV while on this page).
 
-The 4x4 block on the bottom left represents the 16 notes. You select the 4 notes for the currently selected row on the right. Orca will highlight the note that is currently played in both areas, so it's easy to see which note you need to edit. Select a different row by pressing anywhere in the 4x4 note block.
+The 4x4 block on the bottom left represents the 16 notes. The area on the right is like a vertical piano roll where you can edit 4 notes at a time. By pressing in the 4x4 block you can select rows of 4 notes for editing. Orca will highlight the note that is currently played in both areas, so it's easy to see which note you need to edit.
 
-The 12x4 area to the right of the note block is where you edit the 4 notes in the currently selected row (the notes are represented here vertically to give you easy access to a full octave). To transpose a note an octave up or down press it and, while holding, press a button next to it - to the right or up to go an octave up, to the left or down to go an octave down:
+The 12x4 area to the right of the note block is where you edit the 4 notes in the currently selected row. To transpose a note an octave up or down press it and, while holding, press a button next to it - to the right or up to go an octave up, to the left or down to go an octave down:
 
 ![transpose note](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/transpose_note.png)
 
