@@ -60,35 +60,35 @@ Video tutorial: https://www.youtube.com/watch?v=hJNcCkiw8OY
  
 ###TRACK PARAMETERS
  
-Tracks switch between 'on' and 'off' on different divisions of the incoming clock. Normally all 4 tracks run off the main clock (internal or external) but by [using Teletype](#teletype-integration) you can clock them individually too.
+The tracks are the polyrhythmic engine of Orca. They are kinda like switches that switch between "on" and "off" based on the incoming clock (on each tick or a division of it). Essentially they are clock dividers that can also be shifted ahead or behind and reset after a number of steps. Normally all 4 tracks run off the main clock (internal or external) but by [using Teletype](#teletype-integration) you can also clock them individually. Tracks determine which notes get played as described in the [quick start section](#quick-start). It's absolutely possible to use Orca without knowing how tracks operate, but if you want to take advantage of the polyrhythmic nature of Orca please read on.  
  
-There are 4 parameters that define when and how a track switches between 'on' and 'off'. The first 4 pages is where you edit these parameters which are divisors, phase, resets and chance. Each page displays and allows you to edit the selected parameter for all of the 4 tracks. Simply press to set the value. Pressing the current value resets it to zero for those parameters that can be set to zero.
-
-The divisor as the name implies controls how the incoming clock is divided. It can be set to a value between 1 to 16. Say, we set it to 4 (the first tick is on the right to match how it's visualized on the grid):
+The top 4 rows display the 4 tracks (in the area not taken by the page and CV select buttons), so it's easy to see what's going on and how your changes affect the tracks. The current step is on the right. Each track is completely controlled by the 4 parameters: divisor, phase, reset and chance. There is a separate page to control each one of these parameters, one page per parameter. Each page displays and allows you to edit the selected parameter for all of the four tracks, individually. Simply press to set the value. Pressing the current value resets it to zero for those parameters that can be set to zero.
+ 
+Let's see how different parameters affect tracks. The divisor as the name implies controls how the incoming clock is divided. To edit it press the top row button in the leftmost column. Divisor can be set to a value between 1 to 16. Let's set it to 4: (the examples in this section show only one track, with the current step on the right to match how it's displayed on the grid):
 
 `clock: ----------------`  
 `track: ¯¯¯¯----¯¯¯¯----`
  
-Further variation can be added by using the track phase. Phase shifts the track behind the master clock by a specified amount. Using the example above and setting the phase to 2 (note how the track is now behind, shifted to the left):
+Further variation can be added by using the track phase. Phase shifts a track behind the master clock by a specified amount. Using the example above and setting the phase to 2 we get this (note how the track is now behind, shifted to the left):
 
 `clock: ----------------`  
 `track: ¯¯----¯¯¯¯----¯¯`
  
-Tracks continue running without resetting (even if you change divisors or phase - Orca will recalculate its current counters to keep everything running smoothly). The 3rd parameter - reset - can be useful for creating variations or locking in shorter sequences. Let's set it to 5:
+The tracks continue running without resetting (even if you change divisors or phase - Orca will recalculate its internal counters to keep everything running smoothly). The 3rd parameter - reset - can be useful for creating variations or locking in shorter sequences. Let's set it to 5:
 
 `clock: ----------------`  
 `track: ¯---¯¯---¯¯---¯¯`  
 `reset: ^----^----^-----`
  
-This allows creating sequences that wouldn't be possible with a simple clock divider. Let's change phase to 3. We get a track that is 'on' for 3 ticks and 'off' for 2:
+This allows creating sequences that wouldn't be possible with a simple clock divider - you can see in the example above it's "on" for 2 ticks and "off" for 3. Let's change the phase to 3. We get a track that is "on" for 3 ticks and "off" for 2:
 
 `clock: ----------------`  
 `track: ¯--¯¯¯--¯¯¯--¯¯¯`  
 `reset: ^----^----^-----`
  
-Last track parameter is chance. It randomly deactivates tracks, higher value making it happen more often. This is a good way to add non destructive variation.
+The remaining track parameter is chance. It randomly deactivates tracks, higher value making it happen more often. This is a good way to add non destructive variation.
  
-What happens if the divisor is greater than the reset? The track will never be 'on' - it just doesn't have the time to reach the 'on' state as it resets before it happens. Some combinations of the parameters might result in these 'dead' tracks and this is where the phase parameter comes in handy. Let's set the divisor to 4, phase and reset to zero. This will generate the following sequence:
+What happens if the divisor is greater than the reset? The track will never be "on" - it just doesn't have the time to reach the "on" state as it resets before it happens. Some combinations of the parameters might result in these "dead" tracks and this is where the phase parameter comes in handy. Let's set the divisor to 4, phase and reset to zero. This will generate the following sequence:
  
 `clock: ----------------`  
 `track: ¯¯¯¯----¯¯¯¯----`
@@ -105,7 +105,7 @@ We've got a dead track. Let's set the phase to 1 to 'revive' it:
 `track: ¯--¯--¯--¯--¯--¯`  
 `reset: ^--^--^--^--^---`
 
-Playing with divisors, phase and reset is a great way to try different variations ([which can be automated too](#mutate-sequencer)). Small changes can have drastic results. And since you can set parameters for each track individually this is a very quick and intuitive way to try different polyrhythms. And remember, you can also clock each track individually via [Teletype](#teletype-integration), so you could drive it with something like Zorlon Cannon, Triggerman, Knit Rider etc.
+Playing with divisors, phase and reset is a great way to try different variations. Small changes can have drastic results. And since you can set parameters for each track individually this is a very quick and intuitive way to try different polyrhythms. And remember, you can also clock each track individually via [Teletype](#teletype-integration), so you could drive it with something like Meadowphysics, Zorlon Cannon, Triggerman, Grids, Knit Rider etc. 
  
 Track parameters can also be affected by [mutate | randomize](#mutate--randomize) and [mutate sequencer](#mutate-sequencer) features.
   
