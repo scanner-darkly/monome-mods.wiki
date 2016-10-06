@@ -189,32 +189,34 @@ Video tutorial: https://www.youtube.com/watch?v=oOWmvpT-aCc
 
 ###TRIGGERS | WEIGHTS
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/triggers_weights25.png)
-Orca generates 4 triggers. By default each trigger follows the corresponding track, but they can be configured to follow any other tracks or a combination of tracks. To configure select the settings page (it's also used for track-weights described below).
+In addition to CVs Orca generates 4 triggers/gates. Triggers are generated based on the tracks, so if you want to understand how to control them take a look at the [track parameters section](#track-parameters).
  
-The left 8 columns on the settings page are used for trigger configuration. Each trigger gets a row where you can select which tracks are used for that trigger and how they are combined. You can also mute each trigger individually.
+Each trigger can be set to follow either one of the 4 tracks, or several tracks combined using logic. By default each trigger follows the corresponding track (so trigger output 1 will follow track 1 etc). To configure triggers select the trigger | weights page (2nd button from the left in the 2nd row from the top). It's also used to set the track weights, described below.
  
-Press the trig/gate button to select between the following trigger/gate types:
-- fire a trigger whenever the selected track changes its state from one to another
-- fire a trigger whenever the selected track changes its state to 'on'
-- a gate that follows the track state (high when the track is on, low when it's off)
+The left 8 columns in the bottom 4 rows is where you configure triggers. Each trigger gets a row where you can select which tracks are used for that trigger and how they are combined. Press in the first column to mute/unmute a trigger.
  
-The 'and/or' switch controls how multiple tracks are combined. By default it's 'or' (button unlit), which for the above trigger types would mean:
-- fire a trigger whenever either one of the selected tracks changes its state
-- fire a trigger whenever either one of the selected tracks changes to 'on'
-- a gate that is high whenever either one of the tracks is 'on'
+The second column is where you select trigger/gate type. Pressing here will cycle through the following options:
+- generate a trigger whenever the selected track switches to either "on" or "off"
+- generate a trigger whenever the selected track switches from "off" to "on" only
+- generate a gate that follows the selected track (high when the track is on, low when it's off)
  
-If you select 'and' (the button is lit) it will change to the following:
-- fire a trigger only when all of the selected tracks change their state
-- fire a trigger only when all of the tracks change to 'on'
-- a gate is high only when all of the tracks are 'on'
+You can select more than one track for each trigger. The third column controls how multiple tracks are combined. You can choose between the "or" logic (button unlit) and the "and" logic (button lit). Using the "or" logic gives you the following for each trigger type described above:
+- generate a trigger whenever either one of the selected tracks switches to either "on" or "off"
+- generate a trigger whenever either one of the selected tracks switches to "on"
+- generate a gate that is high whenever either one of the tracks is "on"
  
-The 'not' button inverses the logic.
+If you select the "and" logic it will change to the following:
+- generate a trigger only when all of the selected tracks switch to either "on" or "off"
+- generate a trigger only when all of the tracks change to "on"
+- generate a gate that is high only when all of the tracks are "on"
+ 
+The 4th column inverses the logic. The remaining 4 columns is where you select which tracks to use. Tip: if you want a trigger to fire whenever a note changes select the same tracks for the trigger and [for CV](#cv-a--cv-b), and use the first trigger type and the "or" logic.
  
 The track selection area is highlighted when the corresponding track is on. Also, the mute and trig/gate type buttons are highlighted when the corresponding trigger is fired (or when the gate is high).
  
-The right 8 columns on the settings page is where you set the track weights. Each row represents the weight assigned to the corresponding track, and the row is highlighted when the track is on.
- 
-By default Orca assigns binary numbers (1, 2, 4, 8). Depending on the notes changing any number even a little bit can make for interesting variations. This actually works well as a performance tool, so don't see the settings page as something you would just set and forget - it can change the generated notes and triggers dramatically. Track weights can also be affected by the [rotate weights sequencer](#rotate-weights-sequencer).
+The right 8 columns in the 4 bottom rows is where you set the track weights, one row for each weight. You can select any value between 1 and 8. Don't treat this as some obscure setting - making changes here can produce very interesting results, different from changing the track parameters. Try changing one weight at a time, it can produce interesting variations and can be very playable. Essentially, treat this page as your performance tool.
+
+Track weights can also be affected by the [rotate weights sequencer](#rotate-weights-sequencer).
 
 **Video tutorial**: https://youtu.be/WjQ5IX4DiBE
  
