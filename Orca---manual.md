@@ -54,7 +54,9 @@ The 12 pages are split into 3 groups - the first column is the 4 pages for track
   
 Also check out [Linear Sequencer section in Tips and Tricks](#tips-and-tricks) - it's a good starting point where you can use Orca as a traditional linear sequencer before trying more advanced features.
   
-Video tutorial: https://www.youtube.com/watch?v=hJNcCkiw8OY
+Video tutorials: 
+https://www.youtube.com/watch?v=o-ufRr0S4hw
+https://www.youtube.com/watch?v=hJNcCkiw8OY
 
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/general25.png)
  
@@ -537,7 +539,9 @@ Once you are comfortable with the above try some fun things:
 - If you only select tracks 1, 2 and 3 for a CV it will only step through notes 1-8. If you double press track 4 in the CV track selection it will now step through notes 9-16 instead (press it again to deselect). If you only select tracks 1 and 2 it will only step through notes 1-4.
 - You can also use global reset to shorten the sequence to any number of steps between 1 and 16.
 - Remember you can easily copy and transpose scales. So you could create a sequence, copy that scale to another, transpose it and assign it to CV B. Now CV B plays the same sequence as CV A but transposed. You can also copy to another preset and then transpose, so now you can easily shift the whole sequence up and down by simply choosing a preset. This is a good way to use it as an arpeggiator (especially if you use teletype to switch between presets).
-- Try changing track weights and see how it affects the sequence.
+- Try changing track weights and see how it affects the sequence. 
+  
+Video tutorial: https://www.youtube.com/watch?v=o-ufRr0S4hw
   
 ..more will be added 
  
