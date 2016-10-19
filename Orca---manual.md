@@ -247,7 +247,7 @@ To copy a preset press the source and while holding the button press the destina
 
 You can also select presets using an arc - the 4th encoder on arc4 (or the clockwise rotation on the 2nd encoder on arc2) selects a preset - you can select from all 64 presets available. The first preset in each bank is highlighted to make it easier to see where you are. 
 
-To store all of the 8 banks in flash memory double press the preset page button. The sides of the grid will flash to confirm. You can also do this by pressing and holding the front button on the module. Stored presets will be automatically loaded next time you power up the module, and it will remember which bank and preset you were on. If you have a USB stick inserted it will also store it there - see [this section](#usb-storage) for more info.
+To store all of the 8 banks in flash memory double press the preset page button. The sides of the grid will flash to confirm. You can also do this by pressing and holding the front button on the module. Stored presets will be automatically loaded next time you power up the module, and it will remember which bank and preset you were on. If you have a USB stick inserted it will also store it there - see [this section](#usb-storage) for more info. **Please note that it only stores to USB when using the front button!**
  
 **Video tutorial**: https://www.youtube.com/watch?v=-O6W1BDFjlg
  
