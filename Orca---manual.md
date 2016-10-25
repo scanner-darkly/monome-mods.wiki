@@ -12,6 +12,7 @@ _this notice will be removed once it's done._
 - [TRIGGERS | WEIGHTS](#triggers--weights)
 - [MUTATE | RANDOMIZE](#mutate--randomize)
 - [PRESETS](#presets)
+- [ROTATE | MUTATE SEQUENCERS](#rotate--mutate-sequencers)
 - [ROTATE SCALE SEQUENCER](#rotate-scale-sequencer)
 - [ROTATE WEIGHTS SEQUENCER](#rotate-weights-sequencer)
 - [MUTATE SEQUENCER](#mutate-sequencer)
@@ -251,6 +252,12 @@ To store all of the 8 banks in flash memory double press the preset page button.
  
 **Video tutorial**: https://www.youtube.com/watch?v=-O6W1BDFjlg
  
+###ROTATE | MUTATE SEQUENCERS
+ 
+It's easy to build sequences with Orca just by editing scales and modifying track parameters. Since notes are selected by combining track weights, and tracks can run on any division of the clock between 1 and 16 it's possible to create sequences that don't repeat exactly for a very long time (especially if you use primary numbers for track divisors).
+  
+But there are other ways to make more complex or slowly evolving sequences. This is what the rotate / mutate sequencers are for. These sequencers modify scales, track weights or track parameters for you (you can still change any of the parameters manually at any moment).
+  
 ###ROTATE SCALE SEQUENCER
 ![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/rotate25.png)
 This one is an interesting one. What you have here is a 16 step sequencer that continues looping through the 16 steps, and on each step you can select a value of -2, -1, 1 or 2 (to remove a value just press on it again). When a step is reached that has a non zero value what happens is - the current scale is shifted up or down by the specified amount (it's wrapped, so when shifting up note #0 will be shifted to note #15).
