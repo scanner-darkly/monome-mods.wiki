@@ -1,6 +1,6 @@
 This is the latest manual for v2.5+. For previous versions see [[Orca v2.4]] and [[Orca v1]].
 
-_work in progress - updating for v2.5 features and consistent terminology._  
+_work in progress - updating for v2.5/2.6 features and consistent terminology._  
 _this notice will be removed once it's done._  
 
 ###CONTENTS
@@ -21,6 +21,7 @@ _this notice will be removed once it's done._
 - [TELETYPE INTEGRATION](#teletype-integration)
 - [USB STORAGE](#usb-storage)
 - [MODULE CONTROLS](#module-controls)
+- [CLOCKING](#clocking)
 - [TIPS AND TRICKS](#tips-and-tricks)
 - [UPDATING FIRMWARE](#updating-firmware)
  
@@ -32,26 +33,26 @@ Orca is an open source alternative firmware for the monome white whale module. T
  
 - You could do the opposite - use it as an automatic sequence generator in your chosen scale that will produce multiple interrelated (almost never repeating, if needed) sequences that can slowly mutate over time.
  
-- You can also use it as a plain multi track sequencer with up to 16 steps. You can define up to 1024 sequences which can be easily assigned to either CV output at any point without stopping the clock. These sequences can be stored in flash memory (or on a USB stick) so you won't lose them when the module is powered down.
+- You can also use it as a plain multitrack sequencer with up to 16 steps. You can define up to 1024 sequences which can be easily assigned to either CV output at any point without stopping the clock. These sequences can be stored in flash memory (or on a USB stick) so you won't lose them when the module is powered down.
  
 - There are also 4 triggers or gates generated that are great for triggering drums and/or envelopes. 
  
 ###QUICK START
-When first used Orca can look confusing. Let's start with some basic principles that will help you navigate it with ease. These principles always apply, no matter what mode you're in or what the current settings are. Along the way I'll also introduce the 3 main terms used throughout this manual: scales, tracks and weights.
+When first used Orca can look confusing. Let's start with some basic principles that will help you navigate it with ease. These principles always apply, no matter what page you're on or what the current settings are. Along the way I'll also introduce the 3 main terms used throughout this manual: _scales_, _tracks_ and _weights_.
   
-Orca is a note sequencer, it outputs quantized voltage meant to drive 1V/oct oscillator inputs (it also does triggers but let's leave them aside for now). No matter what you do each CV output will only play notes from a set of 16 notes, preselected from a 5 octave range. These sets are referred to as "scales". Until you edit a scale it will always contain the same 16 notes. The only thing that changes is the order in which the notes are played. Tracks is what determines this order. 
+Orca is a note sequencer, it outputs quantized voltage meant to drive 1V/oct oscillator inputs (it also does triggers but let's leave them aside for now). No matter what you do each CV output will only play notes from a set of 16 notes, preselected from a 5 octave range. These sets are referred to as _"scales"_. Until you edit a scale it will always contain the same 16 notes. The only thing that changes is the order in which the notes are played. _Tracks_ is what determines this order. 
   
-Tracks are kinda like sequences that switch between "on" and "off". There are 4 of them in total - that's what you see moving to the right in the top 4 rows when you have a grid connected. Each track has a weight assigned to it. All the tracks that are currently "on" get their weights added together, and that is the number of the note that gets played. That's it - this is the main principle on which Orca operates.
+Tracks are kinda like sequences that switch between "on" and "off". There are 4 of them in total - that's what you see moving to the right in the top 4 rows when you have a grid connected. Each track has a _weight_ assigned to it. All the tracks that are currently "on" get their weights added together, and that is the number of the note that gets played. That's it - this is the main principle on which Orca operates.
   
 You can also select which tracks to use for each CV, so the rest is ignored when calculating a note number. Let's use an example. Let's say our tracks T1, T2, T3 and T4 have weights of 1, 2, 3 and 4 respectively, and on the current step tracks T1 and T2 are on and T3 and T4 are off. If we select all 4 tracks for CV A it will play note 1+2+0+0 (the weights of T1 and T2, we don't add T3 and T4 since they're off) which gives us note #3. For CV B we only have T2 and T3 selected, so it will play note #2 (2+0). 
   
 How do you control tracks? They switch between "on" and "off" by dividing the main clock (internal or external). You can choose the divisor, and you can also shift them ahead or behind and reset them after a given number of steps. Essentially, the tracks are the polyrhythmic heart of Orca. You probably wouldn't want to try and figure out how to set the tracks for a specific sequence of notes you have in mind (although it might be a fun thing to try), instead just choose notes for your scale and then play with track parameters - this is a super fast way to try many different sequences.
   
-This should be enough to get you started! Before we dive into further details let's make sure you're comfortable navigating the grid layout. It's split into 2 main parts - the top 4 rows display the same information no matter what page you're on, and the bottom 4 rows change according to the currently selected page, this is where you edit all the parameters. There are 12 pages in total.
+This should be enough to get you started! Before we dive into further details let's make sure you're comfortable navigating the grid layout. It's split into 2 main parts - the top 4 rows display the same information no matter what page you're on, and the bottom 4 rows are used for the currently selected page, this is where you edit all the parameters. There are 12 pages in total.
   
-The top part is divided into 3 parts. The first 3 columns is where you select one of the 12 pages, with the button for the currently selected page highlighted. The columns on the right is where you select which tracks are active for each CV output. The rest is used for visualizing the 4 tracks - pressing here won't have any effect.
+The top 4 rows are divided into 3 parts. The first 3 columns is where you select one of the 12 pages, with the button for the currently selected page highlighted. The columns on the right is where you select which tracks are active for each CV output. The rest is used for visualizing the 4 tracks - pressing here won't have any effect.
   
-The 12 pages are split into 3 groups - the first column is the 4 pages for track parameters, the second is for editing scales, triggers and weights as well as mutating/randomizing and presets, and the third group is where you can make Orca modify sequences on its own by using rotate/mutate sequencers.
+The 12 pages could be split into 3 groups, with the page selection buttons reflecting this - the first column is the 4 buttons for the track parameter pages, the second column selects pages for editing scales, triggers and weights as well as mutating/randomizing and presets, and the third group selects the pages where you can make Orca modify sequences on its own by using the rotate/mutate sequencers.
   
 Also check out [Linear Sequencer section in Tips and Tricks](#tips-and-tricks) - it's a good starting point where you can use Orca as a traditional linear sequencer before trying more advanced features.
   
@@ -512,6 +513,8 @@ But a single press has different functions for different devices:
 **UPDATED in v2.5**: the knob scale selection is now disabled, and there is an additional page for scale selection when you press the front button while using arc:
 - on arc2 it switches between tracks 1&2, 3&4 and scales
 - on arc4 it switches between tracks, currently selected sets and scales
+ 
+###CLOCKING
  
 ###TIPS AND TRICKS
  
