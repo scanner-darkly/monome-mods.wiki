@@ -185,7 +185,7 @@ Starting with v2.6 you can also shift (rotate) the whole scale up or down by pre
  
 The sequence will continue playing as you edit notes, so you can edit it live without interruption. There is also the CV Preview mode which makes it easier to edit note by note. Press the scale page button to switch between regular and CV preview modes (it will blink when in CV preview mode).
 
-When in CV preview mode all triggers will follow the main clock (trigger mute will still be in effect), and both CVs will output the note that is being edited. You can still edit notes exactly as described above, the only difference is that instead of playing the sequence it just plays the currently selected note. CV Preview mode is also useful to tune 2 or more oscillators - select the same set of tracks for both CV A and B so that they are playing the same note and tune as needed.
+When in CV preview mode all triggers will follow the main clock (trigger mute will still be in effect), and both CVs will output the note that is being edited (which makes this mode also useful for tuning oscillators connected to different CV outputs to the same note). You can still edit notes exactly as described above, the only difference is that instead of playing the sequence it just plays the currently selected note. 
 
 Scale editing page is also a surprisingly immediate way to see how Orca steps through a sequence, and how track parameters and CV settings affect that, as you can see how it steps through the sequence in the 4x4 note block.
  
