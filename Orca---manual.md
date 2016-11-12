@@ -52,19 +52,19 @@ This should be enough to get you started! Before we dive into further details le
   
 The top 4 rows are divided into 3 parts. The first 3 columns is where you select one of the 12 pages, with the button for the currently selected page highlighted. The columns on the right is where you select which tracks are active for each CV output. The rest is used for visualizing the 4 tracks - pressing here won't have any effect.
   
-The 12 pages could be split into 3 groups, with the page selection buttons reflecting this - the first column is the 4 buttons for the track parameter pages, the second column selects pages for editing scales, triggers and weights as well as mutating/randomizing and presets, and the third group selects the pages where you can make Orca modify sequences on its own by using the rotate/mutate sequencers.
+The 12 pages could be split into 3 groups, with the page selection buttons reflecting this (see the diagram below) - the first column is the 4 buttons for the track parameter pages, the second column selects pages for editing scales, triggers and weights as well as mutating/randomizing and presets, and the third group selects the pages where you can make Orca modify sequences on its own by using the rotate/mutate sequencers.
   
 Also check out [Linear Sequencer section in Tips and Tricks](#tips-and-tricks) - it's a good starting point where you can use Orca as a traditional linear sequencer before trying more advanced features.
   
 Video tutorials: 
-https://www.youtube.com/watch?v=o-ufRr0S4hw
+https://www.youtube.com/watch?v=o-ufRr0S4hw  
 https://www.youtube.com/watch?v=hJNcCkiw8OY
 
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/general25.png)
  
 ###TRACK PARAMETERS
  
-The tracks are the polyrhythmic engine of Orca. They are kinda like switches that switch between "on" and "off" based on the incoming clock (on each tick or a division of it). Essentially they are clock dividers that can also be shifted ahead or behind and reset after a number of steps. Normally all 4 tracks run off the main clock (internal or external) but by [using Teletype](#teletype-integration) you can also clock them individually. Tracks determine which notes get played as described in the [quick start section](#quick-start). It's absolutely possible to use Orca without knowing how tracks operate, but if you want to take advantage of the polyrhythmic nature of Orca please read on.  
+The tracks are the polyrhythmic engine of Orca. They are kinda like switches that switch between "on" and "off" based on the incoming clock (on each tick or a division of it). Essentially they are clock dividers that can also be shifted ahead or behind and reset after a number of steps. Normally all 4 tracks run off the main clock (internal or external) but by [using Teletype](#teletype-integration) you can also clock them individually (see the [clocking section](#clocking) for more info). Tracks determine which notes get played as described in the [quick start section](#quick-start). It's absolutely possible to use Orca without knowing how tracks operate, but if you want to take advantage of the polyrhythmic nature of Orca please read on.  
  
 The top 4 rows display the 4 tracks (in the area not taken by the page and CV select buttons), so it's easy to see what's going on and how your changes affect the tracks. The current step is on the right. Each track is completely controlled by the 4 parameters: divisor, phase, reset and chance. There is a separate page to control each one of these parameters, one page per parameter. Each page displays and allows you to edit the selected parameter for all of the four tracks, individually. Simply press to set the value. Pressing the current value resets it to zero for those parameters that can be set to zero.
  
@@ -120,7 +120,7 @@ Video tutorial: https://www.youtube.com/watch?v=hJNcCkiw8OY
  
 As described in the [quick start section](#quick-start) the 4 tracks determine which notes get played. You can choose which tracks participate in the note selection for each CV individually - this is yet another way to add variation. Also if you use the same scale for both CVs you can create 2 interrelated but different sequences by choosing different tracks for CV A and CV B. 
 
-The 2 rightmost columns in the top 4 rows is where you select which tracks are active for each CV. Simply press to select/deselect a track. If you want a track to always be treated as "on" (so it always gets counted regardless of what state it's actually in) double press the corresponding button. To go back to normal operation press the button again.
+The 2 rightmost columns in the top 4 rows is where you select which tracks are active for each CV. Simply press to select/deselect a track. If you want a track to always be treated as "on" (so its weight always gets added regardless of what state it's actually in) double press the corresponding button. To go back to normal operation press the button again.
  
 You can assign a different scale to each CV - see the following section.
  
@@ -167,7 +167,7 @@ Once you release the scale page button you enter the scale editing page.
 
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/scale_editing25.png)
 
-As described in the [CV A | CV B section](#cv-a--cv-b) the 2 rightmost columns in the top 4 rows show which tracks are selected for which CV. When you're on the scale edit page this block will only show the CV that the current scale is assigned to - this way you know which scale you're currently editing. You can switch between the 2 scales currently selected for CV A and B by pressing in the CV A | CV B area (you can still select which tracks are active for the current CV while on this page).
+When you open the scale edit page it always opens the last selected scale but (assuming you have different scales selected for different CVs) you can also select which scale to edit by pressing in the CV track selection area. The CV track selection is the 2 rightmost columns in the top 4 rows, as described in the [CV A | CV B section](#cv-a--cv-b). When you're on the scale edit page this block will only show the CV track selection for the CV that the current scale is assigned to (v2.6: unless you have the same scale selected for both CVs) - this way you know which scale you're currently editing.  
 
 The 4x4 block on the bottom left represents the 16 notes. The area on the right is like a vertical piano roll where you can edit 4 notes at a time. By pressing in the 4x4 block you can select rows of 4 notes for editing. Orca will highlight the note that is currently played in both areas, so it's easy to see which note you need to edit.
 
@@ -179,8 +179,10 @@ You can also transpose a whole row in the 4x4 note block. Similar idea, press an
 
 ![transpose scale](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/transpose_row.png)
 
-One typical use for this would be to define a scale, then copy it to another and transpose each row. Now you can transpose the whole sequence simply by switching between the 2 scales.
-
+One typical use for this would be to define a scale, then copy it to another and transpose each row. Now you can transpose the whole sequence simply by switching between the 2 scales! 
+ 
+Starting with v2.6 you can also shift (rotate) the whole scale up or down by pressing on any button in the 4x4 block and then pressing the button to the right and up to shift it up, or to the left and down to shift it down. This is similar to what the rotate scale sequencer does. 
+ 
 The sequence will continue playing as you edit notes, so you can edit it live without interruption. There is also the CV Preview mode which makes it easier to edit note by note. Press the scale page button to switch between regular and CV preview modes (it will blink when in CV preview mode).
 
 When in CV preview mode all triggers will follow the main clock (trigger mute will still be in effect), and both CVs will output the note that is being edited. You can still edit notes exactly as described above, the only difference is that instead of playing the sequence it just plays the currently selected note. CV Preview mode is also useful to tune 2 or more oscillators - select the same set of tracks for both CV A and B so that they are playing the same note and tune as needed.
