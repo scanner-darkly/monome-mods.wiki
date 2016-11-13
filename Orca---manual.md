@@ -56,7 +56,7 @@ The 12 pages could be split into 3 groups, with the page selection buttons refle
   
 Also check out [Linear Sequencer section in Tips and Tricks](#tips-and-tricks) - it's a good starting point where you can use Orca as a traditional linear sequencer before trying more advanced features.
   
-Video tutorials: 
+**Video tutorials:**  
 https://www.youtube.com/watch?v=o-ufRr0S4hw  
 https://www.youtube.com/watch?v=gG1ZEigm99A
 
@@ -113,7 +113,7 @@ Playing with divisors, phase and reset is a great way to try different variation
  
 Track parameters can also be affected by [mutate | randomize](#mutate--randomize) and [mutate sequencer](#mutate-sequencer) features.
   
-Video tutorial: https://www.youtube.com/watch?v=gG1ZEigm99A
+**Video tutorial:** https://www.youtube.com/watch?v=gG1ZEigm99A
  
 ###CV A | CV B
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/general25.png)
@@ -191,7 +191,7 @@ Scale editing page is also a surprisingly immediate way to see how Orca steps th
  
 Scales can also be affected by the [rotate scale sequencer](#rotate-scale-sequencer). When in the CV preview mode rotate scale and rotate weights sequencers are temporarily disabled. 
  
-Video tutorial: https://www.youtube.com/watch?v=JT2v7r-XJd8
+**Video tutorial:** https://www.youtube.com/watch?v=JT2v7r-XJd8
 
 ###TRIGGERS | WEIGHTS
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/triggers_weights25.png)
@@ -253,7 +253,9 @@ You can also select presets using an arc - the 4th encoder on arc4 (or the clock
 
 To store all of the 8 banks in flash memory double press the preset page button. The sides of the grid will flash to confirm. You can also do this by pressing and holding the front button on the module. Stored presets will be automatically loaded next time you power up the module, and it will remember which bank and preset you were on. If you have a USB stick inserted it will also store it there - see [this section](#usb-storage) for more info. **Please note that it only stores to USB when using the front button!**
  
-**Video tutorial**: https://www.youtube.com/watch?v=aGzR8NekzqI
+**Video tutorial**:  
+https://www.youtube.com/watch?v=aGzR8NekzqI  
+https://www.youtube.com/watch?v=cVGMQa_jKW8  
  
 ###ROTATE | MUTATE SEQUENCERS
  
@@ -305,7 +307,7 @@ To return to free running mode just press the selected value again. Double press
  
 ###USING ARCS
 ![arcs](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/arcs25.png)
-To be added. For now check out the video tutorial: https://youtu.be/kyHGi3n2CK8
+To be added. For now check out the video tutorial: https://www.youtube.com/watch?v=-5sq-80wr_A
  
 **CHANGED IN v2.1**: Chance control has been removed and replaced with CV A and B mixing. For arc4 the 4th encoder (or the 2nd encoder using CW movement for arc2) now selects a preset. There are 64 presets in total available (8 banks of 8 presets each, first preset in each bank is highlighted). Not only you can define presets with grids and then switch to arcs to select them, you can also use arcs to modify track parameters and the changes are applied to the currently selected preset - if you switch to a different one and then switch back your changes will be there! And you can store all presets to flash, so you can now use preset system without using a grid. Another change in v2.1 - a single press on the front panel button would show the current values for 1 second on arc4 - now it will switch between showing the tracks and showing the values, so if you prefer to see the current values (very helpful when dealing with presets) you can just see them without the display switching back to tracks.
  
