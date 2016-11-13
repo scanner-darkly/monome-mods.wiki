@@ -347,7 +347,7 @@ All values are wrapped automatically, unless specified otherwise. For instance, 
 **`II OR.CVB  [value]`** - select tracks for CV B, see note below  
 For CV selection positive numbers are converted to binary with each bit specifying a track, so, for instance, 12 gets converted to binary 1100 so tracks 1&2 are included and tracks 3&4 are excluded. Negative numbers are actually treated kinda like binary representation, so using the example above you could alternatively specify it as -1100. Negative numbers also give you the ability to specify when a track is constantly on - just use 2 instead of 1, so if you use do II OR.CVA -2001 CVA will be affected by track 4 and will act as if track 1 is always on, and tracks 2&3 will not be used. (note: there seems to be a bug in TT currently with negative numbers, so negative numbers currently won't work).
  
-**Video demo**: https://www.youtube.com/watch?v=poFGoD5L_uU
+**Video demo**: https://www.youtube.com/watch?v=XQZmCL5YxgE
  
 ###USB STORAGE
  
