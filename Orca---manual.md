@@ -122,7 +122,8 @@ As described in the [quick start section](#quick-start) the 4 tracks determine w
 
 The 2 rightmost columns in the top 4 rows is where you select which tracks are active for each CV. Simply press to select/deselect a track. If you want a track to always be treated as "on" (so its weight always gets added regardless of what state it's actually in) double press the corresponding button. To go back to normal operation press the button again.
  
-You can assign a different scale to each CV - see the following section.
+You can assign a different scale to each CV - see the following section.  
+**Video tutorial:**  https://www.youtube.com/watch?v=gG1ZEigm99A 
  
 ###SCALES
 
