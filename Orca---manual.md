@@ -58,7 +58,7 @@ Also check out [Linear Sequencer section in Tips and Tricks](#tips-and-tricks) -
   
 Video tutorials: 
 https://www.youtube.com/watch?v=o-ufRr0S4hw  
-https://www.youtube.com/watch?v=hJNcCkiw8OY
+https://www.youtube.com/watch?v=gG1ZEigm99A
 
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/general25.png)
  
@@ -113,7 +113,7 @@ Playing with divisors, phase and reset is a great way to try different variation
  
 Track parameters can also be affected by [mutate | randomize](#mutate--randomize) and [mutate sequencer](#mutate-sequencer) features.
   
-Video tutorial: https://www.youtube.com/watch?v=hJNcCkiw8OY
+Video tutorial: https://www.youtube.com/watch?v=gG1ZEigm99A
  
 ###CV A | CV B
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/general25.png)
@@ -191,7 +191,7 @@ Scale editing page is also a surprisingly immediate way to see how Orca steps th
  
 Scales can also be affected by the [rotate scale sequencer](#rotate-scale-sequencer). When in the CV preview mode rotate scale and rotate weights sequencers are temporarily disabled. 
  
-Video tutorial: https://www.youtube.com/watch?v=oOWmvpT-aCc
+Video tutorial: https://www.youtube.com/watch?v=JT2v7r-XJd8
 
 ###TRIGGERS | WEIGHTS
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/triggers_weights25.png)
@@ -224,7 +224,7 @@ The right 8 columns in the 4 bottom rows is where you set the track weights, one
 
 Track weights can also be affected by the [rotate weights sequencer](#rotate-weights-sequencer).
 
-**Video tutorial**: https://youtu.be/WjQ5IX4DiBE
+**Video tutorial**: https://www.youtube.com/watch?v=CYQZPdLxnpo
  
 ###MUTATE | RANDOMIZE
 ![randomize](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/mutate_randomize25.png)
@@ -235,7 +235,7 @@ To mutate tracks select this page and press anywhere in the bottom 4 rows. This 
  
 All other parameters (scale notes, CV, weight and trigger settings) are not changed. If you want something completely random double press the Mutate | Randomize page button. This will generate a preset where every single parameter is selected randomly (including scale notes). In this particular case Orca will not try and redo "dead" tracks. Surprisingly, more often than not the results of complete randomization are not that interesting but this could be a good starting point - especially if you apply mutations on top of that. 
  
-**Video tutorial**: https://www.youtube.com/watch?v=-O6W1BDFjlg
+**Video tutorial**: https://www.youtube.com/watch?v=aGzR8NekzqI
  
 ###PRESETS
 ![presets](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/presets25.png)
@@ -253,7 +253,7 @@ You can also select presets using an arc - the 4th encoder on arc4 (or the clock
 
 To store all of the 8 banks in flash memory double press the preset page button. The sides of the grid will flash to confirm. You can also do this by pressing and holding the front button on the module. Stored presets will be automatically loaded next time you power up the module, and it will remember which bank and preset you were on. If you have a USB stick inserted it will also store it there - see [this section](#usb-storage) for more info. **Please note that it only stores to USB when using the front button!**
  
-**Video tutorial**: https://www.youtube.com/watch?v=-O6W1BDFjlg
+**Video tutorial**: https://www.youtube.com/watch?v=aGzR8NekzqI
  
 ###ROTATE | MUTATE SEQUENCERS
  
@@ -271,7 +271,7 @@ To see the effect easier just switch to the scale mode - the scale mode button i
  
 To remove all steps at once double press the rotate scale mode button.
  
-**Video tutorial**: https://youtu.be/9nqQTGpJcEA
+**Video tutorial**: https://www.youtube.com/watch?v=4UcspYInGkE
  
 ###ROTATE WEIGHTS SEQUENCER
 ![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/rotate25.png)
@@ -281,7 +281,7 @@ Again, to see the effect just press the button to the left from the rotate weigh
  
 To remove all steps at once double press the rotate weights mode button.
  
-**Video tutorial**: https://youtu.be/9nqQTGpJcEA
+**Video tutorial**: https://www.youtube.com/watch?v=4UcspYInGkE
  
 ###MUTATE SEQUENCER
 ![mutate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/mutate_seq25.png)
@@ -291,7 +291,7 @@ Mutate is another good feature for creating long slowly evolving sequences. Some
  
 To remove all steps double press the mutate mode button.
  
-**Video tutorial**: https://youtu.be/9nqQTGpJcEA
+**Video tutorial**: https://www.youtube.com/watch?v=4UcspYInGkE
  
 ###GLOBAL RESET
 ![global reset](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/global_reset25.png)
@@ -301,7 +301,7 @@ Global reset will also reset the sequencers for rotate and mutate features.
  
 To return to free running mode just press the selected value again. Double pressing the global reset mode button resets all counters to 0.
  
-**Video tutorial**: https://youtu.be/9nqQTGpJcEA
+**Video tutorial**: https://www.youtube.com/watch?v=4UcspYInGkE
  
 ###USING ARCS
 ![arcs](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/arcs25.png)
