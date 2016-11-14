@@ -122,7 +122,7 @@ As described in the [quick start section](#quick-start) the 4 tracks determine w
 
 The 2 rightmost columns in the top 4 rows is where you select which tracks are active for each CV. Simply press to select/deselect a track. If you want a track to always be treated as "on" (so its weight always gets added regardless of what state it's actually in) double press the corresponding button. To go back to normal operation press the button again.
  
-You can assign a different scale to each CV - see the following section.  
+You can assign a different scale to each CV. When you are on the scale edit page CV track selection is only shown for the CV whose scale is being edited - this is to make it clear which sequence is being edited. See the following section for more details.  
   
 **Video tutorial:**  https://www.youtube.com/watch?v=gG1ZEigm99A 
  
@@ -169,7 +169,7 @@ Once you release the scale page button you enter the scale editing page.
 
 ![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/scale_editing25.png)
 
-When you open the scale edit page it always opens the last selected scale but (assuming you have different scales selected for different CVs) you can also select which scale to edit by pressing in the CV track selection area. The CV track selection is the 2 rightmost columns in the top 4 rows, as described in the [CV A | CV B section](#cv-a--cv-b). When you're on the scale edit page this block will only show the CV track selection for the CV that the current scale is assigned to (v2.6: unless you have the same scale selected for both CVs) - this way you know which scale you're currently editing.  
+When you open the scale edit page it always opens the last selected scale. To make it clear which CV's scale is being edited the CV track selection area (the 2 rightmost columns in the top 4 rows, as described in the [CV A | CV B section](#cv-a--cv-b)) will only show the CV whose scale is being edited. You can use it to select which CV's scale you want to edit (and you can still change the CV track assignment while on this page).  
 
 The 4x4 block on the bottom left represents the 16 notes. The area on the right is like a vertical piano roll where you can edit 4 notes at a time. By pressing in the 4x4 block you can select rows of 4 notes for editing. Orca will highlight the note that is currently played in both areas, so it's easy to see which note you need to edit.
 
