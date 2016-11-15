@@ -309,7 +309,7 @@ To return to free running mode just press the selected value again. Double press
  
 ###USING ARCS
 ![arcs](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/arcs25.png)
-To be added. For now check out the video tutorial: https://www.youtube.com/watch?v=-5sq-80wr_A
+To be added. For now check out the video tutorial (updated for v2.6): https://www.youtube.com/watch?v=4LIOVdtqgQg
  
 **CHANGED IN v2.1**: Chance control has been removed and replaced with CV A and B mixing. For arc4 the 4th encoder (or the 2nd encoder using CW movement for arc2) now selects a preset. There are 64 presets in total available (8 banks of 8 presets each, first preset in each bank is highlighted). Not only you can define presets with grids and then switch to arcs to select them, you can also use arcs to modify track parameters and the changes are applied to the currently selected preset - if you switch to a different one and then switch back your changes will be there! And you can store all presets to flash, so you can now use preset system without using a grid. Another change in v2.1 - a single press on the front panel button would show the current values for 1 second on arc4 - now it will switch between showing the tracks and showing the values, so if you prefer to see the current values (very helpful when dealing with presets) you can just see them without the display switching back to tracks.
  
