@@ -240,7 +240,7 @@ All other parameters (scale notes, CV, weight and trigger settings) are not chan
 **Video tutorial**: https://www.youtube.com/watch?v=aGzR8NekzqI
  
 ###PRESETS
-![presets](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/presets25.png)
+![presets](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/presets26.png)
 The entire state of Orca, including all of the track parameters, CV and trigger settings, track weights, rotate and mutate sequencers and the global reset - everything can be stored in a preset. To save or load a preset switch to the preset page (4th row, 2nd column from the left).
  
 There are 8 banks of 8 presets available, so 64 presets in total. The first 2 rows in the editing area show 8 banks (they look kinda like folders) with the currently selected bank highlighted. The bottom 2 rows show 8 squares representing the 8 presets in the current bank. To switch between presets or banks simply press on the bank or preset you want to switch to. Display will update immediately while CVs and triggers will get updated at the next clock. Switching between presets is instantaneous which means you can use them as a performance tool.
@@ -308,7 +308,7 @@ To return to free running mode just press the selected value again. Double press
 **Video tutorial**: https://www.youtube.com/watch?v=4UcspYInGkE
  
 ###USING ARCS
-![arcs](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/arcs25.png)
+![arcs](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/arcs.png)
 To be added. For now check out the video tutorial (updated for v2.6): https://www.youtube.com/watch?v=4LIOVdtqgQg
  
 **CHANGED IN v2.1**: Chance control has been removed and replaced with CV A and B mixing. For arc4 the 4th encoder (or the 2nd encoder using CW movement for arc2) now selects a preset. There are 64 presets in total available (8 banks of 8 presets each, first preset in each bank is highlighted). Not only you can define presets with grids and then switch to arcs to select them, you can also use arcs to modify track parameters and the changes are applied to the currently selected preset - if you switch to a different one and then switch back your changes will be there! And you can store all presets to flash, so you can now use preset system without using a grid. Another change in v2.1 - a single press on the front panel button would show the current values for 1 second on arc4 - now it will switch between showing the tracks and showing the values, so if you prefer to see the current values (very helpful when dealing with presets) you can just see them without the display switching back to tracks.
@@ -495,7 +495,7 @@ Here is an example:
 `        global reset: 1  `  
  
 ###MODULE CONTROLS
-![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/module25.png)
+![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/module.png)
  
 The front panel button does different things depending on how it's pressed.
 
