@@ -193,7 +193,7 @@ Scale editing page is also a surprisingly immediate way to see how Orca steps th
  
 Scales can also be affected by the [rotate scale sequencer](#rotate-scale-sequencer). When in the CV preview mode rotate scale and rotate weights sequencers are temporarily disabled. 
  
-**Video tutorial:** https://www.youtube.com/watch?v=JT2v7r-XJd8
+**Video tutorial:** https://www.youtube.com/watch?v=PVY6RuhU1mE
 
 ###TRIGGERS | WEIGHTS
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/triggers_weights25.png)
