@@ -237,8 +237,6 @@ To mutate tracks select this page and press anywhere in the bottom 4 rows. This 
  
 All other parameters (scale notes, CV, weight and trigger settings) are not changed. If you want something completely random double press the Mutate | Randomize page button. This will generate a preset where every single parameter is selected randomly (including scale notes). In this particular case Orca will not try and redo "dead" tracks. Surprisingly, more often than not the results of complete randomization are not that interesting but this could be a good starting point - especially if you apply mutations on top of that. 
  
-**Video tutorial**: https://www.youtube.com/watch?v=aGzR8NekzqI
- 
 ###PRESETS
 ![presets](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/presets26.png)
 The entire state of Orca, including all of the track parameters, CV and trigger settings, track weights, rotate and mutate sequencers and the global reset - everything can be stored in a preset. To save or load a preset switch to the preset page (4th row, 2nd column from the left).
@@ -256,7 +254,7 @@ You can also select presets using an arc - the 4th encoder on arc4 (or the clock
 To store all of the 8 banks in flash memory double press the preset page button. The sides of the grid will flash to confirm. You can also do this by pressing and holding the front button on the module. Stored presets will be automatically loaded next time you power up the module, and it will remember which bank and preset you were on. If you have a USB stick inserted it will also store it there - see [this section](#usb-storage) for more info. **Please note that it only stores to USB when using the front button!**
  
 **Video tutorial**:  
-https://www.youtube.com/watch?v=aGzR8NekzqI  
+https://www.youtube.com/watch?v=3pIgqtdxEfM  
 https://www.youtube.com/watch?v=cVGMQa_jKW8  
  
 ###ROTATE | MUTATE SEQUENCERS
