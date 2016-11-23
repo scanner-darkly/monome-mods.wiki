@@ -245,13 +245,11 @@ There are 8 banks of 8 presets available, so 64 presets in total. The first 2 ro
 
 Any changes you make get recorded into the preset, so if you switch to a different preset and then go back your changes will still be there (you still have to store to flash or USB drive if you want the changes to remain while the module is off). You can also switch between different banks and presets without losing your work, and when you switch between banks it will even remember the currently selected preset for each bank. What if you don't like or don't want to save changes? Simply reload a preset or a bank by double pressing its button. This will reload whatever was stored to flash previously. 
 
-This is also important if you use rotate/mutate sequencers - they modify scales/weights or track parameters, so if you store to flash it will store whatever the current values are at the moment. And since storing always stores all of the presets and banks you might not realize you changed some preset before switching to a different one. To avoid that you could switch to the first preset again and double press its button to reload it, but it might be just easier to use some presets or banks to store your original sequences and then copy them to a different preset/bank and use that one as your performance preset/bank.
+This is also important if you use rotate/mutate sequencers - they modify scales/weights or track parameters, so if you store to flash it will store whatever the current values are at the moment, potentially including some changes you do not want to store, so be careful when storing all 8 banks at once. It might be a good idea to copy your good preset to another one before experimenting, or you could reload just reload a preset by double pressing it to go back to what is stored in the flash memory.
 
 To copy a preset press the source and while holding the button press the destination. You can copy to more than one preset at once, just press whichever presets you want to copy to while holding the button on the source preset. Same technique applies to copying banks.
 
-You can also select presets using an arc - the 4th encoder on arc4 (or the clockwise rotation on the 2nd encoder on arc2) selects a preset - you can select from all 64 presets available. The first preset in each bank is highlighted to make it easier to see where you are. 
-
-To store all of the 8 banks in flash memory double press the preset page button. The sides of the grid will flash to confirm. You can also do this by pressing and holding the front button on the module. Stored presets will be automatically loaded next time you power up the module, and it will remember which bank and preset you were on. If you have a USB stick inserted it will also store it there - see [this section](#usb-storage) for more info. **Please note that it only stores to USB when using the front button!**
+To save an individual preset or a bank press and hold the preset page button and then press the preset or the bank you want to save. To store all of the 8 banks press and hold the front button on the module (the grid will flash to confirm the save). Stored presets will be automatically loaded next time you power up the module, and it will remember which bank and preset you were on. If you have a USB stick inserted it will also store it there - see [this section](#usb-storage) for more info. **Please note that it only stores to USB when using the front button!**
  
 **Video tutorial**:  
 https://www.youtube.com/watch?v=3pIgqtdxEfM  
@@ -265,23 +263,23 @@ But there are other ways to make more complex or slowly evolving sequences. This
   
 ###ROTATE SCALE SEQUENCER
 ![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/rotate25.png)
-This one is an interesting one. What you have here is a 16 step sequencer that continues looping through the 16 steps, and on each step you can select a value of -2, -1, 1 or 2 (to remove a value just press on it again). When a step is reached that has a non zero value what happens is - the current scale is shifted up or down by the specified amount (it's wrapped, so when shifting up note #0 will be shifted to note #15).
+The rotate scale sequencer creates variations in a sequence by shifting the scale (or scales if different scales are selected for CV A and B). It runs on its own 16 step sequence where each step indicates the rotation amount between -2 and 2. Press to select a value or press it again to remove it (if it's not highlighted it doesn't rotate on this step). 
  
-This might sound just like one more parameter to FSU but in reality it sounds really interesting and distinct from every other parameter or variation Orca provides. This is perfect for creating self playing sequences.
+This might sound just like one more parameter to FSU but in reality it sounds really interesting and distinct from every other parameter or variation Orca provides. What happens is that instead of changing how it steps through the notes it's the notes themselves that change.
  
-To see the effect easier just switch to the scale mode - the scale mode button is directly to the left from the rotate scale mode button, so it's easy to remember. When you're not on the rotate scale page and rotation is applied the rotate mode button will blink to remind you it's active. So if your scale all of a sudden shifts while you're trying to edit it see if you have rotation enabled!
+To see the effect just switch to the scale edit page - the scale page button is directly to the left from the rotate scale sequencer button, so it's easy to remember. Also, whenever a scale is rotated the rotate scale button will blink to remind you the sequencer is applying rotation. So if your scale all of a sudden shifts while you're trying to edit it see if you have the rotate scale sequencer active! (scale rotation is temporarily disabled if you are editing a scale in CV preview mode).
  
-To remove all steps at once double press the rotate scale mode button.
+To remove all steps at once double press the rotate scale page button. Global reset also applies to this sequencer.
  
 **Video tutorial**: https://www.youtube.com/watch?v=4UcspYInGkE
  
 ###ROTATE WEIGHTS SEQUENCER
 ![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/rotate25.png)
-Rotate weights works similarly to rotate scale - you have a 16 step sequencer where you can select values between -2 and 2, but instead of rotating the scale the active step will rotate the track weights. Since there are only 4 tracks having both -2 and 2 doesn't make sense as they both will have the same result, but I left it like this to make it consistent with rotate scale.
+Rotate weights works similarly to rotate scale - you have a 16 step sequencer where you can select values between -2 and 2, but instead of rotating the scale the active step will rotate the track weights (since there are only 4 tracks the values of -2 and 2 have the same effect).
  
-Again, to see the effect just press the button to the left from the rotate weights mode button - that's the settings page which will show you the track weights.
+To see the effect just press the button to the left from the rotate weights page button - that's the settings page which will show you the track weights.
  
-To remove all steps at once double press the rotate weights mode button.
+To remove all steps at once double press the rotate weights page button. Global reset also applies to this sequencer.
  
 **Video tutorial**: https://www.youtube.com/watch?v=4UcspYInGkE
  
@@ -291,7 +289,7 @@ Mutate feature is a 64 step sequencer where each step can be on or off. When a s
  
 Mutate is another good feature for creating long slowly evolving sequences. Sometimes changes can result in "dead" tracks when a track is constantly off or on. Orca will actually make sure to avoid such changes as much as it can. It'll try up to 40 times, if it still can't mutate it will skip it but will try again next time.
  
-To remove all steps double press the mutate mode button.
+To remove all steps double press the mutate page button. Global reset also applies to this sequencer.
  
 **Video tutorial**: https://www.youtube.com/watch?v=4UcspYInGkE
  
@@ -301,7 +299,7 @@ By default Orca is free running. You can reset individual track counters by usin
  
 Global reset will also reset the sequencers for rotate and mutate features.
  
-To return to free running mode just press the selected value again. Double pressing the global reset mode button resets all counters to 0.
+To return to free running mode just press the selected value again. Double pressing the global reset page button resets all counters to 0.
  
 **Video tutorial**: https://www.youtube.com/watch?v=4UcspYInGkE
  
