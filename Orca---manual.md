@@ -243,13 +243,13 @@ The entire state of Orca, including all of the track parameters, CV and trigger 
  
 There are 8 banks of 8 presets available, so 64 presets in total. The first 2 rows in the editing area show 8 banks (they look kinda like folders) with the currently selected bank highlighted. The bottom 2 rows show 8 squares representing the 8 presets in the current bank. To switch between presets or banks simply press on the bank or preset you want to switch to. Display will update immediately while CVs and triggers will get updated at the next clock. Switching between presets is instantaneous which means you can use them as a performance tool.
 
-Any changes you make get recorded into the preset, so if you switch to a different preset and then go back your changes will still be there (you still have to store to flash or USB drive if you want the changes to remain while the module is off). You can also switch between different banks and presets without losing your work, and when you switch between banks it will even remember the currently selected preset for each bank. What if you don't like or don't want to save changes? Simply reload a preset or a bank by double pressing its button. This will reload whatever was stored to flash previously. 
+Any changes you make get recorded into the preset, so if you switch to a different preset and then go back your changes will still be there (you still have to store to flash or USB drive if you want the changes to remain while the module is off). You can also switch between different banks and presets without losing your work, and when you switch between banks it will even remember the currently selected preset for each bank. What if you don't like or don't want to save changes? Simply reload a preset or a bank by double pressing its button. This will reload whatever was stored to flash memory previously. 
 
 This is also important if you use rotate/mutate sequencers - they modify scales/weights or track parameters, so if you store to flash it will store whatever the current values are at the moment, potentially including some changes you do not want to store, so be careful when storing all 8 banks at once. It might be a good idea to copy your good preset to another one before experimenting, or you could reload just reload a preset by double pressing it to go back to what is stored in the flash memory.
 
 To copy a preset press the source and while holding the button press the destination. You can copy to more than one preset at once, just press whichever presets you want to copy to while holding the button on the source preset. Same technique applies to copying banks.
 
-To save an individual preset or a bank press and hold the preset page button and then press the preset or the bank you want to save. To store all of the 8 banks press and hold the front button on the module (the grid will flash to confirm the save). Stored presets will be automatically loaded next time you power up the module, and it will remember which bank and preset you were on. If you have a USB stick inserted it will also store it there - see [this section](#usb-storage) for more info. **Please note that it only stores to USB when using the front button!**
+To save an individual preset or a bank press and hold the preset page button and then press the preset or the bank you want to save. To store all of the 8 banks press and hold the front button on the module (the grid will display a floppy disk icon to confirm the save). Stored presets will be automatically loaded next time you power up the module, and it will remember which bank and preset you were on. If you have a USB stick inserted it will also store it there - see [this section](#usb-storage) for more info. **Please note that it only stores to USB when using the front button!**
  
 **Video tutorial**:  
 https://www.youtube.com/watch?v=3pIgqtdxEfM  
@@ -313,19 +313,17 @@ To be added. For now check out the video tutorial (updated for v2.6): https://ww
  
 ###TELETYPE INTEGRATION
  
-**IMPORTANT:** you will need to update both Teletype and Orca firmwares (the next official Teletype firmware will include Orca support). You will lose your Teletype scenes (as well as the default ones) and Orca presets, unfortunately, but you can restore the default Teletype scenes by re-uploading the official firmware.
+If you have your White Whale connected to a Teletype module you can control Orca from Teletype scripts (Orca support is included in the official Teletype firmware). There are still things you can do with a grid only, but Teletype will let you do stuff you wouldn't be able to achieve by using Orca alone. Please note that you should be able to have 2 White Whales connected to the same Teletype at the same time, one running the original White Whale firmware and another one running Orca, and both should work and respond to their respective commands.
  
-If you have your white whale connected to Teletype module you can now control Orca from both grid/arc and Teletype. There are still things you can only do on a grid, but Teletype will let you do stuff you wouldn't be able to achieve by using Orca alone. Please note that you should be able to have 2 white whales connected at the same time, one running the white whale firmware and another one running Orca, and both should work and respond to their respective commands - I haven't tried that yet, but the code was done with such scenario in mind.
+The main feature that TT integration brings is the ability to individually clock each track, so now you are free to run them on completely independent triggers instead of just having divisions of the master clock. The master clock (external or internal) will still advance all four tracks, so you can use it in addition to individual clocks to create even more complex sequences. If you don't want that simply insert a dummy patch cable into the clock input and set the clock div/mult to 1. Please note that the master clock is needed for the rotate and mutate sequencers and the global reset.
  
-The main feature that TT integration brings is the ability to individually clock each track, so now you are free to run them on completely independent triggers instead of just having divisions of the master clock. The master clock will still advance all four tracks, so you can use it in addition to individual clocks to create even more complex sequences. If you don't want that simply insert a dummy patch cable into the clock input. The master clock will also be used for the rotate and mutate sequencers and the global length defined using the grid.
+Another difference - certain changes affect the outputs immediately when done through the Teletype, as opposed to the grid/arc where they are applied at the next master clock. The idea is that when using a controller quantizing to the clock helps to avoid abrupt changes to make for a smoother performance, and with Teletype it's more likely to be tightly synced with the rest of a patch. So if you don't want it quantized when performing this is one way to achieve that - connect your Walk or Pressure Points or some other manual gate generator to a Teletype and use Orca remote commands.
  
-Another difference - certain changes affect the outputs immediately when done through the Teletype, as opposed to the grid/arc where they are applied at the next master clock. The idea is that when using a controller quantizing to the clock helps avoid abrupt changes to make for a smoother performance, and with Teletype it's more likely to be tightly synced with the rest of a patch. Having said that if you don't want it quantized when performing this is one way to achieve that - connect your Walk or Pressure Points or some other manual gate generator to Teletype and use Orca remote commands.
+As with normal Orca operation any changes made by the remote commands will get stored if you save to the flash memory. You can reload a preset, a complete bank or all 8 banks from the flash memory with the OR.RELOAD command - this is a good candidate for your Initial script so that any changes from the remote commands can be reset by simply reloading the scene.
  
-As with normal Orca operation any changes made by the remote commands will get stored if you save to flash. If you don't want that you will need to reload each preset or bank that was changed (double press preset/bank buttons to reload). You can also reload a preset, a complete bank or all 8 banks with the OR.RELOAD command - this is a good candidate for your Initial script so that any changes from the remote commands can be reset by simply reloading the scene.
+All values are wrapped automatically, unless specified otherwise. For instance, the valid range for OR.PRESET is 1..8 so if you specify 9 it'll simply select preset 0, 10 will select preset 1 etc etc. This allows you to re-use other variables without scaling them. You can even use 0 or negative values, but those are wrapped in the opposite direction: 0 will select preset 2, -1 will select preset 3 etc. This can be used to an interesting effect if you, say, do a loop from a negative number to a positive. So, basically, any value is okay to use, and the ranges specified below are simply to show what the normal range is for that particular command. [note: there is a bug in TT right now where negative values don't get passed properly, you can still use them but they won't work as expected]
  
-All values are wrapped automatically, unless specified otherwise. For instance, the valid range for OR.PRESET is 1..8 so if you specify 9 it'll simply select preset 0, 10 will select preset 1 etc etc. This allows you to re-use other variables without scaling them. You can even use 0 or negative values, but those are wrapped in the opposite direction: 0 will select preset 2, -1 will select preset 3 etc. This can be used to an interesting effect if you, say, do a loop from a negative number to a positive. So, basically, any value is okay to use, and the ranges specified below are simply to show what the normal range is for that particular command. [actually, looks like there might be a bug in TT where negative values passed to remote commands are wrong, you can still use them but they won't be wrapped as described above, i will investigate]
- 
-**`II OR.CLK [track 1..4]`** - advance specified track  
+**`II OR.CLK [track 1..4]`** - track clock, advance specified track  
 **`II OR.RST [track 1..4]`** - reset specified track  
 **`II OR.GRST [any number]`** - reset all tracks (parameter doesn't matter but needs to be provided)  
  
@@ -334,41 +332,41 @@ All values are wrapped automatically, unless specified otherwise. For instance, 
 **`II OR.PHASE [value 0..16]`** - set the phase for selected track  
 **`II OR.WGT [value 1..8]`** - set the weight for selected track  
 **`II OR.MUTE [0 to unmute, any other value to mute]`** - mute | unmute selected trigger  
-**`II OR.SCALE [value 1..16]`** - select scale (starting with v2.5 you can select individual scales for CV A and B - just combine them into one number: 105 will select scale 1 for CV A and scale 5 for CV B. don't pad CV A scale with leading 0s!)  
+**`II OR.SCALE [value 1..1616]`** - select scale, value between 1 and 16 selects that scale for both CVs, to select individual scales combine them into one number: 105 will select scale 1 for CV A and scale 5 for CV B. don't pad CV A scale with leading 0s!
  
 **`II OR.BANK [value 1..8]`** - select bank  
 **`II OR.PRESET [value 1..8]`** - select preset  
 **`II OR.RELOAD [0 - current preset, 1 - current bank, 2 - all banks]`** - reload preset or bank  
  
-**`II OR.ROTS [value -15..15]`** - rotate scale by specified amount, positive values rotate up, negative values rotate down  
-**`II OR.ROTW [value -3..3]`** - rotate weight by specified amount, positive values rotate up, negative values rotate down  
+**`II OR.ROTS [value -15..15]`** - rotate scale by specified amount, positive values rotate up, negative values rotate down [please note there is a bug in TT right now so negative values won't work, just add 16 to your negative value and use that instead]  
+**`II OR.ROTW [value -3..3]`** - rotate weight by specified amount, positive values rotate up, negative values rotate down [please note there is a bug in TT right now so negative values won't work, just add 4 to your negative value and use that instead]  
  
 **`II OR.CVA  [value]`** - select tracks for CV A, see note below  
 **`II OR.CVB  [value]`** - select tracks for CV B, see note below  
-For CV selection positive numbers are converted to binary with each bit specifying a track, so, for instance, 12 gets converted to binary 1100 so tracks 1&2 are included and tracks 3&4 are excluded. Negative numbers are actually treated kinda like binary representation, so using the example above you could alternatively specify it as -1100. Negative numbers also give you the ability to specify when a track is constantly on - just use 2 instead of 1, so if you use do II OR.CVA -2001 CVA will be affected by track 4 and will act as if track 1 is always on, and tracks 2&3 will not be used. (note: there seems to be a bug in TT currently with negative numbers, so negative numbers currently won't work).
+For CV selection positive numbers are converted to binary with each bit specifying a track, so, for instance, 12 gets converted to binary 1100 so tracks 1&2 are included and tracks 3&4 are excluded. Negative numbers are actually treated kinda like binary representation, so using the example above you could alternatively specify it as -1100. Negative numbers also give you the ability to specify when a track is constantly on - just use 2 instead of 1, so if you use do II OR.CVA -2001 CVA will be affected by track 4 and will act as if track 1 is always on, and tracks 2&3 will not be used. [please note there is a bug in TT right now so negative numbers won't work].
  
 **Video demo**: https://www.youtube.com/watch?v=XQZmCL5YxgE
  
 ###USB STORAGE
  
-Starting with v2.4 you can store Orca presets to a USB stick. There are several ways to do so. If you insert a USB stick into the USB port before powering up here is what will happen when you turn it on:
+In addition to being able to store all the presets to the flash memory you can also store to a USB stick. There are several ways to do so. If you insert a USB stick into the USB port before powering up here is what will happen when you turn it on:
 - Orca will load the content of flash memory
 - Orca will save it to a file on USB stick
-- if there is a file called orca.txt it will load it, otherwise it will use whatever was in flash.
+- if there is a file called orca.txt it will load it, otherwise it will use whatever was in the flash.
 Orca won't start until reading/writing is done which can take 30-60 seconds - it helps to have a USB stick with LED indicating activity.
  
-You can also store to a USB stick at any time by inserting it and then pressing and holding the front panel button - this will save to both the flash memory and the USB stick. You can do this at any time. Orca might slow down a bit while it's saving.
+You can also store to a USB stick at any time by inserting it and then pressing and holding the front panel button - this will save to both the flash memory and the USB stick. You can do this at any time. Orca might slow down a bit while it's saving. The grid will display a floppy drive icon to confirm the save. 
  
-Orca saves everything - all 64 presets as well as the predefined sets for arc and the 16 shareable scales. USB stick is expected to be FAT32 formatted (same as Teletype). It will store into files named orca_s0.txt all the way up to orca_s9.txt. If you continue saving after that it will just keep overwriting orca_s9.txt, so if you expect to save more often make sure to move your files from USB stick to a hard drive. For loading it will look for a file named orca.txt, so just copy one of the saved files with that name and it will load it.
+Orca saves everything - all 64 presets as well as the predefined arc sets and the 16 shared scales. USB stick is expected to be FAT32 formatted (same requirements as Teletype). It will store to files named orca_s0.txt all the way up to orca_s9.txt. If you continue saving after that it will just keep overwriting orca_s9.txt, so if you expect to save more often make sure to move your files from USB stick to a hard drive. For loading it will look for a file named orca.txt, so just copy one of the saved files with that name and it will load it.
  
-It's also easy to edit it or create your own file as it's a text format which can be edited with a notepad (it doesn't use Windows style line endings, so if it looks like one line try opening it in something like notepad++). The file format is pretty self explanatory:
+It's also easy to edit it or create your own file as it's a text format which can be edited with a notepad (it doesn't use Windows style line endings, so if it looks like one line try opening it in something like [notepad++](https://notepad-plus-plus.org)). The file format is pretty self explanatory:
 - all spaces and tabs are ignored, even within words or numbers
 - any unrecognized keywords are ignored as well
 - the parameter and the value must be separated by a colon
 - sets must be separated by commas
 - any values below the normal range will be given the smallest possible value (or the largest if above)
-- values for parameters like track or gate selection must be padded binary numbers where the digits from the left to the right represent tracks 1-4 (so 1100 means tracks 1&2 are selected, tracks 3&4 are not)
-- rotate weights and rotate scales should have 16 comma separated values in the range -2...2
+- values for parameters like track or gate selection must be 0 padded binary numbers where the digits from the left to the right represent tracks 1-4 (so 0011 means tracks 1&2 are not selected, tracks 3&4 are)
+- rotate weights and rotate scales should have 16 comma separated values in the -2...2 range
 - scales are represented using numbers covering 5 octaves (0..59) where 0 translates into 0V output
 - bank and preset parameters simply tell Orca which preset is being described
 - you don't have to specify all 64 presets, it will simply update whichever ones are included
