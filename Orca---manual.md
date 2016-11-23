@@ -493,36 +493,17 @@ Here is an example:
 ###MODULE CONTROLS
 ![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/module.png)
  
-The front panel button does different things depending on how it's pressed.
+The front panel button does different things depending on how it's pressed and what is connected. When using arcs a single press switches between different arc pages (see the [arc section](#using-arcs) for more info). With a grid a single press shows the current counters. Pressing and holding the button saves all 64 presets to flash (and USB stick if one is inserted). 
 
-Single press:
-- on arc2 it switches between
-
-switches the display between tracks 1&2 and 3&4
-- on arc4 shows the currently selected arc presets for divisors / phase / CVA&B and chance
-- on grid will show current counter values - to return just select any other page
-
-
-
- 
- 
-  It's worth noting that the front panel button shares the same function for both grids and arcs when:
-- pressed and held - will save to flash memory
-- double pressed - will remove resets and mutations and reset counters to 0
- 
-But a single press has different functions for different devices:
- 
-**UPDATED in v2.5**: the knob scale selection is now disabled, and there is an additional page for scale selection when you press the front button while using arc:
-- on arc2 it switches between tracks 1&2, 3&4 and scales
-- on arc4 it switches between tracks, currently selected sets and scales
+The top knob does nothing. The bottom knob controls the clock rate (when using the internal clock) or clock multiplication / division when using an external clock.
  
 ###CLOCKING
  
 Orca can be clocked either internally or externally. If nothing is plugged into the clock input the internal clock is active. In this case the clock knob on the module controls the clock speed.
 
-To use an external clock plug it into the clock input. When an external clock is plugged in the clock knob controls the division or multiplication of the external clock. You can divide or multiple by an integer number between 1 and 8. The division or multiplication will be displayed on the grid/arc while you change it (left for division, right for multiplication). Since Orca has to calculate the period when using multiplication it can only reliably follow a stable clock (division should be okay with any clock), so something with a swing might not work as expected (but could be fun to try...). For most reliable results, especially when using swing set div/mult to 1 - in this case Orca simply follows the external clock.
+To use an external clock plug it into the clock input. When an external clock is plugged in the clock knob controls the division or multiplication of the external clock. You can divide or multiply by an integer number between 1 and 8. The division or multiplication will be displayed on the grid/arc while you change it (left for division, right for multiplication). Since Orca has to calculate the period when using multiplication it can only reliably follow a stable clock (division should be okay with any clock), so something with a swing might not work as expected (but could be fun to try...). For most reliable results, especially when using swing, set the div/mult to 1 - in this case Orca simply follows the external clock.
 
-[Teletype integration](#teletype-integration) opens up some possibilities not available to standalone Orca - using Teletype you can clock each track individually! Use the `II OR.CLK #` command (where `#` is the track number) to advance the specified track (track parameters still apply, including the divisor). The main Orca clock (external or internal) is still enabled in this case, you can use it for some interesting effects especially if you run it on a different rate. If you just want to control Orca with Teletype alone simply insert a dummy cable into the clock input and set the clock division to 1. You have to have the internal or external clock enabled if you are planning to use the rotate / mutate sequencers or the global reset!
+[Teletype integration](#teletype-integration) opens up some possibilities not available in standalone Orca - using Teletype you can clock each track individually! Use the `II OR.CLK #` command (where `#` is the track number) to advance the specified track (track parameters still apply, including the divisor). The main Orca clock (external or internal) is still enabled in this case, you can use it for some interesting effects especially if you run it on a different rate. If you just want to control Orca with Teletype alone simply insert a dummy cable into the clock input and set the clock division to 1. You have to have the internal or external clock enabled if you are planning to use the rotate / mutate sequencers or the global reset!
  
 ###TIPS AND TRICKS
  
