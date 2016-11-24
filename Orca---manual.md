@@ -1,7 +1,4 @@
-This is the latest manual for v2.5+. For previous versions see [[Orca v2.4]] and [[Orca v1]].
-
-_work in progress - updating for v2.5/2.6 features and consistent terminology._  
-_this notice will be removed once it's done._  
+This is the latest manual for v2.6+. For previous versions see [[Orca v2.4]] and [[Orca v1]].
 
 ###CONTENTS
 - [INTRODUCTION](#introduction)
