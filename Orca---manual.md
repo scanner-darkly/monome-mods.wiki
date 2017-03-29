@@ -1,6 +1,6 @@
 This is the latest manual for v2.6+. For previous versions see [[Orca v2.4]] and [[Orca v1]].
 
-###CONTENTS
+### CONTENTS
 - [INTRODUCTION](#introduction)
 - [QUICK START](#quick-start)
 - [TRACK PARAMETERS](#track-parameters)
@@ -22,7 +22,7 @@ This is the latest manual for v2.6+. For previous versions see [[Orca v2.4]] and
 - [TIPS AND TRICKS](#tips-and-tricks)
 - [UPDATING FIRMWARE](#updating-firmware)
  
-###INTRODUCTION
+### INTRODUCTION
 
 Orca is an open source alternative firmware for the monome white whale module. Technically, it's a polyrhythmic CV and trigger generator, but it might just be easier to describe what it's capable of: 
  
@@ -34,7 +34,7 @@ Orca is an open source alternative firmware for the monome white whale module. T
  
 - There are also 4 triggers or gates generated that are great for triggering drums and/or envelopes. 
  
-###QUICK START
+### QUICK START
 When first used Orca can look confusing. Let's start with some basic principles that will help you navigate it with ease. These principles always apply, no matter what page you're on or what the current settings are. Along the way I'll also introduce the 3 main terms used throughout this manual: _scales_, _tracks_ and _weights_.
   
 Orca is a note sequencer, it outputs quantized voltage meant to drive 1V/oct oscillator inputs (it also does triggers but let's leave them aside for now). No matter what you do each CV output will only play notes from a set of 16 notes, preselected from a 5 octave range. These sets are referred to as _"scales"_. Until you edit a scale it will always contain the same 16 notes. The only thing that changes is the order in which the notes are played. _Tracks_ is what determines this order. 
@@ -59,7 +59,7 @@ https://www.youtube.com/watch?v=gG1ZEigm99A
 
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/general25.png)
  
-###TRACK PARAMETERS
+### TRACK PARAMETERS
  
 The tracks are the polyrhythmic engine of Orca. They are kinda like switches that switch between "on" and "off" based on the incoming clock (on each tick or a division of it). Essentially they are clock dividers that can also be shifted ahead or behind and reset after a number of steps. Normally all 4 tracks run off the main clock (internal or external) but by [using Teletype](#teletype-integration) you can also clock them individually (see the [clocking section](#clocking) for more info). Tracks determine which notes get played as described in the [quick start section](#quick-start). It's absolutely possible to use Orca without knowing how tracks operate, but if you want to take advantage of the polyrhythmic nature of Orca please read on.  
  
@@ -112,7 +112,7 @@ Track parameters can also be affected by [mutate | randomize](#mutate--randomize
   
 **Video tutorial:** https://www.youtube.com/watch?v=gG1ZEigm99A
  
-###CV A | CV B
+### CV A | CV B
 ![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/general25.png)
  
 As described in the [quick start section](#quick-start) the 4 tracks determine which notes get played. You can choose which tracks participate in the note selection for each CV individually - this is yet another way to add variation. Also if you use the same scale for both CVs you can create 2 interrelated but different sequences by choosing different tracks for CV A and CV B. 
@@ -123,7 +123,7 @@ You can assign a different scale to each CV. When you are on the scale edit page
   
 **Video tutorial:**  https://www.youtube.com/watch?v=gG1ZEigm99A 
  
-###SCALES
+### SCALES
 
 A scale is a set of 16 notes selected from a 5 octave range. Regardless of how your tracks are set up Orca will only use notes from the selected scale. You can define 16 scales per each preset - these are _user scales_. You can assign one of these 16 scales to each CV independently (which includes setting them both to use the same scale).
 
@@ -192,7 +192,7 @@ Scales can also be affected by the [rotate scale sequencer](#rotate-scale-sequen
  
 **Video tutorial:** https://www.youtube.com/watch?v=PVY6RuhU1mE
 
-###TRIGGERS | WEIGHTS
+### TRIGGERS | WEIGHTS
 ![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/triggers_weights25.png)
 In addition to CVs Orca generates 4 triggers/gates. Triggers are generated based on the tracks, so if you want to understand how to control them take a look at the [track parameters section](#track-parameters).
  
@@ -225,7 +225,7 @@ Track weights can also be affected by the [rotate weights sequencer](#rotate-wei
 
 **Video tutorial**: https://www.youtube.com/watch?v=CYQZPdLxnpo
  
-###MUTATE | RANDOMIZE
+### MUTATE | RANDOMIZE
 ![randomize](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/mutate_randomize25.png)
 
 You probably realize by now that changing the track parameters can produce a lot of variations. Mutate | Randomize page (3rd button from the top, 2nd column from the left) lets you quickly try different combinations by "mutating" the track parameters. 
@@ -234,7 +234,7 @@ To mutate tracks select this page and press anywhere in the bottom 4 rows. This 
  
 All other parameters (scale notes, CV, weight and trigger settings) are not changed. If you want something completely random double press the Mutate | Randomize page button. This will generate a preset where every single parameter is selected randomly (including scale notes). In this particular case Orca will not try and redo "dead" tracks. Surprisingly, more often than not the results of complete randomization are not that interesting but this could be a good starting point - especially if you apply mutations on top of that. 
  
-###PRESETS
+### PRESETS
 ![presets](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/presets26.png)
 The entire state of Orca, including all of the track parameters, CV and trigger settings, track weights, rotate and mutate sequencers and the global reset - everything can be stored in a preset. To save or load a preset switch to the preset page (4th row, 2nd column from the left).
  
@@ -252,13 +252,13 @@ To save an individual preset or a bank press and hold the preset page button and
 https://www.youtube.com/watch?v=3pIgqtdxEfM  
 https://www.youtube.com/watch?v=cVGMQa_jKW8  
  
-###ROTATE | MUTATE SEQUENCERS
+### ROTATE | MUTATE SEQUENCERS
  
 It's easy to build sequences with Orca just by editing scales and modifying track parameters. Since notes are selected by combining track weights, and tracks can run on any division of the clock between 1 and 16 it's possible to create sequences that don't repeat exactly for a very long time (especially if you use primary numbers for track divisors).
   
 But there are other ways to make more complex or slowly evolving sequences. This is what the rotate / mutate sequencers are for. These sequencers modify scales, track weights or track parameters for you (you can still change any of the parameters manually at any moment).
   
-###ROTATE SCALE SEQUENCER
+### ROTATE SCALE SEQUENCER
 ![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/rotate25.png)
 The rotate scale sequencer creates variations in a sequence by shifting the scale (or scales if different scales are selected for CV A and B). It runs on its own 16 step sequence where each step indicates the rotation amount between -2 and 2. Press to select a value or press it again to remove it (if it's not highlighted it doesn't rotate on this step). 
  
@@ -270,7 +270,7 @@ To remove all steps at once double press the rotate scale page button. Global re
  
 **Video tutorial**: https://www.youtube.com/watch?v=4UcspYInGkE
  
-###ROTATE WEIGHTS SEQUENCER
+### ROTATE WEIGHTS SEQUENCER
 ![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/rotate25.png)
 Rotate weights works similarly to rotate scale - you have a 16 step sequencer where you can select values between -2 and 2, but instead of rotating the scale the active step will rotate the track weights (since there are only 4 tracks the values of -2 and 2 have the same effect).
  
@@ -280,7 +280,7 @@ To remove all steps at once double press the rotate weights page button. Global 
  
 **Video tutorial**: https://www.youtube.com/watch?v=4UcspYInGkE
  
-###MUTATE SEQUENCER
+### MUTATE SEQUENCER
 ![mutate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/mutate_seq25.png)
 Mutate feature is a 64 step sequencer where each step can be on or off. When a step is on it triggers a mutation, which changes one randomly selected track parameter (divisor | phase | reset) by 1, either up or down.
  
@@ -290,7 +290,7 @@ To remove all steps double press the mutate page button. Global reset also appli
  
 **Video tutorial**: https://www.youtube.com/watch?v=4UcspYInGkE
  
-###GLOBAL RESET
+### GLOBAL RESET
 ![global reset](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/global_reset25.png)
 By default Orca is free running. You can reset individual track counters by using track resets, but you also have the global reset available which can be anywhere between 1 and 64. This is useful if you want to take advantage of the polyrhythmic nature of Orca while still having a repeatable pattern. It's even more interesting when used together with the individual track resets.
  
@@ -300,7 +300,7 @@ To return to free running mode just press the selected value again. Double press
  
 **Video tutorial**: https://www.youtube.com/watch?v=4UcspYInGkE
  
-###USING ARCS
+### USING ARCS
 ![arcs](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/arcs.png)
 While grids allow for much more control over Orca you can still do a lot of things using arcs as well. You can't edit individual track parameters or CV track assignments, instead there are predefined sets of values for some of the parameters. There are 16 predefined sets for track divisors, track phases and CV track assignments. When you select one of them with an encoder it updates that parameter for all 4 tracks (or in case of CV track assignments, for both CVs). 
 
@@ -322,7 +322,7 @@ The predefined sets for track divisors / phase / CV track assignments are fixed 
  
 **Video tutorial**: https://www.youtube.com/watch?v=4LIOVdtqgQg
  
-###TELETYPE INTEGRATION
+### TELETYPE INTEGRATION
  
 If you have your White Whale connected to a Teletype module you can control Orca from Teletype scripts (Orca support is included in the official Teletype firmware). There are still things you can do with a grid only, but Teletype will let you do stuff you wouldn't be able to achieve by using Orca alone. Please note that you should be able to have 2 White Whales connected to the same Teletype at the same time, one running the original White Whale firmware and another one running Orca, and both should work and respond to their respective commands.
  
@@ -358,7 +358,7 @@ For CV selection positive numbers are converted to binary with each bit specifyi
  
 **Video demo**: https://www.youtube.com/watch?v=XQZmCL5YxgE
  
-###USB STORAGE
+### USB STORAGE
  
 In addition to being able to store all the presets to the flash memory you can also store to a USB stick. There are several ways to do so. If you insert a USB stick into the USB port before powering up here is what will happen when you turn it on:
 - Orca will load the content of flash memory
@@ -514,7 +514,7 @@ To use an external clock plug it into the clock input. When an external clock is
 
 [Teletype integration](#teletype-integration) opens up some possibilities not available in standalone Orca - using Teletype you can clock each track individually! Use the `II OR.CLK #` command (where `#` is the track number) to advance the specified track (track parameters still apply, including the divisor). The main Orca clock (external or internal) is still enabled in this case, you can use it for some interesting effects especially if you run it on a different rate. If you just want to control Orca with Teletype alone simply insert a dummy cable into the clock input and set the clock division to 1. You have to have the internal or external clock enabled if you are planning to use the rotate / mutate sequencers or the global reset!
  
-###TIPS AND TRICKS
+### TIPS AND TRICKS
  
 **Linear sequencer**
  
@@ -553,7 +553,7 @@ Video tutorial: https://www.youtube.com/watch?v=o-ufRr0S4hw
   
 ..more will be added 
  
-###UPDATING FIRMWARE
+### UPDATING FIRMWARE
   
 Download the latest Orca release from here: https://github.com/scanner-darkly/monome-mods/releases
   
