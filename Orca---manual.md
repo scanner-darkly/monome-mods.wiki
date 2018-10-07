@@ -499,14 +499,14 @@ Here is an example:
 `        mutate: 00000000, 00000000, 00000000, 00000000, 00000000, 00000000, 00000000, 00000000`  
 `        global reset: 1  `  
  
-###MODULE CONTROLS
+### MODULE CONTROLS
 ![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/module.png)
  
 The front panel button does different things depending on how it's pressed and what is connected. When using arcs a single press switches between different arc pages (see the [arc section](#using-arcs) for more info). With a grid a single press shows the current counters. Pressing and holding the button saves all 64 presets to flash (and USB stick if one is inserted). 
 
 The top knob does nothing. The bottom knob controls the clock rate (when using the internal clock) or clock multiplication / division when using an external clock.
  
-###CLOCKING
+### CLOCKING
  
 Orca can be clocked either internally or externally. If nothing is plugged into the clock input the internal clock is active. In this case the clock knob on the module controls the clock speed.
 
