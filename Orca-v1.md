@@ -9,10 +9,10 @@ scale editing: http://youtu.be/jvoNrqSKrSs
 
 For v1.3 you can also use these as a reference:
   
-![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/module.jpg)
-![arcs](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/arcs.jpg)
-![grid main layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/grid_main.jpg)
-![grid scale edit mode](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/grid_scale.jpg)
+![module](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/module.jpg)
+![arcs](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/arcs.jpg)
+![grid main layout](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/grid_main.jpg)
+![grid scale edit mode](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/grid_scale.jpg)
 
 # Orca v1.1 manual
 
