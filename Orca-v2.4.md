@@ -69,7 +69,7 @@ Once you are able to upload the official firmware you can try and upload Orca. F
   
 If you get the message "dfu-programmer: no device present" it is likely due to the module not being recognized as a USB device. Try repeating the cycle - power down the module, press and hold the front button and power it on. If that doesn't help try other suggestions listed here: http://monome.org/docs/modular/update/.
   
-If you tried executing the included flash.command and got an error message about insufficient privileges it might be due to the OS not wanting to run a script that was downloaded. In this case just use a simple text editor to create and save flash.command file with the content copied from here: https://github.com/scanner-darkly/monome-mods/blob/master/orca/flash.command
+If you tried executing the included flash.command and got an error message about insufficient privileges it might be due to the OS not wanting to run a script that was downloaded. In this case just use a simple text editor to create and save flash.command file with the content copied from here: https://github.com/scanner-darkly/monome-mods/blob/main/orca/flash.command
   
 Once it's uploaded re-power the module and connect a grid or an arc. The following instructions assume you have a grid connected, for arc skip to [this section](#arcs). It's still helpful to read on though to understand the concepts behind Orca. Or just turn the encoders and see what happens!  
   
@@ -79,7 +79,7 @@ When you start it for the first time it'll generate new random patterns whenever
 
 Orca (and its predecessor [BinaryArc](https://github.com/scanner-darkly/b-docs/wiki/Binary-Arc)) was inspired by the [Blacet Binary Zone](http://www.blacet.com/BZmanualBasic.pdf) module. It's the old modular trick of mixing the outputs of several clock dividers to create a sequencer of sorts. Orca takes this concept much further by letting you control different parameters of the clock dividers to advance it beyond the basic binary structure.
 
-Here is how it works: there are 4 clock dividers, which I will refer to as 'tracks'. Each track runs on a different division of the master clock. They are like step sequencers in that they can be either 'on' or 'off'. Whichever tracks are 'on' on the current step get to decide which note gets played.
+Here is how it works: there are 4 clock dividers, which I will refer to as 'tracks'. Each track runs on a different division of the main clock. They are like step sequencers in that they can be either 'on' or 'off'. Whichever tracks are 'on' on the current step get to decide which note gets played.
 
 There are 16 notes in a scale, so let's number them from 0 to 15. When no tracks are active note #0 is played. Each track has a weight assigned to it. This weight gets added to the note number when the track is 'on'. Here is an example: let's say the four tracks have weights of 1, 2, 4 and 8. Tracks #1 and #3 are currently active. That means that the note number will be 1 (the weight of track #1) + 4 (the weight of track #3). Note #5 will be played as the result.
 
@@ -92,12 +92,12 @@ Before we talk about anything else let's make sure you're comfortable navigating
 The top part is divided into 3 main parts. The 3 columns on the left select one of the 12 modes, with the current mode highlighted so you know where you are. The 2 columns on the right is where you select which tracks are active for CV A and CV B (more info in the [CV](#cv-a--cv-b) section). The rest is used to display the tracks to make it easier to visualize the effect of changing track parameters. The current step is on the right, 3rd column from the right.
 
 **Video tutorial**: https://youtu.be/gG1ZEigm99A  
-![general layout](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_general.png)  
+![general layout](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/orcav2_general.png)  
 ###TRACK PARAMETERS
   
 Each track is essentially a clock divider running on a different division of the main clock. The very first track parameter you can edit is the divisor. The divisor can be set to any value between 1 and 16. Since you can set each track to a different divisor polyrhythms are easily achieved.
   
-Further variation can be added by setting the phase, the 2nd track parameter. Phase shifts a track behind the master clock by selected number of ticks. 
+Further variation can be added by setting the phase, the 2nd track parameter. Phase shifts a track behind the main clock by selected number of ticks. 
   
 By default the sequence is free running - it doesn't reset. Instead, Orca recalculates its counters when you change any track parameters to keep everything running without glitches. This means that no tracks will be reset before they finish their sequence, no matter what divisors are chosen.
   
@@ -144,7 +144,7 @@ You might want to have a track constantly 'on' for selected CV - to do so double
 Starting with v2.5 you can select different scales for each CV. See the following section for details.
   
 ###SCALES
-![scales](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_scales.png)
+![scales](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/orcav2_scales.png)
 A 'scale' in Orca's meaning is a set of 16 predefined notes. The 4 tracks decide which note out of the 16 notes in the currently selected scale gets played. There are 16 scales in total, which are included in Orca's presets, so each preset can have its own set of 16 scales.
   
 To edit the scales press the button in column 2, row 1 (I will refer to it as the scale mode button). This is also how you select the current scale - press and hold the scale mode button, and the bottom 4 rows will change to display a dot on the bottom and a gradient line in row 6. The dot is your currently selected scale. To choose a different one just press the corresponding button while still holding the scale mode button. The gradient mode represents available scale presets - press any button in that row while holding the scale mode button, and the corresponding scale preset will be loaded into your current scale. The following presets are available:
@@ -172,7 +172,7 @@ Back to editing - when you're on the scale editing page the bottom 4 rows are di
   
 Editing notes is easy - simply select a note in the editing area. This gives you 12 different notes, a full octave. You do have more than one octave available though - just press the same note again to rotate through 3 octaves. The notes start with C but the actual tuning will depend on your oscillator settings. The lowest C does correspond to 0 volts. **Note**: this was changed starting with v.2.4 - Orca now supports a 5 octave range, and to switch octaves you press and hold the note and then press the button above or to the right to go octave up, and you press the button below or to the left to go octave down. The old way to rotate through octaves is disabled.
   
-You might not want to wait for the sequence to hit your note though, which is why there is a CV preview mode available. To enter it just press the scale mode button again (it will blink while the CV preview mode is active). To exit press the scale mode button again. In CV preview mode all triggers simply follow the master clock, and both CV A and CV B output the currently selected note, and the tracks are ignored. It's much easier to hear which notes are which in this mode - to hear a note just press on it. You can also select the current note by pressing on it in the scale block on the left. Trigger mutes also work when in CV preview mode (it'll disable CV preview when you switch to trigger settings but once you switch back to scale page CV preview will be active again).
+You might not want to wait for the sequence to hit your note though, which is why there is a CV preview mode available. To enter it just press the scale mode button again (it will blink while the CV preview mode is active). To exit press the scale mode button again. In CV preview mode all triggers simply follow the main clock, and both CV A and CV B output the currently selected note, and the tracks are ignored. It's much easier to hear which notes are which in this mode - to hear a note just press on it. You can also select the current note by pressing on it in the scale block on the left. Trigger mutes also work when in CV preview mode (it'll disable CV preview when you switch to trigger settings but once you switch back to scale page CV preview will be active again).
   
 Scales can also be modified by the 'rotate scale' feature - see [this section](#rotate-scale). When in CV preview mode rotate scale and rotate weights features are temporarily disabled.
   
@@ -191,7 +191,7 @@ Finally, when you press on a preset scale or a shared scale it will update whate
 **Video tutorial**: https://youtu.be/JT2v7r-XJd8  
 
 ###SETTINGS
-![settings](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_settings.png)
+![settings](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/orcav2_settings.png)
 Orca generates 4 triggers. By default each trigger follows the corresponding track, but they can be configured to follow any other tracks or a combination of tracks. To configure select the settings page (it's also used for track-weights described below). 
   
 The left 8 columns on the settings page are used for trigger configuration. Each trigger gets a row where you can select which tracks are used for that trigger and how they are combined. You can also mute each trigger individually.
@@ -222,7 +222,7 @@ By default Orca assigns binary numbers (1, 2, 4, 8). Depending on the notes chan
 **Video tutorial**: https://youtu.be/CYQZPdLxnpo
   
 ###RANDOMIZE
-![randomize](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_randomize.png)  
+![randomize](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/orcav2_randomize.png)  
 
 Randomize feature allows you to randomize different track parameters. Simply select the randomize mode and press anywhere in the bottom 4 rows.  
   
@@ -233,7 +233,7 @@ Scale notes, CV, weight and trigger settings are not changed. If you want someth
 **Video tutorial**: https://youtu.be/aGzR8NekzqI  
   
 ###PRESETS
-![presets](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_presets.png)
+![presets](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/orcav2_presets.png)
 **NOTE: **in v2.1 the preset system was completely redone. The following is for v2.1 strictly. If you're on v2 I strongly recommend upgrading - you'll get 4 times as many presets, and you'll be able to use presets with arcs.  
   
 The entire state, including all of the track parameters, CV and trigger settings, track weights, rotate and mutate sequencers and the global reset - everything can be stored in a preset.
@@ -253,7 +253,7 @@ To store all of the 8 banks in flash memory double press the preset mode button.
 **Video tutorial**: https://youtu.be/aGzR8NekzqI  
   
 ###ROTATE SCALE
-![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_rotate.png)
+![rotate](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/orcav2_rotate.png)
 This one is an interesting one. What you have here is a 16 step sequencer that continues looping through the 16 steps, and on each step you can select a value of -2, -1, 1 or 2 (to remove a value just press on it again). When a step is reached that has a non zero value what happens is - the current scale is shifted up or down by the specified amount (it's wrapped, so when shifting up note #0 will be shifted to note #15).
   
 This might sound just like one more parameter to FSU but in reality it sounds really interesting and distinct from every other parameter or variation Orca provides. This is perfect for creating self playing sequences.
@@ -265,7 +265,7 @@ To remove all steps at once double press the rotate scale mode button.
 **Video tutorial**: https://youtu.be/4UcspYInGkE  
   
 ###ROTATE WEIGHTS
-![rotate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_rotate.png)
+![rotate](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/orcav2_rotate.png)
 Rotate weights works similarly to rotate scale - you have a 16 step sequencer where you can select values between -2 and 2, but instead of rotating the scale the active step will rotate the track weights. Since there are only 4 tracks having both -2 and 2 doesn't make sense as they both will have the same result, but I left it like this to make it consistent with rotate scale.
   
 Again, to see the effect just press the button to the left from the rotate weights mode button - that's the settings page which will show you the track weights. 
@@ -275,7 +275,7 @@ To remove all steps at once double press the rotate weights mode button.
 **Video tutorial**: https://youtu.be/4UcspYInGkE  
   
 ###MUTATE
-![mutate](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_mutate.png)
+![mutate](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/orcav2_mutate.png)
 Mutate feature is a 64 step sequencer where each step can be on or off. When a step is on it triggers a mutation, which changes one randomly selected track parameter (divisor | phase | reset) by 1, either up or down.
   
 Mutate is another good feature for creating long slowly evolving sequences. Sometimes changes can result in "dead" tracks when a track is constantly off or on. Orca will actually make sure to avoid such changes as much as it can. It'll try up to 40 times, if it still can't mutate it will skip it but will try again next time.
@@ -285,7 +285,7 @@ To remove all steps double press the mutate mode button.
 **Video tutorial**: https://youtu.be/4UcspYInGkE  
   
 ###GLOBAL RESET
-![global reset](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_globalreset.png)
+![global reset](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/orcav2_globalreset.png)
 By default Orca is free running. You can reset individual track counters by using track resets, but you also have the global reset available which can be anywhere between 1 and 64. This is useful if you want to take advantage of the polyrhythmic nature of Orca while still having a repeatable pattern. It's even more interesting when used together with the individual track resets.
   
 Global reset will also reset the sequencers for rotate and mutate features.
@@ -295,7 +295,7 @@ To return to free running mode just press the selected value again. Double press
 **Video tutorial**: https://youtu.be/4UcspYInGkE  
   
 ###ARCS
-![arcs](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_arcs.png)
+![arcs](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/orcav2_arcs.png)
 To be added. For now check out the video tutorial: https://youtu.be/-5sq-80wr_A
   
 **CHANGED IN v2.1**: Chance control has been removed and replaced with CV A and B mixing. For arc4 the 4th encoder (or the 2nd encoder using CW movement for arc2) now selects a preset. There are 64 presets in total available (8 banks of 8 presets each, first preset in each bank is highlighted). Not only you can define presets with grids and then switch to arcs to select them, you can also use arcs to modify track parameters and the changes are applied to the currently selected preset - if you switch to a different one and then switch back your changes will be there! And you can store all presets to flash, so you can now use preset system without using a grid. Another change in v2.1 - a single press on the front panel button would show the current values for 1 second on arc4 - now it will switch between showing the tracks and showing the values, so if you prefer to see the current values (very helpful when dealing with presets) you can just see them without the display switching back to tracks.  
@@ -308,9 +308,9 @@ To be added. For now check out the video tutorial: https://youtu.be/-5sq-80wr_A
   
 If you have your white whale connected to Teletype module you can now control Orca from both grid/arc and Teletype. There are still things you can only do on a grid, but Teletype will let you do stuff you wouldn't be able to achieve by using Orca alone. Please note that you should be able to have 2 white whales connected at the same time, one running the white whale firmware and another one running Orca, and both should work and respond to their respective commands - I haven't tried that yet, but the code was done with such scenario in mind.  
   
-The main feature that TT integration brings is the ability to individually clock each track, so now you are free to run them on completely independent triggers instead of just having divisions of the master clock. The master clock will still advance all four tracks, so you can use it in addition to individual clocks to create even more complex sequences. If you don't want that simply insert a dummy patch cable into the clock input. The master clock will also be used for the rotate and mutate sequencers and the global length defined using the grid.  
+The main feature that TT integration brings is the ability to individually clock each track, so now you are free to run them on completely independent triggers instead of just having divisions of the main clock. The main clock will still advance all four tracks, so you can use it in addition to individual clocks to create even more complex sequences. If you don't want that simply insert a dummy patch cable into the clock input. The main clock will also be used for the rotate and mutate sequencers and the global length defined using the grid.  
   
-Another difference - certain changes affect the outputs immediately when done through the Teletype, as opposed to the grid/arc where they are applied at the next master clock. The idea is that when using a controller quantizing to the clock helps avoid abrupt changes to make for a smoother performance, and with Teletype it's more likely to be tightly synced with the rest of a patch. Having said that if you don't want it quantized when performing this is one way to achieve that - connect your Walk or Pressure Points or some other manual gate generator to Teletype and use Orca remote commands.  
+Another difference - certain changes affect the outputs immediately when done through the Teletype, as opposed to the grid/arc where they are applied at the next main clock. The idea is that when using a controller quantizing to the clock helps avoid abrupt changes to make for a smoother performance, and with Teletype it's more likely to be tightly synced with the rest of a patch. Having said that if you don't want it quantized when performing this is one way to achieve that - connect your Walk or Pressure Points or some other manual gate generator to Teletype and use Orca remote commands.  
   
 As with normal Orca operation any changes made by the remote commands will get stored if you save to flash. If you don't want that you will need to reload each preset or bank that was changed (double press preset/bank buttons to reload). You can also reload a preset, a complete bank or all 8 banks with the OR.RELOAD command - this is a good candidate for your Initial script so that any changes from the remote commands can be reset by simply reloading the scene.  
   
@@ -482,7 +482,7 @@ Here is an example:
 `		global reset: 1  `  
   
 ###MODULE CONTROLS
-![module](https://github.com/scanner-darkly/monome-mods/blob/master/orca/docs/orcav2_front.png)
+![module](https://github.com/scanner-darkly/monome-mods/blob/main/orca/docs/orcav2_front.png)
   
 It's worth noting that the front panel button shares the same function for both grids and arcs when:
 - pressed and held - will save to flash memory
@@ -490,7 +490,7 @@ It's worth noting that the front panel button shares the same function for both 
   
 But a single press has different functions for different devices:
 - on arc2 it switches the display between tracks 1&2 and 3&4
-- on arc4 it shows the currently selected arc presets for divisors / phase / CVA&B and chance
+- on arc4 it shows the currently selected arc presets for divisors / phase / CV A&B and chance
 - on grid it will show current counter values - to return just select any other page
   
 **UPDATED in v2.5**: the knob scale selection is now disabled, and there is an additional page for scale selection when you press the front button while using arc:
